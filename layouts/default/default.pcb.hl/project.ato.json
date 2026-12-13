@@ -3,7 +3,7 @@
   "schema_version": 0,
   "layer": "project",
   "created_at": "2026-12-13T11:56:46Z",
-  "high_water_mark": "2026-12-13T21:36:00Z",
+  "high_water_mark": "2026-12-13T21:38:40Z",
   "dirty": false,
   "record_count_total": 2840,
   "record_count_live": 2840
@@ -92597,165 +92597,6 @@
   "__type__": "Type:ll.Op",
   "op": "create",
   "timestamp": "1970-01-01T00:00:00Z",
-  "id": "NZyCGRTmu2ZVzkwLA37agA",
-  "object": {
-    "__type__": "Type:pcb.project.Assembly.BoardOutline",
-    "locked": false,
-    "manufacturing_operations": [
-      "@manufacturing:WoWN0esy-uhjBmXzHOtenQ"
-    ],
-    "id": "NZyCGRTmu2ZVzkwLA37agA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "zrUORykSwbTRAfdpVVXbOA",
-  "object": {
-    "__type__": "Type:pcb.project.PCBADocumentation.PhysicalText",
-    "content": "150.00 mm",
-    "font": {
-      "__type__": "Type:pcb.project.FontSpec",
-      "family": "builtin:stroke/kicad-newstroke",
-      "size_pm": 1000000000,
-      "thickness_pm": 150000000,
-      "bold": false,
-      "italic": false
-    },
-    "layout": {
-      "__type__": "Type:pcb.project.TextLayout",
-      "justify_h": "center",
-      "justify_v": "center",
-      "border": false,
-      "rotation_deg": -0,
-      "position_pm": [
-        0,
-        78800000000
-      ]
-    },
-    "flags": {
-      "__type__": "Type:pcb.project.TextFlags",
-      "knockout": false,
-      "hidden": false,
-      "mirrored": false
-    },
-    "locked": false,
-    "variables": [],
-    "manufacturing_operation": "@manufacturing:RUdp1y7OxtqFQuAz3Zb9Hg",
-    "id": "zrUORykSwbTRAfdpVVXbOA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "ufAzQvOEXWuGnkfxskHoVA",
-  "object": {
-    "__type__": "Type:pcb.project.PCBADocumentation.PhysicalDimension",
-    "kind": "linear",
-    "points": [
-      [
-        -75,
-        75
-      ],
-      [
-        75,
-        75
-      ]
-    ],
-    "measured_value_pm": 150000000000,
-    "units": "mm",
-    "precision": 2,
-    "suppress_zeros": false,
-    "arrow_length_pm": 1000000000,
-    "text": "@project:zrUORykSwbTRAfdpVVXbOA",
-    "generated_geometry": [
-      "@manufacturing:xEGxAqsJamo9bF_aFUCKvg",
-      "@manufacturing:7yB5BLYUappHFukV6SWDIw",
-      "@manufacturing:zBQcp2aVYo1Tfdrhmpz9kg",
-      "@manufacturing:G6puQKDehHjChB0c58aEMA",
-      "@manufacturing:qRASXX414i3SNG7wMnnKYw",
-      "@manufacturing:i-DBNpLRuf8azMOwy6vVHw",
-      "@manufacturing:YIkqymD5r46W0v6yuK8YYQ"
-    ],
-    "id": "ufAzQvOEXWuGnkfxskHoVA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "YLoFiTOlWGBN9r4-EAj0KQ",
-  "object": {
-    "__type__": "Type:pcb.project.PCBADocumentation.PhysicalText",
-    "content": "150.00 mm",
-    "font": {
-      "__type__": "Type:pcb.project.FontSpec",
-      "family": "builtin:stroke/kicad-newstroke",
-      "size_pm": 1000000000,
-      "thickness_pm": 150000000,
-      "bold": false,
-      "italic": false
-    },
-    "layout": {
-      "__type__": "Type:pcb.project.TextLayout",
-      "justify_h": "center",
-      "justify_v": "center",
-      "border": false,
-      "rotation_deg": -90,
-      "position_pm": [
-        78800000000,
-        0
-      ]
-    },
-    "flags": {
-      "__type__": "Type:pcb.project.TextFlags",
-      "knockout": false,
-      "hidden": false,
-      "mirrored": false
-    },
-    "locked": false,
-    "variables": [],
-    "manufacturing_operation": "@manufacturing:pQhbXH5yXXm271vhv1BD_Q",
-    "id": "YLoFiTOlWGBN9r4-EAj0KQ"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "Ce5mKLu4Ud2XiZYMkICzgA",
-  "object": {
-    "__type__": "Type:pcb.project.PCBADocumentation.PhysicalDimension",
-    "kind": "linear",
-    "points": [
-      [
-        75,
-        -75
-      ],
-      [
-        75,
-        75
-      ]
-    ],
-    "measured_value_pm": 150000000000,
-    "units": "mm",
-    "precision": 2,
-    "suppress_zeros": false,
-    "arrow_length_pm": 1000000000,
-    "text": "@project:YLoFiTOlWGBN9r4-EAj0KQ",
-    "generated_geometry": [
-      "@manufacturing:JeM3JCGEw1dnSxwP7Y1l-A",
-      "@manufacturing:poKbyicqjsBAqwFB1jsaNA",
-      "@manufacturing:lmO352wgRPEKB-17FAkp4w",
-      "@manufacturing:wLquVe8x_LyLuD7L_M3TUw",
-      "@manufacturing:9TVsSJ_V54Deag0MA9RdVg",
-      "@manufacturing:WWT0cqgHJNXb4UrBweokgQ",
-      "@manufacturing:_CoGNFCzCA8x-7xtdMeznA"
-    ],
-    "id": "Ce5mKLu4Ud2XiZYMkICzgA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
   "id": "xi5OxCrusUhcVqcpwpa_hA",
   "object": {
     "__type__": "Type:pcb.project.PCBADocumentation.PhysicalText",
@@ -92775,8 +92616,8 @@
       "border": false,
       "rotation_deg": -0,
       "position_pm": [
-        26100664367,
-        11715335997
+        19650664367,
+        23465335997
       ]
     },
     "flags": {
@@ -92789,5 +92630,164 @@
     "variables": [],
     "manufacturing_operation": "@manufacturing:EANDrJn0w4cwLqoSKOjhmQ",
     "id": "xi5OxCrusUhcVqcpwpa_hA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "PK5uq-ZKvJ7n2HBtrtQ9Gw",
+  "object": {
+    "__type__": "Type:pcb.project.Assembly.BoardOutline",
+    "locked": false,
+    "manufacturing_operations": [
+      "@manufacturing:Caq1PeGOE5uXwlGTEaMNiA"
+    ],
+    "id": "PK5uq-ZKvJ7n2HBtrtQ9Gw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "rszV_YYzsFfPC-Cd0WIpKg",
+  "object": {
+    "__type__": "Type:pcb.project.PCBADocumentation.PhysicalText",
+    "content": "106.00 mm",
+    "font": {
+      "__type__": "Type:pcb.project.FontSpec",
+      "family": "builtin:stroke/kicad-newstroke",
+      "size_pm": 1000000000,
+      "thickness_pm": 150000000,
+      "bold": false,
+      "italic": false
+    },
+    "layout": {
+      "__type__": "Type:pcb.project.TextLayout",
+      "justify_h": "center",
+      "justify_v": "center",
+      "border": false,
+      "rotation_deg": -0,
+      "position_pm": [
+        0,
+        68800000000
+      ]
+    },
+    "flags": {
+      "__type__": "Type:pcb.project.TextFlags",
+      "knockout": false,
+      "hidden": false,
+      "mirrored": false
+    },
+    "locked": false,
+    "variables": [],
+    "manufacturing_operation": "@manufacturing:XqzvGSspEFESla8tnao12g",
+    "id": "rszV_YYzsFfPC-Cd0WIpKg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "tGXbANyDUgybWvo2pernjA",
+  "object": {
+    "__type__": "Type:pcb.project.PCBADocumentation.PhysicalDimension",
+    "kind": "linear",
+    "points": [
+      [
+        -53,
+        65
+      ],
+      [
+        53,
+        65
+      ]
+    ],
+    "measured_value_pm": 106000000000,
+    "units": "mm",
+    "precision": 2,
+    "suppress_zeros": false,
+    "arrow_length_pm": 1000000000,
+    "text": "@project:rszV_YYzsFfPC-Cd0WIpKg",
+    "generated_geometry": [
+      "@manufacturing:084bDNehO6r7OYriullxqQ",
+      "@manufacturing:bg8_Xb8SNyEOkCS4YDYVjw",
+      "@manufacturing:neMESJ0PRE8FtPnJQ0xmCw",
+      "@manufacturing:23WxqfVVcIEI-w98nyIozA",
+      "@manufacturing:TlwyqscXpyaxarOYsGLq8A",
+      "@manufacturing:wMysPsw64I6s3flBCYnNWw",
+      "@manufacturing:AJsXFI6w0Mcpm0C6fzmQUA"
+    ],
+    "id": "tGXbANyDUgybWvo2pernjA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "MpGgfuJKmHCHqKsU6EzoPw",
+  "object": {
+    "__type__": "Type:pcb.project.PCBADocumentation.PhysicalText",
+    "content": "130.00 mm",
+    "font": {
+      "__type__": "Type:pcb.project.FontSpec",
+      "family": "builtin:stroke/kicad-newstroke",
+      "size_pm": 1000000000,
+      "thickness_pm": 150000000,
+      "bold": false,
+      "italic": false
+    },
+    "layout": {
+      "__type__": "Type:pcb.project.TextLayout",
+      "justify_h": "center",
+      "justify_v": "center",
+      "border": false,
+      "rotation_deg": -90,
+      "position_pm": [
+        56800000000,
+        0
+      ]
+    },
+    "flags": {
+      "__type__": "Type:pcb.project.TextFlags",
+      "knockout": false,
+      "hidden": false,
+      "mirrored": false
+    },
+    "locked": false,
+    "variables": [],
+    "manufacturing_operation": "@manufacturing:wOOVYSalC_Lh0u_cVuGM-A",
+    "id": "MpGgfuJKmHCHqKsU6EzoPw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "NHlDCziwXFyiLFhwtSkfAA",
+  "object": {
+    "__type__": "Type:pcb.project.PCBADocumentation.PhysicalDimension",
+    "kind": "linear",
+    "points": [
+      [
+        53,
+        -65
+      ],
+      [
+        53,
+        65
+      ]
+    ],
+    "measured_value_pm": 130000000000,
+    "units": "mm",
+    "precision": 2,
+    "suppress_zeros": false,
+    "arrow_length_pm": 1000000000,
+    "text": "@project:MpGgfuJKmHCHqKsU6EzoPw",
+    "generated_geometry": [
+      "@manufacturing:H-UFrZ2xBcC2CY9IRw2uVQ",
+      "@manufacturing:pzaaYn9qD-beJiNNhWlGzw",
+      "@manufacturing:4YClG2gICNiTemCwwLcaUA",
+      "@manufacturing:8udO4NJOZJE7s3wN3qlzdQ",
+      "@manufacturing:JZJwQ5k1exZ-AbAnyRCqww",
+      "@manufacturing:13-g6P2iAOJq0MdluWmeOA",
+      "@manufacturing:Fk6XuMyuQ9kfRlN3rPXzfA"
+    ],
+    "id": "NHlDCziwXFyiLFhwtSkfAA"
   }
 }

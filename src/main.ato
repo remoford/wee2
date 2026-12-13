@@ -52,11 +52,11 @@
         .minimum >= 0.15mm
     }
 
-    # 150 x 150 mm. Rear edge (top, +y up) carries USB-C, DE-9, Mini-DIN
+    # 106 x 130 mm. Rear edge (top, +y up) carries USB-C, DE-9, Mini-DIN
     # and RCA.
     .outline:       GEOM::RectangularBoardShape {
-        .x                 &= 150mm
-        .y                 &= 150mm
+        .x                 &= 106mm
+        .y                 &= 130mm
         .corner_radius     &= 3mm
         .dimension_markers &= true
     }
