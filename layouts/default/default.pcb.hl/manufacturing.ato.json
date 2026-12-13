@@ -3,7 +3,7 @@
   "schema_version": 0,
   "layer": "manufacturing",
   "created_at": "2026-12-13T11:56:46Z",
-  "high_water_mark": "2026-12-13T22:11:25Z",
+  "high_water_mark": "2026-12-13T22:13:12Z",
   "dirty": false,
   "record_count_total": 5911,
   "record_count_live": 5911
@@ -65056,23 +65056,6 @@
   "__type__": "Type:ll.Op",
   "op": "create",
   "timestamp": "1970-01-01T00:00:00Z",
-  "id": "eK3HkxrMzl8PxMvzAY-7kA",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 20223998523,
-    "y_pm": 33801191521,
-    "rotation_deg": 0,
-    "manufacturer": "Texas Instruments",
-    "mpn": "SN74LVC2G80DCTR",
-    "distributor": "lcsc",
-    "distributor_id": "C2677743",
-    "id": "eK3HkxrMzl8PxMvzAY-7kA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
   "id": "35ApdRZooSFmrRKxQw67vA",
   "object": {
     "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
@@ -67278,5 +67261,22 @@
     "layer": "@manufacturing:3yMLSWFdF1MH1YDDPW_aYQ",
     "shape": "@shape:3KRq1BS8bwBbKRUF39-iGA",
     "id": "LkvKVPsiBbDQYQ_PraMRAQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "eK3HkxrMzl8PxMvzAY-7kA",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 19600000000,
+    "y_pm": 31750000000,
+    "rotation_deg": 90,
+    "manufacturer": "Texas Instruments",
+    "mpn": "SN74LVC2G80DCTR",
+    "distributor": "lcsc",
+    "distributor_id": "C2677743",
+    "id": "eK3HkxrMzl8PxMvzAY-7kA"
   }
 }
