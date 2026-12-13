@@ -1,0 +1,45 @@
+/// nor-state-machine-computer - a small status-light board to explore atopile.
+
+.ELEC: @STD::Import {
+    .project &= "electronics"
+    .org     &= "atopile"
+}
+
+/// A reusable status light with a logic input and local power filtering.
+.StatusIndicator: @type {
+    .power:  ELEC::ElectricPower
+    .enable: ELEC::ElectricLogic
+    .enable.reference ~ .power
+
+    .current_limit: ELEC::Resistor {
+        .resistance &= 1kohm +/- 1%
+        @trait(_): ELEC::has_package_requirements { .size &= ELEC::SMDSize.Package_0402 }
+    }
+    .led:           ELEC::LED {
+        .color &= "GREEN"
+        @trait(_): ELEC::has_package_requirements { .size &= ELEC::SMDSize.Package_0805 }
+    }
+    .bypass:        ELEC::Capacitor {
+        .capacitance &= 100nF +/- 10%
+        @trait(_): ELEC::has_package_requirements { .size &= ELEC::SMDSize.Package_0402 }
+    }
+
+    .enable.line ~> .current_limit ~> .led ~> .power.lv
+    .power.hv    ~> .bypass ~> .power.lv
+}
+
+.App: @type {
+    /// The stackup describes the board manufacturing capabilities; the
+    /// board's `is_pcb` selects it as the board's one stackup.
+    .jlc_stackup: ELEC::JLC::PCB::JLC04161H_3313
+    @trait(_): ELEC::PCB::is_pcb { .stackup :=: jlc_stackup.stackup }
+
+    /// The board runs from a 3.3 V rail and exposes one logic input.
+    .power_3v3: ELEC::ElectricPower { .voltage &= 3.3V +/- 5% }
+    .status_enable: ELEC::ElectricLogic
+    .status_light:  StatusIndicator
+
+    .power_3v3     ~ .status_enable.reference
+    .power_3v3     ~ .status_light.power
+    .status_enable ~ .status_light.enable
+}
