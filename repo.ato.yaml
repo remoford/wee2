@@ -1,0 +1,9 @@
+schema_version: 1
+owner: user_3NPZlvNyLyOYuHPas06UcgpMNxE
+name: nor-state-machine-computer
+display_name: nor-state-machine-computer
+acls:
+    user_3NPZlvNyLyOYuHPas06UcgpMNxE: A
+tags: []
+import_id: null
+import_source: null
