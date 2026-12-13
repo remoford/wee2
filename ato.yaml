@@ -9,3 +9,13 @@ paths:
 builds:
   default:
     entry: main.ato:App
+  core:
+    entry: modules/core.ato:CoreTest
+  peripherals:
+    entry: modules/peripherals.ato:PeripheralsTest
+  usb_power:
+    entry: modules/usb_power.ato:UsbPowerTest
+  programmer:
+    entry: modules/programmer.ato:ProgrammerTest
+  ps2_video:
+    entry: modules/ps2_video.ato:Ps2VideoTest

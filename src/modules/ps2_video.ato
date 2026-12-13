@@ -1,0 +1,121 @@
+.ELEC: @STD::Import {
+    .org     &= "atopile"
+    .project &= "electronics"
+}
+
+.PARTS := .ELEC::PARTS
+
+.BUF2: @STD::Import {
+    .org     &= "jlc"
+    .project &= "C347589"
+    .version &= "0.1.0"
+}
+
+.DIN: @STD::Import {
+    .org     &= "jlc"
+    .project &= "C22359735"
+    .version &= "0.1.0"
+}
+
+.RCA: @STD::Import {
+    .org     &= "jlc"
+    .project &= "C18080"
+    .version &= "0.1.0"
+}
+
+# PS/2 keyboard connector and NTSC composite video DAC.
+#
+# PS/2: the connector's CLK and DATA go straight to two SC16IS762 GPIOs in
+# peripherals (ps2_clk, ps2_data), which own the 3.3 V pull-ups. The
+# keyboard is powered from 5 V and its open-collector lines only pull low.
+#
+# Video: miso (luma) and sync are buffered by an LVC2G34 so the shared miso
+# net sees one gate input. Resistor DAC into the TV's 75 ohm termination
+# (3.3 V buffer outputs, ideal):
+#   sync low,  luma low  -> 0.000 V  (sync tip)
+#   sync high, luma low  -> 0.306 V  (black / blanking)
+#   sync high, luma high -> 1.019 V  (white)
+#   sync low,  luma high -> 0.713 V  (invalid; keep luma low during sync)
+.Ps2Video: @type {
+    .power_3v3: ELEC::V2::ElectricPowerInterface
+    .power_5v:  ELEC::V2::ElectricPowerInterface
+    .miso:      ELEC::Electrical
+    .sync:      ELEC::Electrical
+    .ps2_clk:   ELEC::Electrical
+    .ps2_data:  ELEC::Electrical
+
+    .vcc := .power_3v3.vcc
+    .gnd := .power_3v3.gnd
+    .v5  := .power_5v.vcc
+    .power_5v.gnd ~ .gnd
+
+    # Internal nets
+    .luma_buf:  ELEC::Electrical
+    .sync_buf:  ELEC::Electrical
+    .video_out: ELEC::Electrical
+
+    # ---- PS/2 connector (CUI MD-60SM, mini-DIN-6 female, right angle) ----
+    # Pads 1-6 = connector pins 1-6; 7, 8 = shield tabs; 9 = earth terminal.
+    .ps2_jack: DIN::CUI_MD_60SM
+    .ps2_jack.'1' ~ .ps2_data
+    .ps2_jack.'3' ~ .gnd
+    .ps2_jack.'4' ~ .v5
+    .ps2_jack.'5' ~ .ps2_clk
+    .ps2_jack.'7' ~ .gnd
+    .ps2_jack.'8' ~ .gnd
+    .ps2_jack.'9' ~ .gnd
+    # Pins 2 and 6 are reserved (no connect).
+
+    # ---- Video buffers ----
+    .video_buffer: BUF2::Texas_Instruments_SN74LVC2G34DBVR
+    .video_buffer.VCC ~ .vcc
+    .video_buffer.GND ~ .gnd
+    .video_buffer.P1A ~ .miso
+    .video_buffer.P1Y ~ .luma_buf
+    .video_buffer.P2A ~ .sync
+    .video_buffer.P2Y ~ .sync_buf
+
+    # ---- Resistor DAC ----
+    .sync_resistor: ELEC::Resistor {
+        .resistance &= 560ohm +/- 1%
+        @trait(_): PARTS::has_package_requirements {
+            .size &= PARTS::has_package_requirements::Size.I0402
+        }
+    }
+    .luma_resistor: ELEC::Resistor {
+        .resistance &= 240ohm +/- 1%
+        @trait(_): PARTS::has_package_requirements {
+            .size &= PARTS::has_package_requirements::Size.I0402
+        }
+    }
+    .sync_buf ~> .sync_resistor ~> .video_out
+    .luma_buf ~> .luma_resistor ~> .video_out
+
+    # ---- Composite output (BOOMELE AV-5 right-angle RCA) ----
+    # Pad 2 = centre pin (narrow slot), pad 1 = outer conductor.
+    .video_jack: RCA::BOOMELE_AV_5
+    .video_jack.'2' ~ .video_out
+    .video_jack.'1' ~ .gnd
+
+    # ---- Decoupling: 100 nF on the buffer and on the keyboard 5 V ----
+    .decoupling: [2]ELEC::Capacitor
+    @for(.decoupling, {
+        .obj.capacitance &= 100nF +/- 10%
+        .obj.max_voltage >= 10V
+        @trait(_, .obj): PARTS::has_package_requirements {
+            .size &= PARTS::has_package_requirements::Size.I0402
+        }
+    })
+    .video_buffer.VCC ~> .decoupling[0] ~> .video_buffer.GND
+    .ps2_jack.'4'     ~> .decoupling[1] ~> .ps2_jack.'3'
+}
+
+.Ps2VideoTest: @type {
+    .jlc_stackup: ELEC::JLC::PCB::JLC04161H_3313
+    @trait(_): ELEC::PCB::is_pcb { .stackup :=: jlc_stackup.stackup }
+    .rail_3v3: ELEC::V2::ElectricPowerBus { .voltage &= 3.3V +/- 5% }
+    .rail_5v: ELEC::V2::ElectricPowerBus { .voltage &= 5V +/- 5% }
+    .ps2_video:   Ps2Video
+    .rail_3v3.interface ~ .ps2_video.power_3v3
+    .rail_5v.interface  ~ .ps2_video.power_5v
+}

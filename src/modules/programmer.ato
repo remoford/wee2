@@ -1,0 +1,140 @@
+/// Programmer: data-bus writer for the two parallel NOR flashes.
+///
+/// Driven by the FT2232H MPSSE port (usb_power) over the shared sck/mosi
+/// nets while prog_n is low. All logic runs from 3.3 V.
+///
+/// Four chained 74HC595 (.sr_write[0..3]) drive the 32-bit data bus.
+///   mosi -> sr_write[0].DS; sr_write[k].Q7S -> sr_write[k+1].DS.
+///   All SHCP = sck (shift on rising edge), all STCP = latch (rising edge
+///   copies the shift register to the outputs), all MR# = 3.3 V,
+///   all OE# = data_oe_n.
+///   Output map: sr_write[k].Qj -> data[8k + j]
+///   Bit order: shift exactly 32 bits MSB first (MPSSE "out on -ve edge,
+///   MSB first"); the first bit ends at data[31], the last at data[0]:
+///       B0 = data[31:24], B1 = data[23:16], B2 = data[15:8], B3 = data[7:0]
+///   then pulse latch high. Outputs appear while data_oe_n is low; keep NOR
+///   OE# high then.
+///
+/// There is no address chain. The address comes from the core's state
+/// registers: shift the address word (data[20:0] = A20..A0, the other bits
+/// don't care), latch it, set A21 on the core's a21_set pin, and step the
+/// register clock with clk_step (see core.ato and docs/interfaces.md).
+/// There is no readback path; verify by running or by reading the NOR
+/// through the state machine.
+///
+/// Pulls owned here: latch 10k down; data_oe_n 10k up. While the computer
+/// runs, sck keeps toggling the shift registers, but data_oe_n holds the
+/// outputs off and latch low freezes the storage registers.
+
+.ELEC: @STD::Import {
+    .org     &= "atopile"
+    .project &= "electronics"
+}
+
+.PARTS := .ELEC::PARTS
+
+# Nexperia 74HC595D,118 (LCSC C5947), SO16
+.SR595: @STD::Import {
+    .org     &= "jlc"
+    .project &= "C5947"
+    .version &= "0.1.0"
+}
+
+.Programmer: @type {
+    .power_3v3: ELEC::V2::ElectricPowerInterface
+    .data:      [32]ELEC::Electrical
+    .sck:       ELEC::Electrical
+    .mosi:      ELEC::Electrical
+    .latch:     ELEC::Electrical
+    .data_oe_n: ELEC::Electrical
+
+    # ---------------- 4 x 74HC595 onto the data bus ----------------
+    .sr_write: [4]SR595::Nexperia_74HC595D_118
+    @for(.sr_write, {
+        .obj.VCC  ~ power_3v3.vcc
+        .obj.GND  ~ power_3v3.gnd
+        .obj.nMR  ~ power_3v3.vcc
+        .obj.SHCP ~ sck
+        .obj.STCP ~ latch
+        .obj.nOE  ~ data_oe_n
+    })
+    .sr_write[0].DS  ~ .mosi
+    .sr_write[0].Q7S ~ .sr_write[1].DS
+    .sr_write[1].Q7S ~ .sr_write[2].DS
+    .sr_write[2].Q7S ~ .sr_write[3].DS
+    # sr_write[3].Q7S is the end of the chain (left open)
+    # Tap permutation from scripts/layout/core_plan.py (docs/bit_map.md)
+    .sr_write[0].Q0 ~ .data[0]
+    .sr_write[0].Q1 ~ .data[1]
+    .sr_write[0].Q2 ~ .data[9]
+    .sr_write[0].Q3 ~ .data[2]
+    .sr_write[0].Q4 ~ .data[10]
+    .sr_write[0].Q5 ~ .data[3]
+    .sr_write[0].Q6 ~ .data[11]
+    .sr_write[0].Q7 ~ .data[4]
+    .sr_write[1].Q0 ~ .data[8]
+    .sr_write[1].Q1 ~ .data[12]
+    .sr_write[1].Q2 ~ .data[5]
+    .sr_write[1].Q3 ~ .data[13]
+    .sr_write[1].Q4 ~ .data[6]
+    .sr_write[1].Q5 ~ .data[14]
+    .sr_write[1].Q6 ~ .data[7]
+    .sr_write[1].Q7 ~ .data[15]
+    .sr_write[2].Q0 ~ .data[31]
+    .sr_write[2].Q1 ~ .data[30]
+    .sr_write[2].Q2 ~ .data[22]
+    .sr_write[2].Q3 ~ .data[29]
+    .sr_write[2].Q4 ~ .data[21]
+    .sr_write[2].Q5 ~ .data[28]
+    .sr_write[2].Q6 ~ .data[20]
+    .sr_write[2].Q7 ~ .data[27]
+    .sr_write[3].Q0 ~ .data[23]
+    .sr_write[3].Q1 ~ .data[19]
+    .sr_write[3].Q2 ~ .data[26]
+    .sr_write[3].Q3 ~ .data[18]
+    .sr_write[3].Q4 ~ .data[25]
+    .sr_write[3].Q5 ~ .data[17]
+    .sr_write[3].Q6 ~ .data[24]
+    .sr_write[3].Q7 ~ .data[16]
+
+    # ---------------- pulls owned by this module ----------------
+    .latch_pulldown: ELEC::Resistor {
+        .resistance &= 10kohm +/- 5%
+        @trait(_): PARTS::has_package_requirements {
+            .size &= PARTS::has_package_requirements::Size.I0402
+        }
+    }
+    .latch ~> .latch_pulldown ~> .power_3v3.gnd
+
+    .data_oe_pullup: ELEC::Resistor {
+        .resistance &= 10kohm +/- 5%
+        @trait(_): PARTS::has_package_requirements {
+            .size &= PARTS::has_package_requirements::Size.I0402
+        }
+    }
+    .power_3v3.vcc ~> .data_oe_pullup ~> .data_oe_n
+
+    # ---------------- decoupling: 100 nF per IC ----------------
+    .decoupling_write: [4]ELEC::Capacitor
+    @for(.decoupling_write, {
+        .obj.capacitance &= 100nF +/- 10%
+        .obj.max_voltage >= 6.3V
+        @trait(_, .obj): PARTS::has_package_requirements {
+            .size &= PARTS::has_package_requirements::Size.I0402
+        }
+    })
+    .sr_write[0].VCC ~> .decoupling_write[0] ~> .sr_write[0].GND
+    .sr_write[1].VCC ~> .decoupling_write[1] ~> .sr_write[1].GND
+    .sr_write[2].VCC ~> .decoupling_write[2] ~> .sr_write[2].GND
+    .sr_write[3].VCC ~> .decoupling_write[3] ~> .sr_write[3].GND
+}
+
+/// Standalone build root for the programmer module.
+.ProgrammerTest: @type {
+    .jlc_stackup: ELEC::JLC::PCB::JLC04161H_3313
+    @trait(_): ELEC::PCB::is_pcb { .stackup :=: jlc_stackup.stackup }
+
+    .rail_3v3: ELEC::V2::ElectricPowerBus { .voltage &= 3.3V +/- 5% }
+    .programmer: Programmer
+    .rail_3v3.interface ~ .programmer.power_3v3
+}

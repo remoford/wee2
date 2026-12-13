@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>NOR state-machine computer</title>
+<meta name="ato:doc" content="1">
+<meta name="ato:kind" content="plan">
+<meta name="ato:status" content="in-progress">
+<meta name="ato:fact" content="Supply: 3.3 V from USB 5 V">
+<meta name="ato:fact" content="Build: surface-mount">
+<meta name="ato:fact" content="State ROM: 2 × 4M × 16 NOR">
+<meta name="ato:fact" content="Clock: 7.15909 MHz (2 × NTSC burst)">
+<meta name="ato:fact" content="ICs: 22">
+
+<p class="lead">A bit-serial computer whose state machine is a lookup table in two parallel NOR flashes. The 22-bit address is the 21-bit state plus one serial-in bit; the 32 data bits are the next state, the serial out, SPI chip selects and NTSC sync. Video pixels stream straight off the SPI bus, and a PS/2 keyboard sits on two GPIOs of the SPI UART. 22 ICs, no processor.</p>
+
+<ol class="phases">
+  <li><b>Plan</b>Done</li>
+  <li><b>Schematic</b>Builds</li>
+  <li class="now"><b>Layout</b>Next</li>
+  <li><b>ROM generator</b>Later</li>
+</ol>
+
+<section>
+  <h2>Objectives</h2>
+  <ul>
+    <li>Make the whole control unit a table: two 16-bit NOR flashes share one 22-bit address, giving a 32-bit output word.</li>
+    <li>Address = 21-bit state (two 8-bit registers + 5 sequence bits) + 1 serial-in bit; output = next state + serial out + one CS per SPI device.</li>
+    <li>Run at 7.15909 MHz and make NTSC composite video by streaming a scanline from the SPI flash onto MISO; 3.3 V, surface-mount.</li>
+    <li>One USB cable powers the board, gives a PC a serial console, and programs both NORs and the SPI flash in-circuit through an FT2232H. A second serial port lets the computer act as a VT102 terminal for another machine.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Approach</h2>
+  <figure class="diagram" id="block-diagram"><svg viewBox="0 0 880 290" role="img" aria-label="State registers feed the shared address of two NOR flashes; their data feeds back and drives SPI peripherals and video; PS/2 hangs off the UART">
+    <rect class="box" x="20" y="10" width="180" height="44" rx="3"/><text x="32" y="37">Register A · 8</text>
+    <rect class="box" x="20" y="64" width="180" height="44" rx="3"/><text x="32" y="91">Register B · 8</text>
+    <rect class="box" x="20" y="118" width="180" height="44" rx="3"/><text x="32" y="145">Sequence · 5</text>
+    <rect class="box" x="20" y="172" width="180" height="44" rx="3"/><text x="32" y="199">Serial in · 1</text>
+    <path fill="none" style="stroke: var(--muted)" d="M200 32H260V184M200 86H260M200 140H260M200 184H260"/>
+    <path class="wire" fill="none" d="M260 113H319"/><text class="sub" x="266" y="105">A0–A21</text>
+    <rect class="box new" x="320" y="70" width="200" height="86" rx="3"/><text x="332" y="96">2 × NOR flash</text><text class="sub" x="332" y="116">shared address</text><text class="sub" x="332" y="136">32-bit output</text>
+    <path fill="none" style="stroke: var(--muted)" d="M420 156V265H6V32"/><path class="wire" fill="none" d="M6 32H19"/><path class="wire" fill="none" d="M6 86H19"/><path class="wire" fill="none" d="M6 140H19"/><text class="sub" x="30" y="282">D0–D20 → next state</text>
+    <path fill="none" style="stroke: var(--muted)" d="M520 113H600"/><text class="sub" x="526" y="103">D24–D28</text>
+    <path fill="none" style="stroke: var(--muted)" d="M600 17V205"/>
+    <path class="wire" fill="none" d="M600 17H659"/><path class="wire" fill="none" d="M600 64H659"/><path class="wire" fill="none" d="M600 111H659"/><path class="wire" fill="none" d="M600 205H659"/><text class="sub" x="606" y="199" style="font-size: 11px">sync</text>
+    <rect class="box" x="660" y="5" width="200" height="38" rx="3"/><text x="672" y="29">SPI flash</text>
+    <rect class="box" x="660" y="52" width="200" height="38" rx="3"/><text x="672" y="76">SPI SRAM</text>
+    <rect class="box" x="660" y="99" width="200" height="38" rx="3"/><text x="672" y="123">Dual SPI UART</text>
+    <rect class="box" x="660" y="146" width="200" height="38" rx="3"/><text x="672" y="170">PS/2 · UART GPIO0/1</text><path fill="none" style="stroke: var(--muted)" d="M760 137V145"/>
+    <rect class="box" x="660" y="193" width="200" height="38" rx="3"/><text x="672" y="217">NTSC video DAC</text>
+    <path fill="none" style="stroke: var(--orange)" d="M659 33H630M659 80H630M659 127H630"/><path class="wire edge" fill="none" d="M630 221H659"/>
+    <path class="wire edge" fill="none" d="M630 33V245H230V205H201"/><text class="sub" x="300" y="239">MISO, shared</text>
+  </svg></figure>
+  <p>Each clock edge, a 32-bit register latches the whole output word: 21 bits become the next state, and the rest drive the serial out, the chip selects and the video DAC. The ROM rewrites every state bit each cycle, so registers A and B need no load enables. SCK is the system clock, inverted so peripherals sample half a cycle after the register changes.</p>
+  <p>Video rides on the SPI bus: the ROM issues a read to the SPI flash, which then streams the scanline onto MISO, one pixel per clock. Raw MISO feeds the video DAC as luma, with no gate: the ROM keeps every device deselected during sync and blanking, and a pull-down holds the idle bus at black. The ROM drives only sync. At 7.15909 MHz one NTSC line is exactly 455 cycles, and alternating pixels form the 3.58 MHz color carrier, so artifact color is possible.</p>
+  <p>Programming: the FT2232H's second channel drives a PROG line. PROG stops the oscillator and tristates the register's control byte (CS lines pulled high, so every SPI device is idle). Four 595s put a word on the NOR data bus; to set an address the FT2232H puts it on the data bus with NOR OE# high and steps the register clock, so the state register itself loads A0–A21. It then presents the data word and pulses WE#. The same MPSSE port writes the SPI flash. FT2232H pins come up high-impedance, so a pull-up on PROG boots into run mode. Sequence: <code>docs/interfaces.md</code>.</p>
+</section>
+
+<section>
+  <h2>Bit map</h2>
+  <table>
+    <thead><tr><th>Data</th><th>Destination</th><th>Address</th></tr></thead>
+    <tbody>
+      <tr><td>D0–D7</td><td>Register A</td><td>A0–A7</td></tr>
+      <tr><td>D8–D15</td><td>Register B</td><td>A8–A15</td></tr>
+      <tr><td>D16–D20</td><td>Sequence</td><td>A16–A20</td></tr>
+      <tr><td>D21</td><td>Ignored: register bit 21 samples MISO instead</td><td>A21</td></tr>
+      <tr><td>D22–D23</td><td>LEDs 0–1</td><td></td></tr>
+      <tr><td>D24</td><td>Serial out (MOSI)</td><td></td></tr>
+      <tr><td>D25</td><td>SPI flash CS</td><td></td></tr>
+      <tr><td>D26</td><td>SPI SRAM CS</td><td></td></tr>
+      <tr><td>D27</td><td>Dual UART CS (channel chosen by register address)</td><td></td></tr>
+      <tr><td>D28</td><td>Video sync</td><td></td></tr>
+      <tr><td>D29–D31</td><td>Spare, to a 1x4 header, plus LEDs 2–4</td><td></td></tr>
+    </tbody>
+  </table>
+  <p class="caption">D0–D15 come from the low NOR, D16–D31 from the high NOR. D0–D23 sit in the address bytes (enabled in PROG), D24–D31 in the control byte (off in PROG and reset). Luma is MISO itself.</p>
+</section>
+
+<section>
+  <h2>Key parts</h2>
+  <table data-rows="all">
+    <thead><tr><th>Block</th><th>MPN</th><th>LCSC</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td>State ROM ×2</td><td>SST39VF6401B-70-4I-EKE</td><td>C36836</td><td>TSOP-48 4M×16, 70 ns; footprint also takes MX29LV640E (C504703)</td></tr>
+      <tr><td>State register ×2</td><td>SN74LVC16374ADGGR</td><td>C7665</td><td>Bit 21 D input = MISO → A21</td></tr>
+      <tr><td>Clock</td><td>Abracon ASE-14.31818MHZ-LR-T + SN74LVC2G80</td><td>C1995362 / C2677743</td><td>÷ 2 = 7.15909 MHz; 2nd flip-flop re-times reset; 14.31818 MHz also clocks the UART</td></tr>
+      <tr><td>SCK driver</td><td>SN74LVC1G240DBVR</td><td>C7837</td><td>SCK = /clk, off in PROG/reset</td></tr>
+      <tr><td>Control enable</td><td>SN74LVC1G00DBVR</td><td>C7826</td><td>ctl_oe_n = NAND(prog_n, reset_n)</td></tr>
+      <tr><td>Supervisor</td><td>APX811-29UG-7</td><td>C110471</td><td>Manual reset from the FT2232H</td></tr>
+      <tr><td>SPI flash</td><td>W25Q128JVSIQ</td><td>C97521</td><td></td></tr>
+      <tr><td>SPI SRAM</td><td>23LC1024-I/SN</td><td>C48388</td><td></td></tr>
+      <tr><td>Dual UART</td><td>SC16IS762IPW</td><td>C729142</td><td>XTAL1 from the 14.31818 MHz oscillator; 9600 baud = ÷93 (+0.23 %); PS/2 on GPIO0/1</td></tr>
+      <tr><td>RS-232</td><td>MAX3232CSE+T</td><td>C7258</td><td>DE-9 male C75750, DTE</td></tr>
+      <tr><td>USB bridge</td><td>FT2232HL</td><td>C27882</td><td>12 MHz crystal C9002</td></tr>
+      <tr><td>USB-C</td><td>HRO TYPE-C-31-M-12</td><td>C165948</td><td>USBLC6-2SC6 ESD, 500 mA polyfuse</td></tr>
+      <tr><td>LDO</td><td>AP2112K-3.3</td><td>C51118</td><td>600 mA</td></tr>
+      <tr><td>Programmer</td><td>74HC595D ×4</td><td>C5947</td><td>Data bus only; address loads through the state register</td></tr>
+      <tr><td>Video buffer</td><td>SN74LVC2G34DBVR</td><td>C347589</td><td>560 Ω sync, 240 Ω luma: 0 / 0.31 / 1.02 V</td></tr>
+      <tr><td>Status LEDs ×5</td><td>Red 0603, picked</td><td></td><td>1 = lit, 1 kΩ ≈ 1.3 mA; LEDs 0–1 stay live in PROG</td></tr>
+      <tr><td>Connectors</td><td>MD-60SM Mini-DIN-6, AV-5 RCA</td><td>C22359735 / C18080</td><td></td></tr>
+    </tbody>
+  </table>
+  <p class="caption">The catalog reports zero stock for every part, so stock is unchecked.</p>
+</section>
+
+<section>
+  <h2>Decisions</h2>
+  <table>
+    <thead><tr><th>Topic</th><th>Decision</th></tr></thead>
+    <tbody>
+      <tr><td>State ROM</td><td>Two x16 NORs in parallel, shared 22-bit address, 32-bit output</td></tr>
+      <tr><td>Address</td><td>Two 8-bit registers, 5 sequence bits, 1 serial in</td></tr>
+      <tr><td>Chip selects</td><td>One spare NOR output bit per SPI device</td></tr>
+      <tr><td>UART</td><td>Dual SPI UART on the shared bus: ch A console over USB, ch B VT102 port</td></tr>
+      <tr><td>VT102 port</td><td>RS-232 levels on a DE-9 male, PC pinout; wired as a DTE, like a terminal</td></tr>
+      <tr><td>USB, power</td><td>FT2232H on USB-C; board runs from USB 5 V</td></tr>
+      <tr><td>Clock, SCK</td><td>14.31818 MHz oscillator ÷ 2 = 7.15909 MHz, free-running, no single-step; SCK is the inverted system clock. A DIP switch selects 14.31818 MHz direct to try per board (NOR out of spec)</td></tr>
+      <tr><td>Video</td><td>NTSC composite: luma = raw MISO, no blanking gate; sync from a NOR bit</td></tr>
+      <tr><td>Keyboard</td><td>PS/2 CLK/DATA on SC16IS762 GPIO0/1, 10k pull-ups to 3.3 V; inhibit = GPIO0 output low</td></tr>
+      <tr><td>NOR speed</td><td>70 ns grade, well inside the 140 ns cycle</td></tr>
+      <tr><td>ROM programming</td><td>In-circuit from FT2232H ch B: PROG stops the oscillator; the FT2232H steps the register clock to load addresses from the data bus; 4 data 595s; no readback; NORs soldered down, no sockets</td></tr>
+      <tr><td>SRAM, supply</td><td>SPI SRAM; 3.3 V surface-mount</td></tr>
+    </tbody>
+  </table>
+</section>
+
+</html>

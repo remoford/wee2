@@ -1,0 +1,533 @@
+.ELEC: @STD::Import {
+    .org     &= "atopile"
+    .project &= "electronics"
+}
+
+.PARTS := .ELEC::PARTS
+
+.NOR: @STD::Import {
+    .org     &= "jlc"
+    .project &= "C36836"
+    .version &= "0.1.0"
+}
+
+.REG: @STD::Import {
+    .org     &= "jlc"
+    .project &= "C7665"
+    .version &= "0.1.0"
+}
+
+
+.HDR: @STD::Import {
+    .org     &= "jlc"
+    .project &= "C492403"
+    .version &= "0.1.0"
+}
+
+# Core of the NOR state-machine computer.
+#
+# Two SST39VF6401B NOR flashes (4M x16, 70 ns) share a 22-bit address. The
+# footprint also takes the MX29LV640E: SST NC pins 15 and 47 are wired to the
+# MX RY/BY# net and BYTE# (high). Their 32 data outputs are clocked into two
+# SN74LVC16374 registers on every rising edge of clk (14.31818 MHz oscillator
+# halved by one flip-flop of a 74LVC2G80, or 14.31818 MHz direct via DIP
+# switch clk_switch). Register bit map (bit = NOR data bit):
+#   0..20  -> addr[0..20] (state)
+#   21     -> addr[21]; its D input is miso, NOT data[21] (MISO sample bit)
+#   22..23 -> led[0..1] (LED only)
+#   24..28 -> mosi, cs_flash_n, cs_sram_n, cs_uart_n, sync
+#   29..31 -> spare[0..2], to the 1x4 header, each also lights an LED
+# LEDs are active high (bit = 1 lights it): output -> 1k -> red LED -> GND,
+# about 1.3 mA. Bits 22..23 sit in an address byte, so they also flicker
+# during PROG address loads; 29..31 are dark in PROG and reset.
+# Output enables: bits 0..23 (address bytes) use addr_oe_n = NOT reset_n,
+# synchronised to rising clk by the second 2G80 flip-flop, so a run starts a
+# full clock period before the next edge. Bits 24..31 and the SCK driver use
+# ctl_oe_n = NAND(prog_n, reset_n): off in reset and while programming.
+# During reset the address pulls select address 0 and the register holds
+# ROM[0]; ROM[0]'s control bits should be idle.
+# SCK is the inverted clock: outputs change on rising clk (falling SCK) and
+# miso is sampled one clock later (SPI mode 0).
+#
+# Programming (prog_n low): the oscillator stops (its tri-state pin is
+# prog_n) and the FT2232H steps clk_2x through clk_step (1k). The address word
+# is put on the data bus by the programmer's 595s with NOR OE# high, A21 is
+# set on miso through a21_set (1k), and two clk_step rising edges latch it
+# into the address bytes (one edge in fast mode; a repeat latch is harmless).
+# Then the 595s present the data word and the FT2232H pulses nor_we_n.
+.Core: @type {
+    .power_3v3:   ELEC::V2::ElectricPowerInterface
+    .addr:        [22]ELEC::Electrical
+    .data:        [32]ELEC::Electrical
+    .clk:         ELEC::Electrical
+    .sck:         ELEC::Electrical
+    .mosi:        ELEC::Electrical
+    .miso:        ELEC::Electrical
+    .cs_flash_n:  ELEC::Electrical
+    .cs_sram_n:   ELEC::Electrical
+    .cs_uart_n:   ELEC::Electrical
+    .sync:        ELEC::Electrical
+    .reset_n:     ELEC::Electrical
+    .mr_n:        ELEC::Electrical
+    .prog_n:      ELEC::Electrical
+    .nor_oe_n:    ELEC::Electrical
+    .nor_we_n:    ELEC::Electrical
+    .nor_ry_by_n: ELEC::Electrical
+    .clk_2x:      ELEC::Electrical
+    .clk_step:    ELEC::Electrical
+    .a21_set:     ELEC::Electrical
+    .addr_oe_n:   ELEC::Electrical
+    .ctl_oe_n:    ELEC::Electrical
+    .spare:       [3]ELEC::Electrical
+    .led:         [2]ELEC::Electrical
+
+    .vcc := .power_3v3.vcc
+    .gnd := .power_3v3.gnd
+
+    # NOR A-pins are permuted (independently per chip) so the address bus
+    # routes without crossings: NOR ribbons -> registers on top, NOR-to-NOR
+    # links on the bottom layer. Contents are stored with the same
+    # permutation; the programmer must apply it to command addresses.
+    # ---- NOR flashes: nor[0] = data[0..15], nor[1] = data[16..31] ----
+    .nor:    [2]NOR::Microchip_Tech_SST39VF6401B_70_4I_EKE
+    .nor[0].A0     ~ .addr[10]
+    .nor[0].A1     ~ .addr[6]
+    .nor[0].A2     ~ .addr[14]
+    .nor[0].A3     ~ .addr[21]
+    .nor[0].A4     ~ .addr[4]
+    .nor[0].A5     ~ .addr[9]
+    .nor[0].A6     ~ .addr[17]
+    .nor[0].A7     ~ .addr[13]
+    .nor[0].A8     ~ .addr[20]
+    .nor[0].A9     ~ .addr[0]
+    .nor[0].A10    ~ .addr[16]
+    .nor[0].A11    ~ .addr[18]
+    .nor[0].A12    ~ .addr[1]
+    .nor[0].A13    ~ .addr[8]
+    .nor[0].A14    ~ .addr[5]
+    .nor[0].A15    ~ .addr[12]
+    .nor[0].A16    ~ .addr[2]
+    .nor[0].A17    ~ .addr[19]
+    .nor[0].A18    ~ .addr[3]
+    .nor[0].A19    ~ .addr[15]
+    .nor[0].A20    ~ .addr[7]
+    .nor[0].A21    ~ .addr[11]
+    .nor[0].DQ0    ~ .data[0]
+    .nor[0].DQ1    ~ .data[1]
+    .nor[0].DQ2    ~ .data[2]
+    .nor[0].DQ3    ~ .data[3]
+    .nor[0].DQ4    ~ .data[4]
+    .nor[0].DQ5    ~ .data[5]
+    .nor[0].DQ6    ~ .data[6]
+    .nor[0].DQ7    ~ .data[7]
+    .nor[0].DQ8    ~ .data[8]
+    .nor[0].DQ9    ~ .data[9]
+    .nor[0].DQ10   ~ .data[10]
+    .nor[0].DQ11   ~ .data[11]
+    .nor[0].DQ12   ~ .data[12]
+    .nor[0].DQ13   ~ .data[13]
+    .nor[0].DQ14   ~ .data[14]
+    .nor[0].DQ15   ~ .data[15]
+    .nor[0].VDD    ~ .vcc
+    .nor[0].VSS_27 ~ .gnd
+    .nor[0].VSS_46 ~ .gnd
+    .nor[0].NC_47  ~ .vcc
+    .nor[0].nCE    ~ .gnd
+    .nor[0].nOE    ~ .nor_oe_n
+    .nor[0].nWE    ~ .nor_we_n
+    .nor[0].NC_15  ~ .nor_ry_by_n
+    .nor[0].nRST   ~ .vcc
+    .nor[0].nWP    ~ .wp_acc
+    .nor[1].A0     ~ .addr[16]
+    .nor[1].A1     ~ .addr[0]
+    .nor[1].A2     ~ .addr[20]
+    .nor[1].A3     ~ .addr[15]
+    .nor[1].A4     ~ .addr[7]
+    .nor[1].A5     ~ .addr[11]
+    .nor[1].A6     ~ .addr[3]
+    .nor[1].A7     ~ .addr[19]
+    .nor[1].A8     ~ .addr[14]
+    .nor[1].A9     ~ .addr[6]
+    .nor[1].A10    ~ .addr[10]
+    .nor[1].A11    ~ .addr[2]
+    .nor[1].A12    ~ .addr[12]
+    .nor[1].A13    ~ .addr[5]
+    .nor[1].A14    ~ .addr[8]
+    .nor[1].A15    ~ .addr[1]
+    .nor[1].A16    ~ .addr[18]
+    .nor[1].A17    ~ .addr[13]
+    .nor[1].A18    ~ .addr[17]
+    .nor[1].A19    ~ .addr[21]
+    .nor[1].A20    ~ .addr[4]
+    .nor[1].A21    ~ .addr[9]
+    .nor[1].DQ0    ~ .data[16]
+    .nor[1].DQ1    ~ .data[17]
+    .nor[1].DQ2    ~ .data[18]
+    .nor[1].DQ3    ~ .data[19]
+    .nor[1].DQ4    ~ .data[20]
+    .nor[1].DQ5    ~ .data[21]
+    .nor[1].DQ6    ~ .data[22]
+    .nor[1].DQ7    ~ .data[23]
+    .nor[1].DQ8    ~ .data[24]
+    .nor[1].DQ9    ~ .data[25]
+    .nor[1].DQ10   ~ .data[26]
+    .nor[1].DQ11   ~ .data[27]
+    .nor[1].DQ12   ~ .data[28]
+    .nor[1].DQ13   ~ .data[29]
+    .nor[1].DQ14   ~ .data[30]
+    .nor[1].DQ15   ~ .data[31]
+    .nor[1].VDD    ~ .vcc
+    .nor[1].VSS_27 ~ .gnd
+    .nor[1].VSS_46 ~ .gnd
+    .nor[1].NC_47  ~ .vcc
+    .nor[1].nCE    ~ .gnd
+    .nor[1].nOE    ~ .nor_oe_n
+    .nor[1].nWE    ~ .nor_we_n
+    .nor[1].NC_15  ~ .nor_ry_by_n
+    .nor[1].nRST   ~ .vcc
+    .nor[1].nWP    ~ .wp_acc
+    .wp_acc: ELEC::Electrical
+
+    # ---- State register ----
+    .reg: [2]REG::Texas_Instruments_SN74LVC16374ADGGR
+    .reg[0].P1CLK  ~ .clk
+    .reg[0].P2CLK  ~ .clk
+    .reg[0].n1OE   ~ .addr_oe_n
+    .reg[0].n2OE   ~ .addr_oe_n
+    .reg[0].VCC_7  ~ .vcc
+    .reg[0].VCC_18 ~ .vcc
+    .reg[0].VCC_31 ~ .vcc
+    .reg[0].VCC_42 ~ .vcc
+    .reg[0].GND_4  ~ .gnd
+    .reg[0].GND_10 ~ .gnd
+    .reg[0].GND_15 ~ .gnd
+    .reg[0].GND_21 ~ .gnd
+    .reg[0].GND_28 ~ .gnd
+    .reg[0].GND_34 ~ .gnd
+    .reg[0].GND_39 ~ .gnd
+    .reg[0].GND_45 ~ .gnd
+    .reg[1].P1CLK  ~ .clk
+    .reg[1].P2CLK  ~ .clk
+    .reg[1].n1OE   ~ .addr_oe_n
+    .reg[1].n2OE   ~ .ctl_oe_n
+    .reg[1].VCC_7  ~ .vcc
+    .reg[1].VCC_18 ~ .vcc
+    .reg[1].VCC_31 ~ .vcc
+    .reg[1].VCC_42 ~ .vcc
+    .reg[1].GND_4  ~ .gnd
+    .reg[1].GND_10 ~ .gnd
+    .reg[1].GND_15 ~ .gnd
+    .reg[1].GND_21 ~ .gnd
+    .reg[1].GND_28 ~ .gnd
+    .reg[1].GND_34 ~ .gnd
+    .reg[1].GND_39 ~ .gnd
+    .reg[1].GND_45 ~ .gnd
+    # Bit permutation from scripts/layout/core_plan.py (docs/bit_map.md):
+    # each register bit sits under the NOR data pin that feeds it.
+    .reg[0].P1D1 ~ .data[0]
+    .reg[0].P1Q1 ~ .addr[0]
+    .reg[0].P1D2 ~ .data[8]
+    .reg[0].P1Q2 ~ .addr[20]
+    .reg[0].P1D3 ~ .data[1]
+    .reg[0].P1Q3 ~ .addr[15]
+    .reg[0].P1D4 ~ .data[9]
+    .reg[0].P1Q4 ~ .addr[7]
+    .reg[0].P1D5 ~ .data[2]
+    .reg[0].P1Q5 ~ .addr[11]
+    .reg[0].P1D6 ~ .data[10]
+    .reg[0].P1Q6 ~ .addr[3]
+    .reg[0].P1D7 ~ .data[3]
+    .reg[0].P1Q7 ~ .addr[19]
+    .reg[0].P1D8 ~ .data[11]
+    .reg[0].P1Q8 ~ .addr[13]
+    .reg[0].P2D1 ~ .data[4]
+    .reg[0].P2Q1 ~ .addr[17]
+    .reg[0].P2D2 ~ .data[12]
+    .reg[0].P2Q2 ~ .addr[9]
+    .reg[0].P2D3 ~ .data[5]
+    .reg[0].P2Q3 ~ .addr[4]
+    .reg[0].P2D4 ~ .data[13]
+    .reg[0].P2Q4 ~ .addr[21]
+    .reg[0].P2D5 ~ .data[6]
+    .reg[0].P2Q5 ~ .addr[14]
+    .reg[0].P2D6 ~ .data[14]
+    .reg[0].P2Q6 ~ .addr[6]
+    .reg[0].P2D7 ~ .data[7]
+    .reg[0].P2Q7 ~ .addr[10]
+    .reg[0].P2D8 ~ .data[15]
+    .reg[0].P2Q8 ~ .addr[2]
+    .reg[1].P1D1 ~ .miso
+    .reg[1].P1Q1 ~ .addr[16]
+    .reg[1].P1D2 ~ .data[24]
+    .reg[1].P1Q2 ~ .addr[18]
+    .reg[1].P1D3 ~ .data[17]
+    .reg[1].P1Q3 ~ .addr[1]
+    .reg[1].P1D4 ~ .data[25]
+    .reg[1].P1Q4 ~ .addr[8]
+    .reg[1].P1D5 ~ .data[18]
+    .reg[1].P1Q5 ~ .addr[5]
+    .reg[1].P1D6 ~ .data[26]
+    .reg[1].P1Q6 ~ .addr[12]
+    .reg[1].P1D7 ~ .data[19]
+    .reg[1].P1Q7 ~ .led[0]
+    .reg[1].P1D8 ~ .data[27]
+    .reg[1].P1Q8 ~ .led[1]
+    .reg[1].P2D1 ~ .data[20]
+    .reg[1].P2Q1 ~ .mosi
+    .reg[1].P2D2 ~ .data[28]
+    .reg[1].P2Q2 ~ .cs_flash_n
+    .reg[1].P2D3 ~ .data[21]
+    .reg[1].P2Q3 ~ .cs_sram_n
+    .reg[1].P2D4 ~ .data[29]
+    .reg[1].P2Q4 ~ .cs_uart_n
+    .reg[1].P2D5 ~ .data[22]
+    .reg[1].P2Q5 ~ .sync
+    .reg[1].P2D6 ~ .data[30]
+    .reg[1].P2Q6 ~ .spare[0]
+    .reg[1].P2D7 ~ .data[23]
+    .reg[1].P2Q7 ~ .spare[1]
+    .reg[1].P2D8 ~ .data[31]
+    .reg[1].P2Q8 ~ .spare[2]
+
+    # Programming access: the FT2232H sets the MISO sample bit through
+    # a21_set (1k, high-Z while the computer runs).
+    .a21_set_resistor: ELEC::Resistor
+    .a21_set_resistor.resistance &= 1kohm +/- 5%
+    .a21_set ~> .a21_set_resistor ~> .miso
+    @trait(_, .a21_set_resistor): PARTS::has_package_requirements {
+        .size &= PARTS::has_package_requirements::Size.I0402
+    }
+
+    # Spare register outputs (bits 29..31) plus ground on a 1x4 header.
+    .spare_header: HDR::XFCN_PZ254V_11_04P
+    .spare_header.'1' ~ .spare[0]
+    .spare_header.'2' ~ .spare[1]
+    .spare_header.'3' ~ .spare[2]
+    .spare_header.'4' ~ .gnd
+
+    # Blinkenlights: one red LED per spare output (led[0..1], spare[0..2]).
+    .status_led:          [5]ELEC::LED
+    .status_led_resistor: [5]ELEC::Resistor
+    @for(.status_led, {
+        .obj.color                 &= ELEC::LED::Color.RED
+        .obj.diode.forward_voltage &= 1.8V..2.4V
+        .obj.diode.max_current >= 10mA
+        @trait(_, .obj): PARTS::has_package_requirements {
+            .size &= PARTS::has_package_requirements::Size.I0603
+        }
+    })
+    @for(.status_led_resistor, {
+        .obj.resistance &= 1kohm +/- 5%
+        @trait(_, .obj): PARTS::has_package_requirements {
+            .size &= PARTS::has_package_requirements::Size.I0402
+        }
+    })
+    .led[0]   ~> .status_led_resistor[0] ~> .status_led[0] ~> .gnd
+    .led[1]   ~> .status_led_resistor[1] ~> .status_led[1] ~> .gnd
+    .spare[0] ~> .status_led_resistor[2] ~> .status_led[2] ~> .gnd
+    .spare[1] ~> .status_led_resistor[3] ~> .status_led[3] ~> .gnd
+    .spare[2] ~> .status_led_resistor[4] ~> .status_led[4] ~> .gnd
+
+    # ---- Pull resistors owned by core (docs/interfaces.md) ----
+    .addr_pulldown:    [22]ELEC::Resistor
+    .miso_pulldown:    ELEC::Resistor
+    .cs_flash_pullup:  ELEC::Resistor
+    .cs_sram_pullup:   ELEC::Resistor
+    .cs_uart_pullup:   ELEC::Resistor
+    .sync_pullup:      ELEC::Resistor
+    .nor_oe_pulldown:  ELEC::Resistor
+    .nor_we_pullup:    ELEC::Resistor
+    .nor_ry_by_pullup: ELEC::Resistor
+    .wp_acc_pullup:    ELEC::Resistor
+    .addr_pulldown[0].resistance  &= 10kohm +/- 5%
+    .addr[0]     ~> .addr_pulldown[0] ~> .gnd
+    @trait(_, .addr_pulldown[0]):  PARTS::has_package_requirements {
+        .size &= PARTS::has_package_requirements::Size.I0402
+    }
+    .addr_pulldown[1].resistance  &= 10kohm +/- 5%
+    .addr[1]     ~> .addr_pulldown[1] ~> .gnd
+    @trait(_, .addr_pulldown[1]):  PARTS::has_package_requirements {
+        .size &= PARTS::has_package_requirements::Size.I0402
+    }
+    .addr_pulldown[2].resistance  &= 10kohm +/- 5%
+    .addr[2]     ~> .addr_pulldown[2] ~> .gnd
+    @trait(_, .addr_pulldown[2]):  PARTS::has_package_requirements {
+        .size &= PARTS::has_package_requirements::Size.I0402
+    }
+    .addr_pulldown[3].resistance  &= 10kohm +/- 5%
+    .addr[3]     ~> .addr_pulldown[3] ~> .gnd
+    @trait(_, .addr_pulldown[3]):  PARTS::has_package_requirements {
+        .size &= PARTS::has_package_requirements::Size.I0402
+    }
+    .addr_pulldown[4].resistance  &= 10kohm +/- 5%
+    .addr[4]     ~> .addr_pulldown[4] ~> .gnd
+    @trait(_, .addr_pulldown[4]):  PARTS::has_package_requirements {
+        .size &= PARTS::has_package_requirements::Size.I0402
+    }
+    .addr_pulldown[5].resistance  &= 10kohm +/- 5%
+    .addr[5]     ~> .addr_pulldown[5] ~> .gnd
+    @trait(_, .addr_pulldown[5]):  PARTS::has_package_requirements {
+        .size &= PARTS::has_package_requirements::Size.I0402
+    }
+    .addr_pulldown[6].resistance  &= 10kohm +/- 5%
+    .addr[6]     ~> .addr_pulldown[6] ~> .gnd
+    @trait(_, .addr_pulldown[6]):  PARTS::has_package_requirements {
+        .size &= PARTS::has_package_requirements::Size.I0402
+    }
+    .addr_pulldown[7].resistance  &= 10kohm +/- 5%
+    .addr[7]     ~> .addr_pulldown[7] ~> .gnd
+    @trait(_, .addr_pulldown[7]):  PARTS::has_package_requirements {
+        .size &= PARTS::has_package_requirements::Size.I0402
+    }
+    .addr_pulldown[8].resistance  &= 10kohm +/- 5%
+    .addr[8]     ~> .addr_pulldown[8] ~> .gnd
+    @trait(_, .addr_pulldown[8]):  PARTS::has_package_requirements {
+        .size &= PARTS::has_package_requirements::Size.I0402
+    }
+    .addr_pulldown[9].resistance  &= 10kohm +/- 5%
+    .addr[9]     ~> .addr_pulldown[9] ~> .gnd
+    @trait(_, .addr_pulldown[9]):  PARTS::has_package_requirements {
+        .size &= PARTS::has_package_requirements::Size.I0402
+    }
+    .addr_pulldown[10].resistance &= 10kohm +/- 5%
+    .addr[10]    ~> .addr_pulldown[10] ~> .gnd
+    @trait(_, .addr_pulldown[10]): PARTS::has_package_requirements {
+        .size &= PARTS::has_package_requirements::Size.I0402
+    }
+    .addr_pulldown[11].resistance &= 10kohm +/- 5%
+    .addr[11]    ~> .addr_pulldown[11] ~> .gnd
+    @trait(_, .addr_pulldown[11]): PARTS::has_package_requirements {
+        .size &= PARTS::has_package_requirements::Size.I0402
+    }
+    .addr_pulldown[12].resistance &= 10kohm +/- 5%
+    .addr[12]    ~> .addr_pulldown[12] ~> .gnd
+    @trait(_, .addr_pulldown[12]): PARTS::has_package_requirements {
+        .size &= PARTS::has_package_requirements::Size.I0402
+    }
+    .addr_pulldown[13].resistance &= 10kohm +/- 5%
+    .addr[13]    ~> .addr_pulldown[13] ~> .gnd
+    @trait(_, .addr_pulldown[13]): PARTS::has_package_requirements {
+        .size &= PARTS::has_package_requirements::Size.I0402
+    }
+    .addr_pulldown[14].resistance &= 10kohm +/- 5%
+    .addr[14]    ~> .addr_pulldown[14] ~> .gnd
+    @trait(_, .addr_pulldown[14]): PARTS::has_package_requirements {
+        .size &= PARTS::has_package_requirements::Size.I0402
+    }
+    .addr_pulldown[15].resistance &= 10kohm +/- 5%
+    .addr[15]    ~> .addr_pulldown[15] ~> .gnd
+    @trait(_, .addr_pulldown[15]): PARTS::has_package_requirements {
+        .size &= PARTS::has_package_requirements::Size.I0402
+    }
+    .addr_pulldown[16].resistance &= 10kohm +/- 5%
+    .addr[16]    ~> .addr_pulldown[16] ~> .gnd
+    @trait(_, .addr_pulldown[16]): PARTS::has_package_requirements {
+        .size &= PARTS::has_package_requirements::Size.I0402
+    }
+    .addr_pulldown[17].resistance &= 10kohm +/- 5%
+    .addr[17]    ~> .addr_pulldown[17] ~> .gnd
+    @trait(_, .addr_pulldown[17]): PARTS::has_package_requirements {
+        .size &= PARTS::has_package_requirements::Size.I0402
+    }
+    .addr_pulldown[18].resistance &= 10kohm +/- 5%
+    .addr[18]    ~> .addr_pulldown[18] ~> .gnd
+    @trait(_, .addr_pulldown[18]): PARTS::has_package_requirements {
+        .size &= PARTS::has_package_requirements::Size.I0402
+    }
+    .addr_pulldown[19].resistance &= 10kohm +/- 5%
+    .addr[19]    ~> .addr_pulldown[19] ~> .gnd
+    @trait(_, .addr_pulldown[19]): PARTS::has_package_requirements {
+        .size &= PARTS::has_package_requirements::Size.I0402
+    }
+    .addr_pulldown[20].resistance &= 10kohm +/- 5%
+    .addr[20]    ~> .addr_pulldown[20] ~> .gnd
+    @trait(_, .addr_pulldown[20]): PARTS::has_package_requirements {
+        .size &= PARTS::has_package_requirements::Size.I0402
+    }
+    .addr_pulldown[21].resistance &= 10kohm +/- 5%
+    .addr[21]    ~> .addr_pulldown[21] ~> .gnd
+    @trait(_, .addr_pulldown[21]): PARTS::has_package_requirements {
+        .size &= PARTS::has_package_requirements::Size.I0402
+    }
+    .miso_pulldown.resistance     &= 47kohm +/- 5%
+    .miso        ~> .miso_pulldown ~> .gnd
+    @trait(_, .miso_pulldown):     PARTS::has_package_requirements {
+        .size &= PARTS::has_package_requirements::Size.I0402
+    }
+    .cs_flash_pullup.resistance   &= 10kohm +/- 5%
+    .cs_flash_n  ~> .cs_flash_pullup ~> .vcc
+    @trait(_, .cs_flash_pullup):   PARTS::has_package_requirements {
+        .size &= PARTS::has_package_requirements::Size.I0402
+    }
+    .cs_sram_pullup.resistance    &= 10kohm +/- 5%
+    .cs_sram_n   ~> .cs_sram_pullup ~> .vcc
+    @trait(_, .cs_sram_pullup):    PARTS::has_package_requirements {
+        .size &= PARTS::has_package_requirements::Size.I0402
+    }
+    .cs_uart_pullup.resistance    &= 10kohm +/- 5%
+    .cs_uart_n   ~> .cs_uart_pullup ~> .vcc
+    @trait(_, .cs_uart_pullup):    PARTS::has_package_requirements {
+        .size &= PARTS::has_package_requirements::Size.I0402
+    }
+    .sync_pullup.resistance       &= 10kohm +/- 5%
+    .sync        ~> .sync_pullup ~> .vcc
+    @trait(_, .sync_pullup):       PARTS::has_package_requirements {
+        .size &= PARTS::has_package_requirements::Size.I0402
+    }
+    .nor_oe_pulldown.resistance   &= 10kohm +/- 5%
+    .nor_oe_n    ~> .nor_oe_pulldown ~> .gnd
+    @trait(_, .nor_oe_pulldown):   PARTS::has_package_requirements {
+        .size &= PARTS::has_package_requirements::Size.I0402
+    }
+    .nor_we_pullup.resistance     &= 10kohm +/- 5%
+    .nor_we_n    ~> .nor_we_pullup ~> .vcc
+    @trait(_, .nor_we_pullup):     PARTS::has_package_requirements {
+        .size &= PARTS::has_package_requirements::Size.I0402
+    }
+    .nor_ry_by_pullup.resistance  &= 10kohm +/- 5%
+    .nor_ry_by_n ~> .nor_ry_by_pullup ~> .vcc
+    @trait(_, .nor_ry_by_pullup):  PARTS::has_package_requirements {
+        .size &= PARTS::has_package_requirements::Size.I0402
+    }
+    .wp_acc_pullup.resistance     &= 10kohm +/- 5%
+    .wp_acc      ~> .wp_acc_pullup ~> .vcc
+    @trait(_, .wp_acc_pullup):     PARTS::has_package_requirements {
+        .size &= PARTS::has_package_requirements::Size.I0402
+    }
+
+    # ---- Decoupling: 100 nF per supply pin, plus 10 uF bulk ----
+    .decoupling: [10]ELEC::Capacitor
+    @for(.decoupling, {
+        .obj.capacitance &= 100nF +/- 10%
+        .obj.max_voltage >= 6.3V
+        @trait(_, .obj): PARTS::has_package_requirements {
+            .size &= PARTS::has_package_requirements::Size.I0402
+        }
+    })
+    .nor[0].VDD    ~> .decoupling[0] ~> .nor[0].VSS_27
+    .nor[1].VDD    ~> .decoupling[1] ~> .nor[1].VSS_27
+    .reg[0].VCC_7  ~> .decoupling[2] ~> .reg[0].GND_4
+    .reg[0].VCC_18 ~> .decoupling[3] ~> .reg[0].GND_15
+    .reg[0].VCC_31 ~> .decoupling[4] ~> .reg[0].GND_34
+    .reg[0].VCC_42 ~> .decoupling[5] ~> .reg[0].GND_39
+    .reg[1].VCC_7  ~> .decoupling[6] ~> .reg[1].GND_4
+    .reg[1].VCC_18 ~> .decoupling[7] ~> .reg[1].GND_15
+    .reg[1].VCC_31 ~> .decoupling[8] ~> .reg[1].GND_34
+    .reg[1].VCC_42 ~> .decoupling[9] ~> .reg[1].GND_39
+    .bulk:       ELEC::Capacitor {
+        .capacitance &= 10uF +/- 20%
+        .max_voltage >= 10V
+        @trait(_): PARTS::has_package_requirements {
+            .size &= PARTS::has_package_requirements::Size.I0805
+        }
+    }
+    .vcc           ~> .bulk ~> .gnd
+}
+
+.CoreTest: @type {
+    .jlc_stackup: ELEC::JLC::PCB::JLC04161H_3313
+    @trait(_): ELEC::PCB::is_pcb { .stackup :=: jlc_stackup.stackup }
+    .rail: ELEC::V2::ElectricPowerBus { .voltage &= 3.3V +/- 5% }
+    .core:        Core
+    .rail.interface ~ .core.power_3v3
+}

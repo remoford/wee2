@@ -1,45 +1,160 @@
-/// nor-state-machine-computer - a small status-light board to explore atopile.
+/// nor-state-machine-computer: a serial computer whose state machine is a
+/// pair of parallel NOR flashes. See plans/nor-state-machine-computer.html
+/// and docs/interfaces.md (the net contract between modules).
 
 .ELEC: @STD::Import {
-    .project &= "electronics"
     .org     &= "atopile"
+    .project &= "electronics"
 }
 
-/// A reusable status light with a logic input and local power filtering.
-.StatusIndicator: @type {
-    .power:  ELEC::ElectricPower
-    .enable: ELEC::ElectricLogic
-    .enable.reference ~ .power
-
-    .current_limit: ELEC::Resistor {
-        .resistance &= 1kohm +/- 1%
-        @trait(_): ELEC::has_package_requirements { .size &= ELEC::SMDSize.Package_0402 }
-    }
-    .led:           ELEC::LED {
-        .color &= "GREEN"
-        @trait(_): ELEC::has_package_requirements { .size &= ELEC::SMDSize.Package_0805 }
-    }
-    .bypass:        ELEC::Capacitor {
-        .capacitance &= 100nF +/- 10%
-        @trait(_): ELEC::has_package_requirements { .size &= ELEC::SMDSize.Package_0402 }
-    }
-
-    .enable.line ~> .current_limit ~> .led ~> .power.lv
-    .power.hv    ~> .bypass ~> .power.lv
+.GEOM: @STD::Import {
+    .org     &= "atopile"
+    .project &= "geometry"
 }
+
+.CORE: @STD::Import { .uri &= "modules/core.ato" }
+.CLOCK: @STD::Import { .uri &= "modules/clock.ato" }
+.PERIPH: @STD::Import { .uri &= "modules/peripherals.ato" }
+.USB: @STD::Import { .uri &= "modules/usb_power.ato" }
+.PROG: @STD::Import { .uri &= "modules/programmer.ato" }
+.PS2V: @STD::Import { .uri &= "modules/ps2_video.ato" }
 
 .App: @type {
-    /// The stackup describes the board manufacturing capabilities; the
-    /// board's `is_pcb` selects it as the board's one stackup.
     .jlc_stackup: ELEC::JLC::PCB::JLC04161H_3313
-    @trait(_): ELEC::PCB::is_pcb { .stackup :=: jlc_stackup.stackup }
+    @trait(.pcb): ELEC::PCB::is_pcb { .stackup :=: jlc_stackup.stackup }
+    @trait(.fabrication, .pcb): ELEC::JLC::PCB::FR4_Process {
+        .mask.color     &= "GREEN"
+        .finish.finish  &= "LEAD_FREE_HASL"
+        .vias.min_drill &= 0.3mm
+        .vias.covering  &= "TENTED"
+    }
+    # Design rules: StandardDesignRules written out, with 0.127 mm (5 mil)
+    # track and space instead of 0.15 mm so the NOR/register address and data
+    # buses fit through the core strip. JLC 4-layer builds 0.09 mm. A bus-only
+    # override is exported but the router sizes tracks from the board rule.
+    .rule_clearance: ELEC::PCB::LayoutRules::Manufacturing::Clearance { .minimum >= 0.127mm }
+    .rule_track_width: ELEC::PCB::LayoutRules::Manufacturing::TrackWidth { .minimum >= 0.127mm }
+    .rule_connection_width: ELEC::PCB::LayoutRules::Design::ConnectionWidth { .minimum >= 0.12mm }
+    .rule_edge_clearance: ELEC::PCB::LayoutRules::Manufacturing::EdgeClearance { .minimum >= 0.3mm }
+    .rule_hole_size: ELEC::PCB::LayoutRules::Manufacturing::HoleSize { .via_minimum >= 0.3mm }
+    .rule_via_diameter: ELEC::PCB::LayoutRules::Manufacturing::ViaDiameter { .minimum >= 0.6mm }
+    .rule_annular_ring: ELEC::PCB::LayoutRules::Manufacturing::AnnularRing { .minimum >= 0.15mm }
+    .rule_hole_clearance:      ELEC::PCB::LayoutRules::Manufacturing::HoleClearance {
+        .minimum >= 0.25mm
+    }
+    .rule_hole_to_hole:        ELEC::PCB::LayoutRules::Manufacturing::HoleToHoleClearance {
+        .minimum >= 0.5mm
+    }
+    .rule_silk_clearance:      ELEC::PCB::LayoutRules::Manufacturing::SilkClearance {
+        .minimum >= 0.15mm
+    }
+    .rule_courtyard_clearance: ELEC::PCB::LayoutRules::Design::CourtyardClearance {
+        .minimum >= 0.15mm
+    }
 
-    /// The board runs from a 3.3 V rail and exposes one logic input.
-    .power_3v3: ELEC::ElectricPower { .voltage &= 3.3V +/- 5% }
-    .status_enable: ELEC::ElectricLogic
-    .status_light:  StatusIndicator
+    # 300 x 300 mm. Rear edge (top, +y up) carries USB-C, DE-9, Mini-DIN
+    # and RCA.
+    .outline:       GEOM::RectangularBoardShape {
+        .x                 &= 300mm
+        .y                 &= 300mm
+        .corner_radius     &= 3mm
+        .dimension_markers &= true
+    }
+    .mounting_hole: [4]ELEC::MountingHole
+    @for(.mounting_hole, {
+        .obj.diameter     &= 3.2mm
+        .obj.plated       &= true
+        .obj.annular_ring &= 0.5mm
+    })
 
-    .power_3v3     ~ .status_enable.reference
-    .power_3v3     ~ .status_light.power
-    .status_enable ~ .status_light.enable
+    # Rails: USB-C 5 V and the 3.3 V LDO, both sourced in usb_power.
+    .rail_5v: ELEC::V2::ElectricPowerBus { .voltage &= 5V +/- 10% }
+    .rail_3v3: ELEC::V2::ElectricPowerBus { .voltage &= 3.3V +/- 5% }
+
+    .usb_power:   USB::UsbPower
+    .core:        CORE::Core
+    .clock:       CLOCK::Clock
+    .peripherals: PERIPH::Peripherals
+    .programmer:  PROG::Programmer
+    .ps2_video:   PS2V::Ps2Video
+
+    .rail_5v.interface        ~ .usb_power.power_5v
+    .rail_5v.interface        ~ .ps2_video.power_5v
+    .rail_3v3.interface       ~ .usb_power.power_3v3
+    .rail_3v3.interface       ~ .core.power_3v3
+    .rail_3v3.interface       ~ .clock.power_3v3
+    .rail_3v3.interface       ~ .peripherals.power_3v3
+    .rail_3v3.interface       ~ .programmer.power_3v3
+    .rail_3v3.interface       ~ .ps2_video.power_3v3
+    .mounting_hole[0].contact ~ .rail_3v3.interface.gnd
+    .mounting_hole[1].contact ~ .rail_3v3.interface.gnd
+    .mounting_hole[2].contact ~ .rail_3v3.interface.gnd
+    .mounting_hole[3].contact ~ .rail_3v3.interface.gnd
+
+    # Shared nets (docs/interfaces.md): join same-named ports.
+    .core.sck               ~ .peripherals.sck ~ .usb_power.sck ~ .programmer.sck
+    .core.mosi              ~ .peripherals.mosi ~ .usb_power.mosi ~ .programmer.mosi
+    .core.miso              ~ .peripherals.miso ~ .usb_power.miso ~ .ps2_video.miso
+    .core.cs_flash_n        ~ .peripherals.cs_flash_n ~ .usb_power.cs_flash_n
+    .core.cs_sram_n         ~ .peripherals.cs_sram_n ~ .usb_power.cs_sram_n
+    .core.cs_uart_n         ~ .peripherals.cs_uart_n
+    .core.sync              ~ .ps2_video.sync
+    .peripherals.ps2_clk    ~ .ps2_video.ps2_clk
+    .peripherals.ps2_data   ~ .ps2_video.ps2_data
+    .core.clk_2x            ~ .peripherals.uart_clk
+    .core.reset_n           ~ .peripherals.reset_n
+    .core.mr_n              ~ .usb_power.mr_n
+    .core.prog_n            ~ .usb_power.prog_n
+    .core.nor_oe_n          ~ .usb_power.nor_oe_n
+    .core.nor_we_n          ~ .usb_power.nor_we_n
+    .core.nor_ry_by_n       ~ .usb_power.nor_ry_by_n
+    .peripherals.console_tx ~ .usb_power.console_tx
+    .peripherals.console_rx ~ .usb_power.console_rx
+    .usb_power.latch        ~ .programmer.latch
+    .usb_power.data_oe_n    ~ .programmer.data_oe_n
+    .usb_power.clk_step     ~ .core.clk_step
+    .usb_power.a21_set      ~ .core.a21_set
+    # Clock / reset group (modules/clock.ato) <-> core.
+    .clock.clk       ~ .core.clk
+    .clock.clk_2x    ~ .core.clk_2x
+    .clock.sck       ~ .core.sck
+    .clock.reset_n   ~ .core.reset_n
+    .clock.mr_n      ~ .core.mr_n
+    .clock.prog_n    ~ .core.prog_n
+    .clock.clk_step  ~ .core.clk_step
+    .clock.addr_oe_n ~ .core.addr_oe_n
+    .clock.ctl_oe_n  ~ .core.ctl_oe_n
+    # Data bus: core <-> programmer (the address comes from the core registers).
+    .core.data[0]  ~ .programmer.data[0]
+    .core.data[1]  ~ .programmer.data[1]
+    .core.data[2]  ~ .programmer.data[2]
+    .core.data[3]  ~ .programmer.data[3]
+    .core.data[4]  ~ .programmer.data[4]
+    .core.data[5]  ~ .programmer.data[5]
+    .core.data[6]  ~ .programmer.data[6]
+    .core.data[7]  ~ .programmer.data[7]
+    .core.data[8]  ~ .programmer.data[8]
+    .core.data[9]  ~ .programmer.data[9]
+    .core.data[10] ~ .programmer.data[10]
+    .core.data[11] ~ .programmer.data[11]
+    .core.data[12] ~ .programmer.data[12]
+    .core.data[13] ~ .programmer.data[13]
+    .core.data[14] ~ .programmer.data[14]
+    .core.data[15] ~ .programmer.data[15]
+    .core.data[16] ~ .programmer.data[16]
+    .core.data[17] ~ .programmer.data[17]
+    .core.data[18] ~ .programmer.data[18]
+    .core.data[19] ~ .programmer.data[19]
+    .core.data[20] ~ .programmer.data[20]
+    .core.data[21] ~ .programmer.data[21]
+    .core.data[22] ~ .programmer.data[22]
+    .core.data[23] ~ .programmer.data[23]
+    .core.data[24] ~ .programmer.data[24]
+    .core.data[25] ~ .programmer.data[25]
+    .core.data[26] ~ .programmer.data[26]
+    .core.data[27] ~ .programmer.data[27]
+    .core.data[28] ~ .programmer.data[28]
+    .core.data[29] ~ .programmer.data[29]
+    .core.data[30] ~ .programmer.data[30]
+    .core.data[31] ~ .programmer.data[31]
 }

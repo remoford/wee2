@@ -1,0 +1,223 @@
+/// SPI peripherals: W25Q128JV NOR flash (video scanline source), 23LC1024
+/// SPI SRAM and SC16IS762 dual UART (channel A to the FT2232H console,
+/// channel B through a MAX3232 to a DE-9 male DTE port).
+/// All devices share sck/mosi/miso (SPI mode 0); chip selects are active low
+/// and pulled up in core.
+
+.ELEC: @STD::Import {
+    .project &= "electronics"
+    .org     &= "atopile"
+}
+
+# Winbond W25Q128JVSIQ, SOIC-8 208 mil (LCSC C97521)
+.FLASH: @STD::Import {
+    .org     &= "jlc"
+    .project &= "C97521"
+    .version &= "0.1.0"
+}
+
+# Microchip 23LC1024-I/SN, SOIC-8 (LCSC C48388)
+.SRAM: @STD::Import {
+    .org     &= "jlc"
+    .project &= "C48388"
+    .version &= "0.1.0"
+}
+
+# NXP SC16IS762IPW,128, TSSOP-28 (LCSC C729142)
+.UART: @STD::Import {
+    .org     &= "jlc"
+    .project &= "C729142"
+    .version &= "0.1.0"
+}
+
+# Maxim MAX3232CSE+T, SOIC-16 (LCSC C7258)
+.RS232: @STD::Import {
+    .org     &= "jlc"
+    .project &= "C7258"
+    .version &= "0.1.0"
+}
+
+# CONNFLY DS1037-09MNAKT74-0CC, DE-9 male right angle (LCSC C75750)
+.DE9: @STD::Import {
+    .org     &= "jlc"
+    .project &= "C75750"
+    .version &= "0.1.0"
+}
+
+/// 100 nF X7R 0402 decoupling capacitor.
+.Decouple100n: @type {
+    .cap: ELEC::Capacitor {
+        .capacitance &= 100nF +/- 10%
+        .max_voltage &= 10V..50V
+        @trait(_): ELEC::has_package_requirements { .size &= ELEC::SMDSize.Package_0402 }
+    }
+}
+
+/// 10 kohm 0402 pull resistor.
+.Pull10k: @type {
+    .res: ELEC::Resistor {
+        .resistance &= 10kohm +/- 1%
+        @trait(_): ELEC::has_package_requirements { .size &= ELEC::SMDSize.Package_0402 }
+    }
+}
+
+.Peripherals: @type {
+    .power_3v3:  ELEC::V2::ElectricPowerInterface
+    .sck:        ELEC::Electrical
+    .mosi:       ELEC::Electrical
+    .miso:       ELEC::Electrical
+    .cs_flash_n: ELEC::Electrical
+    .cs_sram_n:  ELEC::Electrical
+    .cs_uart_n:  ELEC::Electrical
+    .reset_n:    ELEC::Electrical
+    .console_tx: ELEC::Electrical
+    .console_rx: ELEC::Electrical
+    .uart_clk:   ELEC::Electrical
+    .ps2_clk:    ELEC::Electrical
+    .ps2_data:   ELEC::Electrical
+
+    .vcc := .power_3v3.vcc
+    .gnd := .power_3v3.gnd
+
+    # Module bulk capacitor for the 3.3 V rail
+    .bulk: ELEC::Capacitor {
+        .capacitance &= 10uF +/- 20%
+        .max_voltage &= 10V..50V
+        @trait(_): ELEC::has_package_requirements { .size &= ELEC::SMDSize.Package_0805 }
+    }
+    .vcc ~> .bulk ~> .gnd
+
+    # ---------------------------------------------------------------- flash
+    # W25Q128JV: standard SPI, Read Data (03h) / Fast Read (0Bh) auto-increment
+    # through the whole array while CLK runs and /CS stays low.
+    .flash:          FLASH::Winbond_Elec_W25Q128JVSIQ
+    .flash.VCC ~  .vcc
+    .flash.GND ~  .gnd
+    .flash.nCS ~  .cs_flash_n
+    .flash.CLK ~  .sck
+    .flash.DI  ~  .mosi
+    .flash.DO  ~  .miso
+    .flash_decouple: Decouple100n
+    .flash.VCC ~> .flash_decouple.cap ~> .flash.GND
+    # /WP (IO2) and /HOLD (IO3) held high (QE = 0, standard SPI only)
+    .flash_wp_pullup:   Pull10k
+    .flash_hold_pullup: Pull10k
+    .vcc ~> .flash_wp_pullup.res ~> .flash.IO2
+    .vcc ~> .flash_hold_pullup.res ~> .flash.IO3
+
+    # ----------------------------------------------------------------- SRAM
+    .sram:          SRAM::Microchip_Tech_23LC1024_I_SN
+    .sram.VCC     ~  .vcc
+    .sram.VSS     ~  .gnd
+    .sram.nCS     ~  .cs_sram_n
+    .sram.SCK     ~  .sck
+    .sram.SI_SIO0 ~  .mosi
+    .sram.SO_SIO1 ~  .miso
+    .sram_decouple: Decouple100n
+    .sram.VCC     ~> .sram_decouple.cap ~> .sram.VSS
+    # HOLD must be held high; SIO2 (unused in SPI mode) must not float,
+    # pulled high to allow recovery from an accidental EQIO (DS20005142C 3.3).
+    .sram_hold_pullup: Pull10k
+    .sram_sio2_pullup: Pull10k
+    .vcc ~> .sram_hold_pullup.res ~> .sram.HOLDh_SIO3
+    .vcc ~> .sram_sio2_pullup.res ~> .sram.SIO2
+
+    # ----------------------------------------------------------------- UART
+    .uart:          UART::NXP_Semicon_SC16IS762IPW_128
+    .uart.VDD ~  .vcc
+    .uart.VSS ~  .gnd
+    .uart_decouple: Decouple100n
+    .uart.VDD ~> .uart_decouple.cap ~> .uart.VSS
+    # SPI mode: I2C/SPI low; SDA/VSS must go to VSS in SPI mode.
+    .uart.nI2C_SPI ~ .gnd
+    .uart.SDA_VSS  ~ .gnd
+    .uart.nA0_CS   ~ .cs_uart_n
+    .uart.A1_SI    ~ .mosi
+    .uart.n_c_SO   ~ .miso
+    .uart.SCL_SCLK ~ .sck
+    # RESET is active low
+    .uart.nRESET ~ .reset_n
+    # IRQ: open drain, datasheet requires 1 kohm to VDD at 3.3 V. Unused by
+    # the state machine; left as a pulled-up node.
+    .uart_irq_pullup: ELEC::Resistor {
+        .resistance &= 1kohm +/- 1%
+        @trait(_): ELEC::has_package_requirements { .size &= ELEC::SMDSize.Package_0402 }
+    }
+    .vcc ~> .uart_irq_pullup ~> .uart.nIRQ
+
+    # Channel A: console to the FT2232H, no flow control
+    .uart.TXA   ~ .console_tx
+    .uart.RXA   ~ .console_rx
+    .uart.nCTSA ~ .gnd
+    # nRTSA unused output, left open
+
+    # GPIO0..7 are inputs after reset with no internal pulls: pull them high.
+    .gpio_pullups: [8]Pull10k
+    .vcc ~> .gpio_pullups[0].res ~> .uart.nGPIO0_DSRB
+    .vcc ~> .gpio_pullups[1].res ~> .uart.nGPIO1_DTRB
+    .vcc ~> .gpio_pullups[2].res ~> .uart.nGPIO2_CDB
+    .vcc ~> .gpio_pullups[3].res ~> .uart.nGPIO3_RIB
+    .vcc ~> .gpio_pullups[4].res ~> .uart.nGPIO4_DSRA
+    .vcc ~> .gpio_pullups[5].res ~> .uart.nGPIO5_DTRA
+    .vcc ~> .gpio_pullups[6].res ~> .uart.nGPIO6_CDA
+    .vcc ~> .gpio_pullups[7].res ~> .uart.nGPIO7_RIA
+
+    # PS/2 keyboard on GPIO0 (CLK) and GPIO1 (DATA). The 10k pull-ups above
+    # to 3.3 V are the bus pull-ups (GPIO inputs tolerate 5.5 V only while
+    # VDD is up, 3.8 V unpowered, so the bus is not pulled to 5 V). Inhibit:
+    # set GPIO0 to output and write 0; release by setting it back to input
+    # (never drive a PS/2 line high).
+    .uart.nGPIO0_DSRB ~ .ps2_clk
+    .uart.nGPIO1_DTRB ~ .ps2_data
+
+    # UART clock: external 14.31818 MHz from the core oscillator (clk_2x).
+    # XTAL2 is left open, as the datasheet requires for an external clock.
+    # 9600 baud: divisor 93 (+0.23 %); 19200: divisor 47 (-0.83 %).
+    .uart.XTAL1 ~ .uart_clk
+
+    # ---------------------------------------------------- RS-232 channel B
+    .rs232:          RS232::Analog_Devices_Inc_Maxim_Integrated_MAX3232CSE_T
+    .rs232.VCC ~  .vcc
+    .rs232.GND ~  .gnd
+    .rs232_decouple: Decouple100n
+    .rs232.VCC ~> .rs232_decouple.cap ~> .rs232.GND
+    # Charge pump: C1..C4 = 0.1 uF at VCC = 3.3 V +/- 0.3 V
+    .pump_caps: [4]ELEC::Capacitor
+    @for(.pump_caps, {
+        .obj.capacitance &= 100nF +/- 10%
+        .obj.max_voltage &= 16V..100V
+        @trait(_, .obj): ELEC::has_package_requirements { .size &= ELEC::SMDSize.Package_0402 }
+    })
+    .rs232.C1pos ~> .pump_caps[0] ~> .rs232.C1neg
+    .rs232.C2pos ~> .pump_caps[1] ~> .rs232.C2neg
+    .rs232.Vpos  ~> .pump_caps[2] ~> .gnd
+    .gnd         ~> .pump_caps[3] ~> .rs232.Vneg
+
+    # DE-9 male, DTE (PC) pinout
+    .serial_port: DE9::CONNFLY_Elec_DS1037_09MNAKT74_0CC
+    .serial_port.'5' ~ .gnd
+    .serial_port.MH1 ~ .gnd
+    .serial_port.MH2 ~ .gnd
+    # TxD (pin 3) <- T1OUT <- T1IN <- TXB
+    .uart.TXB    ~ .rs232.T1IN
+    .rs232.T1OUT ~ .serial_port.'3'
+    # RxD (pin 2) -> R1IN -> R1OUT -> RXB
+    .serial_port.'2' ~ .rs232.R1IN
+    .rs232.R1OUT     ~ .uart.RXB
+    # RTS (pin 7) <- T2OUT <- T2IN <- RTSB
+    .uart.nRTSB  ~ .rs232.T2IN
+    .rs232.T2OUT ~ .serial_port.'7'
+    # CTS (pin 8) -> R2IN -> R2OUT -> CTSB
+    .serial_port.'8' ~ .rs232.R2IN
+    .rs232.R2OUT     ~ .uart.nCTSB
+    # DE-9 pins 1 (DCD), 4 (DTR), 6 (DSR), 9 (RI) not connected
+}
+
+.PeripheralsTest: @type {
+    .jlc_stackup: ELEC::JLC::PCB::JLC04161H_3313
+    @trait(_): ELEC::PCB::is_pcb { .stackup :=: jlc_stackup.stackup }
+
+    .power_3v3: ELEC::V2::ElectricPowerBus { .voltage &= 3.3V +/- 5% }
+    .peripherals: Peripherals
+    .power_3v3.interface ~ .peripherals.power_3v3
+}

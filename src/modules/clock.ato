@@ -1,0 +1,175 @@
+.ELEC: @STD::Import {
+    .org     &= "atopile"
+    .project &= "electronics"
+}
+
+.PARTS := .ELEC::PARTS
+
+.OSC: @STD::Import {
+    .org     &= "jlc"
+    .project &= "C1995362"
+    .version &= "0.1.0"
+}
+
+.DFF: @STD::Import {
+    .org     &= "jlc"
+    .project &= "C2677743"
+    .version &= "0.1.0"
+}
+
+.SUP: @STD::Import {
+    .org     &= "jlc"
+    .project &= "C110471"
+    .version &= "0.1.0"
+}
+
+.NAND: @STD::Import {
+    .org     &= "jlc"
+    .project &= "C7826"
+    .version &= "0.1.0"
+}
+
+.INV: @STD::Import {
+    .org     &= "jlc"
+    .project &= "C7837"
+    .version &= "0.1.0"
+}
+
+.MUX: @STD::Import {
+    .org     &= "jlc"
+    .project &= "C503437"
+    .version &= "0.1.0"
+}
+
+.SW: @STD::Import {
+    .org     &= "jlc"
+    .project &= "C221943"
+    .version &= "0.1.0"
+}
+
+# Clock, reset and register-enable logic. Split from Core so the layout can
+# place it as one group (top-right corner); it reaches the core through only
+# clk, addr_oe_n and ctl_oe_n.
+#
+# 14.31818 MHz (4x NTSC colour carrier) oscillator, halved by a toggle
+# flip-flop into a 50% duty 7.15909 MHz clk, or passed direct via the DIP
+# switch. addr_oe_n = NOT reset_n synchronised to rising clk. ctl_oe_n =
+# NAND(prog_n, reset_n). SCK is the inverted clock, high-Z while ctl_oe_n is
+# high. Programming (prog_n low) stops the oscillator; the FT2232H steps
+# clk_2x through clk_step (1k).
+.Clock: @type {
+    .power_3v3: ELEC::V2::ElectricPowerInterface
+    .clk:       ELEC::Electrical
+    .clk_2x:    ELEC::Electrical
+    .sck:       ELEC::Electrical
+    .reset_n:   ELEC::Electrical
+    .mr_n:      ELEC::Electrical
+    .prog_n:    ELEC::Electrical
+    .clk_step:  ELEC::Electrical
+    .addr_oe_n: ELEC::Electrical
+    .ctl_oe_n:  ELEC::Electrical
+
+    .vcc := .power_3v3.vcc
+    .gnd := .power_3v3.gnd
+
+    .osc: OSC::Abracon_LLC_ASE_14_31818MHZ_LR_T
+    .osc.VDD       ~ .vcc
+    .osc.GND_Case  ~ .gnd
+    .osc.Output    ~ .clk_2x
+    .osc.Tri_State ~ .prog_n
+
+    # 74LVC2G80: flip-flop 1 halves clk_2x (nQ fed back to D); flip-flop 2
+    # synchronises the end of reset to rising clk (addr_oe_n = NOT reset_n).
+    .clk_divider: DFF::Texas_Instruments_SN74LVC2G80DCTR
+    .clk_divider.VCC   ~ .vcc
+    .clk_divider.GND   ~ .gnd
+    .clk_divider.P1CLK ~ .clk_2x
+    .clk_divider.n1Q   ~ .clk_div
+    .clk_divider.P1D   ~ .clk_div
+    .clk_divider.P2CLK ~ .clk
+    .clk_divider.P2D   ~ .reset_n
+    .clk_divider.n2Q   ~ .addr_oe_n
+    .clk_div:     ELEC::Electrical
+
+    .clk_step_resistor: ELEC::Resistor
+    .clk_step_resistor.resistance &= 1kohm +/- 5%
+    .clk_step ~> .clk_step_resistor ~> .clk_2x
+    @trait(_, .clk_step_resistor): PARTS::has_package_requirements {
+        .size &= PARTS::has_package_requirements::Size.I0402
+    }
+
+    # Clock-select DIP switch into a 2:1 mux (switch carries only DC).
+    # OFF (default): clk = 14.31818 MHz / 2. ON: 14.31818 MHz direct.
+    .clk_mux:      MUX::Nexperia_74LVC1G157GV_125
+    .clk_mux.VCC   ~ .vcc
+    .clk_mux.GND   ~ .gnd
+    .clk_mux.I0    ~ .clk_div
+    .clk_mux.I1    ~ .clk_2x
+    .clk_mux.S     ~ .clk_fast_sel
+    .clk_mux.Y     ~ .clk
+    .clk_fast_sel: ELEC::Electrical
+    .clk_switch:   SW::C_K_SDA01H0SBR
+    .clk_switch.A1 ~ .vcc
+    .clk_switch.A2 ~ .clk_fast_sel
+
+    .sck_driver: INV::Texas_Instruments_SN74LVC1G240DBVR
+    .sck_driver.VCC ~ .vcc
+    .sck_driver.GND ~ .gnd
+    .sck_driver.A   ~ .clk
+    .sck_driver.Y   ~ .sck
+    .sck_driver.nOE ~ .ctl_oe_n
+
+    .reg_enable: NAND::Texas_Instruments_SN74LVC1G00DBVR
+    .reg_enable.VCC ~ .vcc
+    .reg_enable.GND ~ .gnd
+    .reg_enable.A   ~ .prog_n
+    .reg_enable.B   ~ .reset_n
+    .reg_enable.Y   ~ .ctl_oe_n
+
+    # 2.93 V supervisor, push-pull active-low reset, manual reset from the FT2232H.
+    .supervisor: SUP::Diodes_Incorporated_APX811_29UG_7
+    .supervisor.VCC    ~ .vcc
+    .supervisor.GND    ~ .gnd
+    .supervisor.nRESET ~ .reset_n
+    .supervisor.nMR    ~ .mr_n
+
+    .sck_pulldown:          ELEC::Resistor
+    .mr_pullup:             ELEC::Resistor
+    .prog_pullup:           ELEC::Resistor
+    .clk_fast_sel_pulldown: ELEC::Resistor
+    .sck_pulldown.resistance          &= 10kohm +/- 5%
+    .sck          ~> .sck_pulldown ~> .gnd
+    @trait(_, .sck_pulldown):          PARTS::has_package_requirements {
+        .size &= PARTS::has_package_requirements::Size.I0402
+    }
+    .mr_pullup.resistance             &= 10kohm +/- 5%
+    .mr_n         ~> .mr_pullup ~> .vcc
+    @trait(_, .mr_pullup):             PARTS::has_package_requirements {
+        .size &= PARTS::has_package_requirements::Size.I0402
+    }
+    .prog_pullup.resistance           &= 10kohm +/- 5%
+    .prog_n       ~> .prog_pullup ~> .vcc
+    @trait(_, .prog_pullup):           PARTS::has_package_requirements {
+        .size &= PARTS::has_package_requirements::Size.I0402
+    }
+    .clk_fast_sel_pulldown.resistance &= 10kohm +/- 5%
+    .clk_fast_sel ~> .clk_fast_sel_pulldown ~> .gnd
+    @trait(_, .clk_fast_sel_pulldown): PARTS::has_package_requirements {
+        .size &= PARTS::has_package_requirements::Size.I0402
+    }
+
+    .decoupling: [6]ELEC::Capacitor
+    @for(.decoupling, {
+        .obj.capacitance &= 100nF +/- 10%
+        .obj.max_voltage >= 6.3V
+        @trait(_, .obj): PARTS::has_package_requirements {
+            .size &= PARTS::has_package_requirements::Size.I0402
+        }
+    })
+    .sck_driver.VCC  ~> .decoupling[0] ~> .sck_driver.GND
+    .reg_enable.VCC  ~> .decoupling[1] ~> .reg_enable.GND
+    .clk_divider.VCC ~> .decoupling[2] ~> .clk_divider.GND
+    .clk_mux.VCC     ~> .decoupling[3] ~> .clk_mux.GND
+    .osc.VDD         ~> .decoupling[4] ~> .osc.GND_Case
+    .supervisor.VCC  ~> .decoupling[5] ~> .supervisor.GND
+}

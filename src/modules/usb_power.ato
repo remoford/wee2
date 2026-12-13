@@ -1,0 +1,369 @@
+.ELEC: @STD::Import {
+    .project &= "electronics"
+    .org     &= "atopile"
+}
+
+# FTDI FT2232HL (LQFP-64), dual-channel USB 2.0 HS bridge
+.FT: @STD::Import {
+    .org     &= "jlc"
+    .project &= "C27882"
+    .version &= "0.1.0"
+}
+
+# HRO TYPE-C-31-M-12, 16-pin USB 2.0 Type-C receptacle
+.USBC: @STD::Import {
+    .org     &= "jlc"
+    .project &= "C165948"
+    .version &= "0.1.0"
+}
+
+# ST USBLC6-2SC6, D+/D- and VBUS ESD clamp
+.ESD: @STD::Import {
+    .org     &= "jlc"
+    .project &= "C7519"
+    .version &= "0.1.0"
+}
+
+# JK-mSMD050, 500 mA hold / 1 A trip PTC (1812)
+.PTC: @STD::Import {
+    .org     &= "jlc"
+    .project &= "C369167"
+    .version &= "0.1.0"
+}
+
+# Diodes AP2112K-3.3TRG1, 600 mA LDO (SOT-23-5)
+.LDO: @STD::Import {
+    .org     &= "jlc"
+    .project &= "C51118"
+    .version &= "0.1.0"
+}
+
+# YXC X322512MSB4SI, 12 MHz 20 pF crystal (3225)
+.XTAL: @STD::Import {
+    .org     &= "jlc"
+    .project &= "C9002"
+    .version &= "0.1.0"
+}
+
+# Murata BLM18PG221SN1D ferrite bead (0603), VPHY / VPLL filters
+.FB: @STD::Import {
+    .org     &= "jlc"
+    .project &= "C80165"
+    .version &= "0.1.0"
+}
+
+/// 100 nF 0402 X7R decoupling capacitor.
+.Decap100n: @type {
+    .cap: ELEC::Capacitor {
+        .capacitance             &= 100nF +/- 10%
+        .max_voltage >= 10V
+        .temperature_coefficient &= ELEC::Capacitor::TemperatureCoefficient.X7R
+        @trait(_): ELEC::has_package_requirements { .size &= ELEC::SMDSize.Package_0402 }
+    }
+    .vcc := .cap.unnamed[0]
+    .gnd := .cap.unnamed[1]
+}
+
+/// 4.7 uF 0603 bulk capacitor for 3.3 V / 1.8 V rails.
+.Bulk4u7: @type {
+    .cap: ELEC::Capacitor {
+        .capacitance &= 4.7uF +/- 20%
+        .max_voltage >= 10V
+        @trait(_): ELEC::has_package_requirements { .size &= ELEC::SMDSize.Package_0603 }
+    }
+    .vcc := .cap.unnamed[0]
+    .gnd := .cap.unnamed[1]
+}
+
+/// 10 uF 0805 bulk capacitor.
+.Bulk10u: @type {
+    .cap: ELEC::Capacitor {
+        .capacitance &= 10uF +/- 20%
+        .max_voltage >= 16V
+        @trait(_): ELEC::has_package_requirements { .size &= ELEC::SMDSize.Package_0805 }
+    }
+    .vcc := .cap.unnamed[0]
+    .gnd := .cap.unnamed[1]
+}
+
+/// 0402 1 % resistor; value set by the user.
+.R0402: @type {
+    .res: ELEC::Resistor {
+        @trait(_): ELEC::has_package_requirements { .size &= ELEC::SMDSize.Package_0402 }
+    }
+    .a := .res.unnamed[0]
+    .b := .res.unnamed[1]
+}
+
+/// USB-C sink + 5 V protection, 3.3 V LDO, and FT2232H USB bridge.
+/// Channel A: console UART. Channel B: MPSSE programmer / control lines.
+.UsbPower: @type {
+    # ---------------- Ports ----------------
+    .power_5v:  ELEC::V2::ElectricPowerInterface
+    .power_3v3: ELEC::V2::ElectricPowerInterface
+
+    .sck:         ELEC::Electrical
+    .mosi:        ELEC::Electrical
+    .miso:        ELEC::Electrical
+    .cs_flash_n:  ELEC::Electrical
+    .cs_sram_n:   ELEC::Electrical
+    .prog_n:      ELEC::Electrical
+    .latch:       ELEC::Electrical
+    .data_oe_n:   ELEC::Electrical
+    .nor_we_n:    ELEC::Electrical
+    .nor_oe_n:    ELEC::Electrical
+    .clk_step:    ELEC::Electrical
+    .a21_set:     ELEC::Electrical
+    .nor_ry_by_n: ELEC::Electrical
+    .mr_n:        ELEC::Electrical
+    .console_tx:  ELEC::Electrical
+    .console_rx:  ELEC::Electrical
+
+    .gnd := .power_5v.gnd
+    .power_5v.gnd ~ .power_3v3.gnd
+
+    # ---------------- Internal nets ----------------
+    .vbus_raw: ELEC::Electrical
+    .usb_dp:   ELEC::Electrical
+    .usb_dm:   ELEC::Electrical
+    .vcore:    ELEC::Electrical
+    .vphy:     ELEC::Electrical
+    .vpll:     ELEC::Electrical
+
+    # ---------------- USB-C receptacle (USB 2.0 sink) ----------------
+    .usb_c: USBC::Korean_Hroparts_Elec_TYPE_C_31_M_12
+    .usb_c.VBUS_A4B9 ~ .vbus_raw
+    .usb_c.VBUS_B4A9 ~ .vbus_raw
+    .usb_c.GND_A1B12 ~ .gnd
+    .usb_c.GND_B1A12 ~ .gnd
+    # Shell / mounting tabs to ground
+    .usb_c.EH_1 ~ .gnd
+    .usb_c.EH_2 ~ .gnd
+    .usb_c.EH_3 ~ .gnd
+    .usb_c.EH_4 ~ .gnd
+    # Both rows of D+/D- joined (either plug orientation)
+    .usb_c.DP1 ~ .usb_dp
+    .usb_c.DP2 ~ .usb_dp
+    .usb_c.DN1 ~ .usb_dm
+    .usb_c.DN2 ~ .usb_dm
+    # SBU1 / SBU2 unused (no connect)
+
+    # Rd = 5.1 kohm pull-downs on CC1 / CC2 advertise a UFP sink
+    .cc1_rd: R0402 { .res.resistance &= 5.1kohm +/- 1% }
+    .cc2_rd: R0402 { .res.resistance &= 5.1kohm +/- 1% }
+    .usb_c.CC1 ~ .cc1_rd.a
+    .cc1_rd.b  ~ .gnd
+    .usb_c.CC2 ~ .cc2_rd.a
+    .cc2_rd.b  ~ .gnd
+
+    # ---------------- VBUS protection ----------------
+    # 500 mA hold PTC between connector VBUS and the board 5 V rail
+    .vbus_fuse: PTC::Jinrui_Electronic_Materials_Co_JK_MSMD050
+    .vbus_fuse.'1' ~ .vbus_raw
+    .vbus_fuse.'2' ~ .power_5v.vcc
+
+    # USBLC6-2SC6: pins 1/6 = I/O1 (D+), 3/4 = I/O2 (D-), 2 = GND, 5 = VBUS.
+    # Flow-through: both pins of each pair on the same line.
+    .usb_esd: ESD::STMicroelectronics_USBLC6_2SC6
+    .usb_esd.'1' ~ .usb_dp
+    .usb_esd.'6' ~ .usb_dp
+    .usb_esd.'3' ~ .usb_dm
+    .usb_esd.'4' ~ .usb_dm
+    .usb_esd.'2' ~ .gnd
+    .usb_esd.'5' ~ .power_5v.vcc
+
+    # 5 V bulk (kept at 10 uF nominal to respect USB attach inrush limits);
+    # also serves as the LDO input capacitor.
+    .bulk_5v:  Bulk10u
+    .bulk_5v.vcc  ~ .power_5v.vcc
+    .bulk_5v.gnd  ~ .gnd
+    .decap_5v: Decap100n
+    .decap_5v.vcc ~ .power_5v.vcc
+    .decap_5v.gnd ~ .gnd
+
+    # ---------------- 3.3 V LDO ----------------
+    # AP2112K-3.3: 1 VIN, 2 GND, 3 EN (high = on), 4 NC, 5 VOUT.
+    # Needs >= 1 uF ceramic on VIN and VOUT.
+    .ldo:           LDO::Diodes_Incorporated_AP2112K_3_3TRG1
+    .ldo.VIN           ~ .power_5v.vcc
+    .ldo.EN            ~ .power_5v.vcc
+    .ldo.GND           ~ .gnd
+    .ldo.VOUT          ~ .power_3v3.vcc
+    .ldo_in:        Bulk4u7
+    .ldo_in.vcc        ~ .power_5v.vcc
+    .ldo_in.gnd        ~ .gnd
+    .bulk_3v3:      Bulk10u
+    .bulk_3v3.vcc      ~ .power_3v3.vcc
+    .bulk_3v3.gnd      ~ .gnd
+    .decap_ldo_out: Decap100n
+    .decap_ldo_out.vcc ~ .power_3v3.vcc
+    .decap_ldo_out.gnd ~ .gnd
+
+    # ---------------- FT2232H ----------------
+    .ft: FT::FTDI_FT2232HL_REEL
+
+    # Grounds (pins 1, 5, 11, 15, 25, 35, 47, 51) and AGND (10)
+    .ft.GND_1  ~ .gnd
+    .ft.GND_5  ~ .gnd
+    .ft.GND_11 ~ .gnd
+    .ft.GND_15 ~ .gnd
+    .ft.GND_25 ~ .gnd
+    .ft.GND_35 ~ .gnd
+    .ft.GND_47 ~ .gnd
+    .ft.GND_51 ~ .gnd
+    .ft.AGND   ~ .gnd
+
+    # USB data (FT2232H has internal HS terminations; no series resistors)
+    .ft.DP ~ .usb_dp
+    .ft.DM ~ .usb_dm
+
+    # REF: 12 kohm 1 % to GND
+    .ref_res: R0402 { .res.resistance &= 12kohm +/- 1% }
+    .ft.REF    ~ .ref_res.a
+    .ref_res.b ~ .gnd
+
+    # TEST must be tied to GND for normal operation
+    .ft.TEST ~ .gnd
+
+    # RESET# pulled up to 3.3 V (no external reset source)
+    .reset_pullup: R0402 { .res.resistance &= 10kohm +/- 1% }
+    .ft.nRESET      ~ .reset_pullup.a
+    .reset_pullup.b ~ .power_3v3.vcc
+
+    # Internal 1.8 V core regulator: VREGIN from 3.3 V, VREGOUT -> VCORE pins
+    .ft.VREGIN        ~ .power_3v3.vcc
+    .decap_vregin: Decap100n
+    .decap_vregin.vcc ~ .power_3v3.vcc
+    .decap_vregin.gnd ~ .gnd
+    .bulk_vregin:  Bulk4u7
+    .bulk_vregin.vcc  ~ .power_3v3.vcc
+    .bulk_vregin.gnd  ~ .gnd
+
+    .ft.VREGOUT  ~ .vcore
+    .ft.VCORE_12 ~ .vcore
+    .ft.VCORE_37 ~ .vcore
+    .ft.VCORE_64 ~ .vcore
+    # VREGOUT needs >= 3.3 uF; 4.7 uF used
+    .bulk_vcore:     Bulk4u7
+    .bulk_vcore.vcc     ~ .vcore
+    .bulk_vcore.gnd     ~ .gnd
+    .decap_vcore_12: Decap100n
+    .decap_vcore_12.vcc ~ .vcore
+    .decap_vcore_12.gnd ~ .gnd
+    .decap_vcore_37: Decap100n
+    .decap_vcore_37.vcc ~ .vcore
+    .decap_vcore_37.gnd ~ .gnd
+    .decap_vcore_64: Decap100n
+    .decap_vcore_64.vcc ~ .vcore
+    .decap_vcore_64.gnd ~ .gnd
+
+    # VPHY / VPLL: 3.3 V through ferrite beads, 4.7 uF + 100 nF each
+    .fb_vphy:    FB::Murata_Electronics_BLM18PG221SN1D
+    .fb_vphy.'1'    ~ .power_3v3.vcc
+    .fb_vphy.'2'    ~ .vphy
+    .ft.VPHY        ~ .vphy
+    .bulk_vphy:  Bulk4u7
+    .bulk_vphy.vcc  ~ .vphy
+    .bulk_vphy.gnd  ~ .gnd
+    .decap_vphy: Decap100n
+    .decap_vphy.vcc ~ .vphy
+    .decap_vphy.gnd ~ .gnd
+
+    .fb_vpll:    FB::Murata_Electronics_BLM18PG221SN1D
+    .fb_vpll.'1'    ~ .power_3v3.vcc
+    .fb_vpll.'2'    ~ .vpll
+    .ft.VPLL        ~ .vpll
+    .bulk_vpll:  Bulk4u7
+    .bulk_vpll.vcc  ~ .vpll
+    .bulk_vpll.gnd  ~ .gnd
+    .decap_vpll: Decap100n
+    .decap_vpll.vcc ~ .vpll
+    .decap_vpll.gnd ~ .gnd
+
+    # VCCIO (20, 31, 42, 56) = 3.3 V, 100 nF each + 4.7 uF bulk
+    .ft.VCCIO_20        ~ .power_3v3.vcc
+    .ft.VCCIO_31        ~ .power_3v3.vcc
+    .ft.VCCIO_42        ~ .power_3v3.vcc
+    .ft.VCCIO_56        ~ .power_3v3.vcc
+    .decap_vccio_20: Decap100n
+    .decap_vccio_20.vcc ~ .power_3v3.vcc
+    .decap_vccio_20.gnd ~ .gnd
+    .decap_vccio_31: Decap100n
+    .decap_vccio_31.vcc ~ .power_3v3.vcc
+    .decap_vccio_31.gnd ~ .gnd
+    .decap_vccio_42: Decap100n
+    .decap_vccio_42.vcc ~ .power_3v3.vcc
+    .decap_vccio_42.gnd ~ .gnd
+    .decap_vccio_56: Decap100n
+    .decap_vccio_56.vcc ~ .power_3v3.vcc
+    .decap_vccio_56.gnd ~ .gnd
+    .bulk_vccio:     Bulk4u7
+    .bulk_vccio.vcc     ~ .power_3v3.vcc
+    .bulk_vccio.gnd     ~ .gnd
+
+    # 12 MHz crystal (CL = 20 pF): load caps 2 x (20 pF - ~5 pF stray) = 30 pF
+    .crystal:     XTAL::YXC_Crystal_Oscillators_X322512MSB4SI
+    .crystal.OSC1  ~  .ft.OSCI
+    .crystal.OSC2  ~  .ft.OSCO
+    .crystal.GND_2 ~  .gnd
+    .crystal.GND_4 ~  .gnd
+    .xtal_load_i: ELEC::Capacitor {
+        .capacitance             &= 30pF +/- 5%
+        .max_voltage >= 10V
+        .temperature_coefficient &= ELEC::Capacitor::TemperatureCoefficient.C0G
+        @trait(_): ELEC::has_package_requirements { .size &= ELEC::SMDSize.Package_0402 }
+    }
+    .xtal_load_o: ELEC::Capacitor {
+        .capacitance             &= 30pF +/- 5%
+        .max_voltage >= 10V
+        .temperature_coefficient &= ELEC::Capacitor::TemperatureCoefficient.C0G
+        @trait(_): ELEC::has_package_requirements { .size &= ELEC::SMDSize.Package_0402 }
+    }
+    .ft.OSCI       ~> .xtal_load_i ~> .gnd
+    .ft.OSCO       ~> .xtal_load_o ~> .gnd
+
+    # No EEPROM: EECS (63), EECLK (62), EEDATA (61) left unconnected;
+    # chip uses default descriptors (both channels UART/MPSSE capable via D2XX).
+    # SUSPEND# (36) and PWREN# (60) outputs unused.
+
+    # ---- Channel A: console UART ----
+    .ft.ADBUS0 ~ .console_rx  # TXD out -> UART RXA
+    .ft.ADBUS1 ~ .console_tx  # RXD in  <- UART TXA
+    # ADBUS2 RTS# output unused. ADBUS3 CTS# held asserted (low) through a
+    # resistor so host-enabled RTS/CTS flow control still transmits, and the
+    # pin is safe if channel A is ever driven as GPIO.
+    .cts_pulldown: R0402 { .res.resistance &= 10kohm +/- 1% }
+    .ft.ADBUS3      ~ .cts_pulldown.a
+    .cts_pulldown.b ~ .gnd
+    # ADBUS4..7 (DTR#, DSR#, DCD#, RI#) and ACBUS0..7 unused (internal pull-ups).
+
+    # ---- Channel B: MPSSE programmer ----
+    .ft.BDBUS0 ~ .sck
+    .ft.BDBUS1 ~ .mosi
+    .ft.BDBUS2 ~ .miso
+    .ft.BDBUS3 ~ .cs_flash_n
+    .ft.BDBUS4 ~ .prog_n
+    .ft.BDBUS5 ~ .latch
+    .ft.BDBUS6 ~ .data_oe_n
+    .ft.BDBUS7 ~ .nor_we_n
+    .ft.BCBUS0 ~ .nor_oe_n
+    .ft.BCBUS1 ~ .clk_step  # register clock step (oscillator off in PROG)
+    .ft.BCBUS2 ~ .a21_set   # A21 sample bit onto miso (via 1k in core)
+    .ft.BCBUS3 ~ .nor_ry_by_n
+    .ft.BCBUS4 ~ .mr_n
+    .ft.BCBUS5 ~ .cs_sram_n
+    # BCBUS6, BCBUS7 unused.
+}
+
+/// Standalone build root for the USB / power module.
+.UsbPowerTest: @type {
+    .jlc_stackup: ELEC::JLC::PCB::JLC04161H_3313
+    @trait(_): ELEC::PCB::is_pcb { .stackup :=: jlc_stackup.stackup }
+
+    .rail_5v: ELEC::V2::ElectricPowerBus { .voltage &= 5V +/- 10% }
+    .rail_3v3: ELEC::V2::ElectricPowerBus { .voltage &= 3.3V +/- 5% }
+
+    .usb_power: UsbPower
+    .rail_5v.interface  ~ .usb_power.power_5v
+    .rail_3v3.interface ~ .usb_power.power_3v3
+}
