@@ -3,7 +3,7 @@
   "schema_version": 0,
   "layer": "manufacturing",
   "created_at": "2026-12-13T11:56:46Z",
-  "high_water_mark": "2026-12-13T21:40:36Z",
+  "high_water_mark": "2026-12-13T21:41:43Z",
   "dirty": false,
   "record_count_total": 6018,
   "record_count_live": 6018
@@ -65691,23 +65691,6 @@
   "__type__": "Type:ll.Op",
   "op": "create",
   "timestamp": "1970-01-01T00:00:00Z",
-  "id": "SU7jhwsunZeFEfeh0xHy2g",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 29550000000,
-    "y_pm": 44250000000,
-    "rotation_deg": 180,
-    "manufacturer": "BOOMELE",
-    "mpn": "AV-5",
-    "distributor": "lcsc",
-    "distributor_id": "C18080",
-    "id": "SU7jhwsunZeFEfeh0xHy2g"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
   "id": "mRd8x3i0mK71nl5XPPKbiQ",
   "object": {
     "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
@@ -66502,23 +66485,6 @@
     "distributor": "lcsc",
     "distributor_id": "C71687",
     "id": "aK8cq4JRatucp8hOSUg64A"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "vMDyTw8HwEfMFvVqT9hkjg",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 13550000000,
-    "y_pm": 52150000000,
-    "rotation_deg": 180,
-    "manufacturer": "CUI",
-    "mpn": "MD-60SM",
-    "distributor": "lcsc",
-    "distributor_id": "C22359735",
-    "id": "vMDyTw8HwEfMFvVqT9hkjg"
   }
 }{
   "__type__": "Type:ll.Op",
@@ -67612,40 +67578,6 @@
   "__type__": "Type:ll.Op",
   "op": "create",
   "timestamp": "1970-01-01T00:00:00Z",
-  "id": "F92bYmoRPoVD-iS_uk-AhA",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 29550000000,
-    "y_pm": 39080000000,
-    "rotation_deg": 90,
-    "manufacturer": "LIZ Elec",
-    "mpn": "CR0402FF2400G",
-    "distributor": "lcsc",
-    "distributor_id": "C100326",
-    "id": "F92bYmoRPoVD-iS_uk-AhA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "0OHXLPlV3vkvcfqSifwTMg",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 31550000000,
-    "y_pm": 38580000000,
-    "rotation_deg": 90,
-    "manufacturer": "LIZ Elec",
-    "mpn": "CR0402FF5600G",
-    "distributor": "lcsc",
-    "distributor_id": "C100477",
-    "id": "0OHXLPlV3vkvcfqSifwTMg"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
   "id": "zhVaBESK3g3R7vtBajRIug",
   "object": {
     "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
@@ -68514,11 +68446,79 @@
   "__type__": "Type:ll.Op",
   "op": "create",
   "timestamp": "1970-01-01T00:00:00Z",
+  "id": "vMDyTw8HwEfMFvVqT9hkjg",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 12650000000,
+    "y_pm": 52150000000,
+    "rotation_deg": 180,
+    "manufacturer": "CUI",
+    "mpn": "MD-60SM",
+    "distributor": "lcsc",
+    "distributor_id": "C22359735",
+    "id": "vMDyTw8HwEfMFvVqT9hkjg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "SU7jhwsunZeFEfeh0xHy2g",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 25650000000,
+    "y_pm": 44250000000,
+    "rotation_deg": 180,
+    "manufacturer": "BOOMELE",
+    "mpn": "AV-5",
+    "distributor": "lcsc",
+    "distributor_id": "C18080",
+    "id": "SU7jhwsunZeFEfeh0xHy2g"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "F92bYmoRPoVD-iS_uk-AhA",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 25650000000,
+    "y_pm": 39080000000,
+    "rotation_deg": 90,
+    "manufacturer": "LIZ Elec",
+    "mpn": "CR0402FF2400G",
+    "distributor": "lcsc",
+    "distributor_id": "C100326",
+    "id": "F92bYmoRPoVD-iS_uk-AhA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "0OHXLPlV3vkvcfqSifwTMg",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 27650000000,
+    "y_pm": 38580000000,
+    "rotation_deg": 90,
+    "manufacturer": "LIZ Elec",
+    "mpn": "CR0402FF5600G",
+    "distributor": "lcsc",
+    "distributor_id": "C100477",
+    "id": "0OHXLPlV3vkvcfqSifwTMg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
   "id": "2nwBP6LgdxemIw-KaMhDgQ",
   "object": {
     "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
     "side": "top",
-    "x_pm": 34200000000,
+    "x_pm": 30300000000,
     "y_pm": 37800000000,
     "rotation_deg": 0,
     "manufacturer": "Texas Instruments",
@@ -68535,7 +68535,7 @@
   "object": {
     "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
     "side": "top",
-    "x_pm": 36400000000,
+    "x_pm": 32500000000,
     "y_pm": 37800000000,
     "rotation_deg": 90,
     "manufacturer": "Murata Electronics",
@@ -68552,8 +68552,8 @@
   "object": {
     "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
     "side": "top",
-    "x_pm": 22000000000,
-    "y_pm": 45000000000,
+    "x_pm": 15000000000,
+    "y_pm": 45500000000,
     "rotation_deg": 0,
     "manufacturer": "Murata Electronics",
     "mpn": "GRM155R71A104KA01D",
