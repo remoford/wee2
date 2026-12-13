@@ -3,7 +3,7 @@
   "schema_version": 0,
   "layer": "manufacturing",
   "created_at": "2026-12-13T11:56:46Z",
-  "high_water_mark": "2026-12-13T21:39:08Z",
+  "high_water_mark": "2026-12-13T21:40:36Z",
   "dirty": false,
   "record_count_total": 6018,
   "record_count_live": 6018
@@ -66116,23 +66116,6 @@
   "__type__": "Type:ll.Op",
   "op": "create",
   "timestamp": "1970-01-01T00:00:00Z",
-  "id": "7OVwOiCM5Sv7KsHeWPLEig",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 22470000000,
-    "y_pm": 51500000000,
-    "rotation_deg": 0,
-    "manufacturer": "Murata Electronics",
-    "mpn": "GRM155R71A104KA01D",
-    "distributor": "lcsc",
-    "distributor_id": "C71687",
-    "id": "7OVwOiCM5Sv7KsHeWPLEig"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
   "id": "zCU4whhvepmYdSUHjLxUow",
   "object": {
     "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
@@ -68535,8 +68518,8 @@
   "object": {
     "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
     "side": "top",
-    "x_pm": 37500000000,
-    "y_pm": 37000000000,
+    "x_pm": 34200000000,
+    "y_pm": 37800000000,
     "rotation_deg": 0,
     "manufacturer": "Texas Instruments",
     "mpn": "SN74LVC2G34DBVR",
@@ -68552,13 +68535,30 @@
   "object": {
     "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
     "side": "top",
-    "x_pm": 40000000000,
-    "y_pm": 37000000000,
+    "x_pm": 36400000000,
+    "y_pm": 37800000000,
     "rotation_deg": 90,
     "manufacturer": "Murata Electronics",
     "mpn": "GRM155R71A104KA01D",
     "distributor": "lcsc",
     "distributor_id": "C71687",
     "id": "SIUF1-8Jtbhl4DCx5SDo0w"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "7OVwOiCM5Sv7KsHeWPLEig",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 22000000000,
+    "y_pm": 45000000000,
+    "rotation_deg": 0,
+    "manufacturer": "Murata Electronics",
+    "mpn": "GRM155R71A104KA01D",
+    "distributor": "lcsc",
+    "distributor_id": "C71687",
+    "id": "7OVwOiCM5Sv7KsHeWPLEig"
   }
 }
