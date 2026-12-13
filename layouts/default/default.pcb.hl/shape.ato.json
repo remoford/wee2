@@ -3,10 +3,10 @@
   "schema_version": 0,
   "layer": "shape",
   "created_at": "2026-12-13T11:56:46Z",
-  "high_water_mark": "2026-12-13T22:08:45Z",
+  "high_water_mark": "2026-12-13T22:11:25Z",
   "dirty": false,
-  "record_count_total": 5841,
-  "record_count_live": 5841
+  "record_count_total": 5734,
+  "record_count_live": 5734
 }{
   "__type__": "Type:ll.Op",
   "op": "create",
@@ -2253,28 +2253,6 @@
   "__type__": "Type:ll.Op",
   "op": "create",
   "timestamp": "1970-01-01T00:00:00Z",
-  "id": "c6JqD3A77wwMUBxukbxmWg",
-  "object": {
-    "__type__": "Type:shape.Line",
-    "id": "c6JqD3A77wwMUBxukbxmWg",
-    "points": [
-      {
-        "__type__": "Type:shape.Point2D",
-        "x_pm": -4160000000,
-        "y_pm": -3250000000
-      },
-      {
-        "__type__": "Type:shape.Point2D",
-        "x_pm": -4160000000,
-        "y_pm": 35250000000
-      }
-    ],
-    "stroke_width_pm": 127000000
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
   "id": "HY_IInM_ip91m70IB6jwww",
   "object": {
     "__type__": "Type:shape.Line",
@@ -3239,28 +3217,6 @@
   "__type__": "Type:ll.Op",
   "op": "create",
   "timestamp": "1970-01-01T00:00:00Z",
-  "id": "56BBmRiexR6YkGl1SKWx1g",
-  "object": {
-    "__type__": "Type:shape.Line",
-    "id": "56BBmRiexR6YkGl1SKWx1g",
-    "points": [
-      {
-        "__type__": "Type:shape.Point2D",
-        "x_pm": 1550000000,
-        "y_pm": -3250000000
-      },
-      {
-        "__type__": "Type:shape.Point2D",
-        "x_pm": 1550000000,
-        "y_pm": 35250000000
-      }
-    ],
-    "stroke_width_pm": 127000000
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
   "id": "XvBCesuQN1xMsDBmjYeBfQ",
   "object": {
     "__type__": "Type:shape.Circle",
@@ -3664,86 +3620,6 @@
       }
     ],
     "stroke_width_pm": 127000000
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "BQtIaEuDZ6tmFHTGScB5UQ",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "BQtIaEuDZ6tmFHTGScB5UQ",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 3690000000,
-      "y_pm": 34850000000
-    },
-    "radius_pm": 150000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "mEBsE20nQ4YrlyadTsfb2Q",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "mEBsE20nQ4YrlyadTsfb2Q",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 3690000000,
-      "y_pm": 34850000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "rBw-NN4UcYD4gvn8F8WYEQ",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "rBw-NN4UcYD4gvn8F8WYEQ",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 3690000000,
-      "y_pm": 34850000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "2CVthFFKHZsYJDX7nD0N8A",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "2CVthFFKHZsYJDX7nD0N8A",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 3690000000,
-      "y_pm": 34850000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "C02LY2kgxbx2FvLrUV5EzQ",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "C02LY2kgxbx2FvLrUV5EzQ",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 3690000000,
-      "y_pm": 34850000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
   }
 }{
   "__type__": "Type:ll.Op",
@@ -4190,28 +4066,6 @@
     },
     "radius_pm": 300000000,
     "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "O4spgxWaTa1tv-9xCSO1zw",
-  "object": {
-    "__type__": "Type:shape.Line",
-    "id": "O4spgxWaTa1tv-9xCSO1zw",
-    "points": [
-      {
-        "__type__": "Type:shape.Point2D",
-        "x_pm": 12800186250,
-        "y_pm": -3250000000
-      },
-      {
-        "__type__": "Type:shape.Point2D",
-        "x_pm": 13920000000,
-        "y_pm": -3250000000
-      }
-    ],
-    "stroke_width_pm": 127000000
   }
 }{
   "__type__": "Type:ll.Op",
@@ -5203,28 +5057,6 @@
   "__type__": "Type:ll.Op",
   "op": "create",
   "timestamp": "1970-01-01T00:00:00Z",
-  "id": "K5-M3NaRb7_Ys7o2rd7MNQ",
-  "object": {
-    "__type__": "Type:shape.Line",
-    "id": "K5-M3NaRb7_Ys7o2rd7MNQ",
-    "points": [
-      {
-        "__type__": "Type:shape.Point2D",
-        "x_pm": -7740000000,
-        "y_pm": -3250000000
-      },
-      {
-        "__type__": "Type:shape.Point2D",
-        "x_pm": -7740000000,
-        "y_pm": 34850000000
-      }
-    ],
-    "stroke_width_pm": 127000000
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
   "id": "mKet8OUoc6hDGdhTSi-q4g",
   "object": {
     "__type__": "Type:shape.Line",
@@ -5635,28 +5467,6 @@
   "__type__": "Type:ll.Op",
   "op": "create",
   "timestamp": "1970-01-01T00:00:00Z",
-  "id": "IRztCxjbdhKxsS3J-KW5Aw",
-  "object": {
-    "__type__": "Type:shape.Line",
-    "id": "IRztCxjbdhKxsS3J-KW5Aw",
-    "points": [
-      {
-        "__type__": "Type:shape.Point2D",
-        "x_pm": 3690000000,
-        "y_pm": -3250000000
-      },
-      {
-        "__type__": "Type:shape.Point2D",
-        "x_pm": 3690000000,
-        "y_pm": 34850000000
-      }
-    ],
-    "stroke_width_pm": 127000000
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
   "id": "SHU1VGooVlZefxiaEArJQg",
   "object": {
     "__type__": "Type:shape.Line",
@@ -6051,86 +5861,6 @@
   "__type__": "Type:ll.Op",
   "op": "create",
   "timestamp": "1970-01-01T00:00:00Z",
-  "id": "B4XYud4Wqopogdcvv39iPQ",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "B4XYud4Wqopogdcvv39iPQ",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -7020000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 150000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "7VQIu13W1Jq8U8VUrx9oLg",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "7VQIu13W1Jq8U8VUrx9oLg",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -7020000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "YO6Rf70Rn3ougd33jowIig",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "YO6Rf70Rn3ougd33jowIig",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -7020000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "f9i9tgmITzN72VPjOPBVZA",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "f9i9tgmITzN72VPjOPBVZA",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -7020000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "SFg2cdxpxyw4jT39ZCTfxg",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "SFg2cdxpxyw4jT39ZCTfxg",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -7020000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
   "id": "w3X9lQwyBZpH9yfO2am7PQ",
   "object": {
     "__type__": "Type:shape.Line",
@@ -6148,86 +5878,6 @@
       }
     ],
     "stroke_width_pm": 127000000
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "grOkDemWo77Mggf75e8Etw",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "grOkDemWo77Mggf75e8Etw",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 2980000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 150000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "aiBVlfNiEGPJYeJEwj72fA",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "aiBVlfNiEGPJYeJEwj72fA",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 2980000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "oqlGzH0I5rouc87S-B22nw",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "oqlGzH0I5rouc87S-B22nw",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 2980000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "Q4A0JDwNb6AghuFZEksp5w",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "Q4A0JDwNb6AghuFZEksp5w",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 2980000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "tfqsWi7Vxd3IJSBg5AncUA",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "tfqsWi7Vxd3IJSBg5AncUA",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 2980000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
   }
 }{
   "__type__": "Type:ll.Op",
@@ -7727,86 +7377,6 @@
   "__type__": "Type:ll.Op",
   "op": "create",
   "timestamp": "1970-01-01T00:00:00Z",
-  "id": "U-TnxAwIyKJpzhUxjSheBg",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "U-TnxAwIyKJpzhUxjSheBg",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -5590000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 150000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "EMc6aDcxjl0m0B_2XdB2dw",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "EMc6aDcxjl0m0B_2XdB2dw",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -5590000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "DKDzH3ka0CtFNBRHSXXw7w",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "DKDzH3ka0CtFNBRHSXXw7w",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -5590000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "vJqLMmnVX_FOiJchqUcJ_g",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "vJqLMmnVX_FOiJchqUcJ_g",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -5590000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "U0y4Z_-eI04QgVDGXc05Fw",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "U0y4Z_-eI04QgVDGXc05Fw",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -5590000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
   "id": "kbzA94ygp9bUW_zrg1rpvg",
   "object": {
     "__type__": "Type:shape.Circle",
@@ -8064,28 +7634,6 @@
     },
     "radius_pm": 300000000,
     "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "R-wXMK6syBMukMeZcp3MhQ",
-  "object": {
-    "__type__": "Type:shape.Line",
-    "id": "R-wXMK6syBMukMeZcp3MhQ",
-    "points": [
-      {
-        "__type__": "Type:shape.Point2D",
-        "x_pm": -2740000000,
-        "y_pm": -3250000000
-      },
-      {
-        "__type__": "Type:shape.Point2D",
-        "x_pm": -2740000000,
-        "y_pm": 35250000000
-      }
-    ],
-    "stroke_width_pm": 127000000
   }
 }{
   "__type__": "Type:ll.Op",
@@ -8692,28 +8240,6 @@
     },
     "radius_pm": 300000000,
     "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "5MEJTu_M4aVZEFLzK-o8vA",
-  "object": {
-    "__type__": "Type:shape.Line",
-    "id": "5MEJTu_M4aVZEFLzK-o8vA",
-    "points": [
-      {
-        "__type__": "Type:shape.Point2D",
-        "x_pm": -6310000000,
-        "y_pm": -3250000000
-      },
-      {
-        "__type__": "Type:shape.Point2D",
-        "x_pm": -6310000000,
-        "y_pm": 34850000000
-      }
-    ],
-    "stroke_width_pm": 127000000
   }
 }{
   "__type__": "Type:ll.Op",
@@ -10050,86 +9576,6 @@
       }
     ],
     "stroke_width_pm": 127000000
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "TqvQIUJvvVJJKJhdqmhV-w",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "TqvQIUJvvVJJKJhdqmhV-w",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -6310000000,
-      "y_pm": 34850000000
-    },
-    "radius_pm": 150000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "ZY2Z-0CrDBFiHbtn_sThxw",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "ZY2Z-0CrDBFiHbtn_sThxw",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -6310000000,
-      "y_pm": 34850000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "gqesD4WFsvASMp2ollIAEw",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "gqesD4WFsvASMp2ollIAEw",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -6310000000,
-      "y_pm": 34850000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "7T3nNETS6VUkSxe3KKl-jA",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "7T3nNETS6VUkSxe3KKl-jA",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -6310000000,
-      "y_pm": 34850000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "D2ZK7WrPaqzj7F7c7KoN1A",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "D2ZK7WrPaqzj7F7c7KoN1A",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -6310000000,
-      "y_pm": 34850000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
   }
 }{
   "__type__": "Type:ll.Op",
@@ -12259,86 +11705,6 @@
   "__type__": "Type:ll.Op",
   "op": "create",
   "timestamp": "1970-01-01T00:00:00Z",
-  "id": "a6gyqTyhFzwWKXKn_YyE2w",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "a6gyqTyhFzwWKXKn_YyE2w",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -7740000000,
-      "y_pm": 34850000000
-    },
-    "radius_pm": 150000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "RcsPitBfZOGmU2lmPbtdiw",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "RcsPitBfZOGmU2lmPbtdiw",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -7740000000,
-      "y_pm": 34850000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "BxbP44eZ5ZXKuYEDqRTh2w",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "BxbP44eZ5ZXKuYEDqRTh2w",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -7740000000,
-      "y_pm": 34850000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "ju67pAgFUtxcWlPOs0VW_g",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "ju67pAgFUtxcWlPOs0VW_g",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -7740000000,
-      "y_pm": 34850000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "rvjD4ahmfTuQbaCTEeMh_Q",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "rvjD4ahmfTuQbaCTEeMh_Q",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -7740000000,
-      "y_pm": 34850000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
   "id": "DBsOQ-IIUKITW4HbCnViZA",
   "object": {
     "__type__": "Type:shape.Circle",
@@ -12604,86 +11970,6 @@
       }
     ],
     "stroke_width_pm": 127000000
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "dykKcDy8_KTyKutnC7xtyw",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "dykKcDy8_KTyKutnC7xtyw",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -4160000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 150000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "khI97uGKXzBP3kEJJr7Usg",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "khI97uGKXzBP3kEJJr7Usg",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -4160000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "jhGVLc1G0DIJUt1RL7Z-SQ",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "jhGVLc1G0DIJUt1RL7Z-SQ",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -4160000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "LBzMLNoq5CG_UdBTZVNyjg",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "LBzMLNoq5CG_UdBTZVNyjg",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -4160000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "Kz8blzUOozP_BCpX6FRVxw",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "Kz8blzUOozP_BCpX6FRVxw",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -4160000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
   }
 }{
   "__type__": "Type:ll.Op",
@@ -12998,28 +12284,6 @@
     },
     "radius_pm": 300000000,
     "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "tGFvGHu3wYzqGRv2X0-zNQ",
-  "object": {
-    "__type__": "Type:shape.Line",
-    "id": "tGFvGHu3wYzqGRv2X0-zNQ",
-    "points": [
-      {
-        "__type__": "Type:shape.Point2D",
-        "x_pm": -590000000,
-        "y_pm": -3250000000
-      },
-      {
-        "__type__": "Type:shape.Point2D",
-        "x_pm": -590000000,
-        "y_pm": 34850000000
-      }
-    ],
-    "stroke_width_pm": 127000000
   }
 }{
   "__type__": "Type:ll.Op",
@@ -13367,86 +12631,6 @@
   "__type__": "Type:ll.Op",
   "op": "create",
   "timestamp": "1970-01-01T00:00:00Z",
-  "id": "jwvVWwDLw8QHYdPoWKYcFg",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "jwvVWwDLw8QHYdPoWKYcFg",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 2260000000,
-      "y_pm": 34850000000
-    },
-    "radius_pm": 150000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "_qosQumv8jjYixfGtOuNkw",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "_qosQumv8jjYixfGtOuNkw",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 2260000000,
-      "y_pm": 34850000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "hRK7A44ADjckvXd5kkyASw",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "hRK7A44ADjckvXd5kkyASw",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 2260000000,
-      "y_pm": 34850000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "WclNcmKP9guaig90hdc3ww",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "WclNcmKP9guaig90hdc3ww",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 2260000000,
-      "y_pm": 34850000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "DLbhScvp3x0xmREXIMwgKA",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "DLbhScvp3x0xmREXIMwgKA",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 2260000000,
-      "y_pm": 34850000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
   "id": "3K9BdcwMU37D5EjVUrOmKQ",
   "object": {
     "__type__": "Type:shape.Line",
@@ -13486,86 +12670,6 @@
       }
     ],
     "stroke_width_pm": 127000000
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "8LYVZVc5O4zZFziCAa-Heg",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "8LYVZVc5O4zZFziCAa-Heg",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -3450000000,
-      "y_pm": 34850000000
-    },
-    "radius_pm": 150000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "GUz1Ai7UuOyDWdsPVEJO1Q",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "GUz1Ai7UuOyDWdsPVEJO1Q",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -3450000000,
-      "y_pm": 34850000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "Weirg1VBi2Qf8cDi0wl3bQ",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "Weirg1VBi2Qf8cDi0wl3bQ",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -3450000000,
-      "y_pm": 34850000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "Dso9DH9rlqMRlf46cLweeA",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "Dso9DH9rlqMRlf46cLweeA",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -3450000000,
-      "y_pm": 34850000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "lzv0h774v32o8lOD2yfCXw",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "lzv0h774v32o8lOD2yfCXw",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -3450000000,
-      "y_pm": 34850000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
   }
 }{
   "__type__": "Type:ll.Op",
@@ -13659,86 +12763,6 @@
   "__type__": "Type:ll.Op",
   "op": "create",
   "timestamp": "1970-01-01T00:00:00Z",
-  "id": "LUZ9voEC2y0AYdLeI3fsgw",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "LUZ9voEC2y0AYdLeI3fsgw",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -2740000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 150000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "J3EKXkX4uUv7Ix5mrX1q3Q",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "J3EKXkX4uUv7Ix5mrX1q3Q",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -2740000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "nZ0zzGgyzUiQjowFucaFWA",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "nZ0zzGgyzUiQjowFucaFWA",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -2740000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "hc1s-dLVNJlNjBsYgEtQIw",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "hc1s-dLVNJlNjBsYgEtQIw",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -2740000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "S0EwWME5qHMjoTeQFZZqvg",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "S0EwWME5qHMjoTeQFZZqvg",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -2740000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
   "id": "OQGmaIaJrHA2wAKSPswg-Q",
   "object": {
     "__type__": "Type:shape.Line",
@@ -13753,28 +12777,6 @@
         "__type__": "Type:shape.Point2D",
         "x_pm": 3800000000,
         "y_pm": -10450000000
-      }
-    ],
-    "stroke_width_pm": 127000000
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "ONgx_xa-XQLqdWB0kgJFlQ",
-  "object": {
-    "__type__": "Type:shape.Line",
-    "id": "ONgx_xa-XQLqdWB0kgJFlQ",
-    "points": [
-      {
-        "__type__": "Type:shape.Point2D",
-        "x_pm": -5590000000,
-        "y_pm": -3250000000
-      },
-      {
-        "__type__": "Type:shape.Point2D",
-        "x_pm": -5590000000,
-        "y_pm": 35250000000
       }
     ],
     "stroke_width_pm": 127000000
@@ -13902,86 +12904,6 @@
       }
     ],
     "stroke_width_pm": 127000000
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "sv3WixV5ULktASmzX_DDlw",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "sv3WixV5ULktASmzX_DDlw",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 4410000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 150000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "6t4NtZLnVJDytPlNgmYdAA",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "6t4NtZLnVJDytPlNgmYdAA",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 4410000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "KHSt8bm_Oby2XSt_N1CTQw",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "KHSt8bm_Oby2XSt_N1CTQw",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 4410000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "MrcnHZdFvU-bdT7blOFrFA",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "MrcnHZdFvU-bdT7blOFrFA",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 4410000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "8RdGLz6C4Huydm5p4ZoS4Q",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "8RdGLz6C4Huydm5p4ZoS4Q",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 4410000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
   }
 }{
   "__type__": "Type:ll.Op",
@@ -14681,28 +13603,6 @@
   "__type__": "Type:ll.Op",
   "op": "create",
   "timestamp": "1970-01-01T00:00:00Z",
-  "id": "MkSXQZhBXIae-edFnyOnEQ",
-  "object": {
-    "__type__": "Type:shape.Line",
-    "id": "MkSXQZhBXIae-edFnyOnEQ",
-    "points": [
-      {
-        "__type__": "Type:shape.Point2D",
-        "x_pm": -1310000000,
-        "y_pm": -3250000000
-      },
-      {
-        "__type__": "Type:shape.Point2D",
-        "x_pm": -1310000000,
-        "y_pm": 35250000000
-      }
-    ],
-    "stroke_width_pm": 127000000
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
   "id": "MRq4sICnP1-ETgydkL3VmQ",
   "object": {
     "__type__": "Type:shape.Line",
@@ -14899,86 +13799,6 @@
       "__type__": "Type:shape.Point2D",
       "x_pm": -13200000000,
       "y_pm": -23250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "SynH0EFbX193_dwQ6FmMbA",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "SynH0EFbX193_dwQ6FmMbA",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 5840000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 150000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "ACwnw_G7vxgRoozoXC7Nrw",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "ACwnw_G7vxgRoozoXC7Nrw",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 5840000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "WCw2A4uSkPMXSIElPFhYDQ",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "WCw2A4uSkPMXSIElPFhYDQ",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 5840000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "MIJMHWfmmRQF0QZU1MEWaw",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "MIJMHWfmmRQF0QZU1MEWaw",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 5840000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "15q4Nnxh-OSCH5uy9Kq9Kg",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "15q4Nnxh-OSCH5uy9Kq9Kg",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 5840000000,
-      "y_pm": 35250000000
     },
     "radius_pm": 300000000,
     "filled": true
@@ -15761,86 +14581,6 @@
   "__type__": "Type:ll.Op",
   "op": "create",
   "timestamp": "1970-01-01T00:00:00Z",
-  "id": "6tyVjSdRN4VIMPrI-43YQg",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "6tyVjSdRN4VIMPrI-43YQg",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 1550000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 150000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "OZLQrvHxmZtcVRpHGyuYOg",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "OZLQrvHxmZtcVRpHGyuYOg",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 1550000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "qIgVOcUD5aLEqRkw-pKuiw",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "qIgVOcUD5aLEqRkw-pKuiw",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 1550000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "sd8dYOBUqPvcQ0bkxMyDQQ",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "sd8dYOBUqPvcQ0bkxMyDQQ",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 1550000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "JmPHbvu53m_esHWs2ytoHw",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "JmPHbvu53m_esHWs2ytoHw",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 1550000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
   "id": "gHAu4NBIsK-uNz8tFBbJug",
   "object": {
     "__type__": "Type:shape.Line",
@@ -16304,86 +15044,6 @@
       }
     ],
     "stroke_width_pm": 127000000
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "dCM4_oPKhPN9Ls_1Syqr0A",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "dCM4_oPKhPN9Ls_1Syqr0A",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -590000000,
-      "y_pm": 34850000000
-    },
-    "radius_pm": 150000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "CBQY5lietWWpseoxTMw0jQ",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "CBQY5lietWWpseoxTMw0jQ",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -590000000,
-      "y_pm": 34850000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "4sz1BuVvr6V6qudkUklcxg",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "4sz1BuVvr6V6qudkUklcxg",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -590000000,
-      "y_pm": 34850000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "0HuXz9W9umz4H4ZuVd7zHQ",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "0HuXz9W9umz4H4ZuVd7zHQ",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -590000000,
-      "y_pm": 34850000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "SvcbsOiF1IY2NVP-CgUU3w",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "SvcbsOiF1IY2NVP-CgUU3w",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -590000000,
-      "y_pm": 34850000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
   }
 }{
   "__type__": "Type:ll.Op",
@@ -17715,28 +16375,6 @@
   "__type__": "Type:ll.Op",
   "op": "create",
   "timestamp": "1970-01-01T00:00:00Z",
-  "id": "e9QSq6j7J6TKsXUGz6OdjQ",
-  "object": {
-    "__type__": "Type:shape.Line",
-    "id": "e9QSq6j7J6TKsXUGz6OdjQ",
-    "points": [
-      {
-        "__type__": "Type:shape.Point2D",
-        "x_pm": 4410000000,
-        "y_pm": -3250000000
-      },
-      {
-        "__type__": "Type:shape.Point2D",
-        "x_pm": 4410000000,
-        "y_pm": 35250000000
-      }
-    ],
-    "stroke_width_pm": 127000000
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
   "id": "7KTJPB0X7vJeT-kQo6wa2Q",
   "object": {
     "__type__": "Type:shape.Line",
@@ -18112,86 +16750,6 @@
       }
     ],
     "stroke_width_pm": 127000000
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "7wyUnoqAk2VSU_dw5lBLfw",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "7wyUnoqAk2VSU_dw5lBLfw",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 13920000000,
-      "y_pm": -3250000000
-    },
-    "radius_pm": 150000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "G11jA9zSRe52Gv05lfHqKg",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "G11jA9zSRe52Gv05lfHqKg",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 13920000000,
-      "y_pm": -3250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "Dgb5Zhutlp7v3AK7E1fEnA",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "Dgb5Zhutlp7v3AK7E1fEnA",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 13920000000,
-      "y_pm": -3250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "buoqvF0x4jn0VTJZHq0w_A",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "buoqvF0x4jn0VTJZHq0w_A",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 13920000000,
-      "y_pm": -3250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "TS2TQp3BXdy9LQB2qYsPlA",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "TS2TQp3BXdy9LQB2qYsPlA",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 13920000000,
-      "y_pm": -3250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
   }
 }{
   "__type__": "Type:ll.Op",
@@ -20737,86 +19295,6 @@
   "__type__": "Type:ll.Op",
   "op": "create",
   "timestamp": "1970-01-01T00:00:00Z",
-  "id": "OJisn_93ctLlXPiYJnGi1Q",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "OJisn_93ctLlXPiYJnGi1Q",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -2020000000,
-      "y_pm": 34850000000
-    },
-    "radius_pm": 150000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "YrGCwV-Sf__HyrYhHpul1w",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "YrGCwV-Sf__HyrYhHpul1w",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -2020000000,
-      "y_pm": 34850000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "DhiO_XSX9qjGxWAW9cqdIA",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "DhiO_XSX9qjGxWAW9cqdIA",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -2020000000,
-      "y_pm": 34850000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "Ez7DeztfPoniuHwB-z696g",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "Ez7DeztfPoniuHwB-z696g",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -2020000000,
-      "y_pm": 34850000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "NzYqJlJzU5-zbvTr8sUPEg",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "NzYqJlJzU5-zbvTr8sUPEg",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -2020000000,
-      "y_pm": 34850000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
   "id": "bTGN0bW38UnP_MiEga-pSQ",
   "object": {
     "__type__": "Type:shape.Line",
@@ -21338,28 +19816,6 @@
     },
     "radius_pm": 300000000,
     "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "vejoLZ_TCSJKAidDAKqumQ",
-  "object": {
-    "__type__": "Type:shape.Line",
-    "id": "vejoLZ_TCSJKAidDAKqumQ",
-    "points": [
-      {
-        "__type__": "Type:shape.Point2D",
-        "x_pm": 2980000000,
-        "y_pm": -3250000000
-      },
-      {
-        "__type__": "Type:shape.Point2D",
-        "x_pm": 2980000000,
-        "y_pm": 35250000000
-      }
-    ],
-    "stroke_width_pm": 127000000
   }
 }{
   "__type__": "Type:ll.Op",
@@ -22627,28 +21083,6 @@
   "__type__": "Type:ll.Op",
   "op": "create",
   "timestamp": "1970-01-01T00:00:00Z",
-  "id": "B6e8sgOlnLhWFxd2gMlztA",
-  "object": {
-    "__type__": "Type:shape.Line",
-    "id": "B6e8sgOlnLhWFxd2gMlztA",
-    "points": [
-      {
-        "__type__": "Type:shape.Point2D",
-        "x_pm": 2260000000,
-        "y_pm": -3250000000
-      },
-      {
-        "__type__": "Type:shape.Point2D",
-        "x_pm": 2260000000,
-        "y_pm": 34850000000
-      }
-    ],
-    "stroke_width_pm": 127000000
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
   "id": "jBYld8JSYSN2XrIdXmJY2g",
   "object": {
     "__type__": "Type:shape.Line",
@@ -22710,86 +21144,6 @@
       }
     ],
     "stroke_width_pm": 127000000
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "PS9AH5bfBVWbbC8wTi3sjw",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "PS9AH5bfBVWbbC8wTi3sjw",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -8450000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 150000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "yKtd4GpbUgeLKvp05Ag8Gw",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "yKtd4GpbUgeLKvp05Ag8Gw",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -8450000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "dJ5A7rahD8rkxcoOdcFQNg",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "dJ5A7rahD8rkxcoOdcFQNg",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -8450000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "frWi989WA4Tskhvsn0tDMg",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "frWi989WA4Tskhvsn0tDMg",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -8450000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "ywtlF6sNJ5YekH_FwBt3vQ",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "ywtlF6sNJ5YekH_FwBt3vQ",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -8450000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
   }
 }{
   "__type__": "Type:ll.Op",
@@ -23878,28 +22232,6 @@
     },
     "radius_pm": 300000000,
     "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "pz_x4jOQGJk89ggQXYEX9w",
-  "object": {
-    "__type__": "Type:shape.Line",
-    "id": "pz_x4jOQGJk89ggQXYEX9w",
-    "points": [
-      {
-        "__type__": "Type:shape.Point2D",
-        "x_pm": -3450000000,
-        "y_pm": -3250000000
-      },
-      {
-        "__type__": "Type:shape.Point2D",
-        "x_pm": -3450000000,
-        "y_pm": 34850000000
-      }
-    ],
-    "stroke_width_pm": 127000000
   }
 }{
   "__type__": "Type:ll.Op",
@@ -25415,28 +23747,6 @@
   "__type__": "Type:ll.Op",
   "op": "create",
   "timestamp": "1970-01-01T00:00:00Z",
-  "id": "v2cxbIBH8O94KYBs1GHmqg",
-  "object": {
-    "__type__": "Type:shape.Line",
-    "id": "v2cxbIBH8O94KYBs1GHmqg",
-    "points": [
-      {
-        "__type__": "Type:shape.Point2D",
-        "x_pm": -2020000000,
-        "y_pm": -3250000000
-      },
-      {
-        "__type__": "Type:shape.Point2D",
-        "x_pm": -2020000000,
-        "y_pm": 34850000000
-      }
-    ],
-    "stroke_width_pm": 127000000
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
   "id": "cVdOs2jZDicaEbEMTC3jGA",
   "object": {
     "__type__": "Type:shape.Line",
@@ -26109,28 +24419,6 @@
   "__type__": "Type:ll.Op",
   "op": "create",
   "timestamp": "1970-01-01T00:00:00Z",
-  "id": "YiEUDyS4d03R_6KwvmT_Kw",
-  "object": {
-    "__type__": "Type:shape.Line",
-    "id": "YiEUDyS4d03R_6KwvmT_Kw",
-    "points": [
-      {
-        "__type__": "Type:shape.Point2D",
-        "x_pm": 8920186250,
-        "y_pm": 630000000
-      },
-      {
-        "__type__": "Type:shape.Point2D",
-        "x_pm": 12800186250,
-        "y_pm": -3250000000
-      }
-    ],
-    "stroke_width_pm": 127000000
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
   "id": "VF3DSDVj3kWtLTdkU0RHbA",
   "object": {
     "__type__": "Type:shape.Line",
@@ -26715,28 +25003,6 @@
   "__type__": "Type:ll.Op",
   "op": "create",
   "timestamp": "1970-01-01T00:00:00Z",
-  "id": "26SLpjWwbBGCPFa7MFfYXw",
-  "object": {
-    "__type__": "Type:shape.Line",
-    "id": "26SLpjWwbBGCPFa7MFfYXw",
-    "points": [
-      {
-        "__type__": "Type:shape.Point2D",
-        "x_pm": 5120000000,
-        "y_pm": -3250000000
-      },
-      {
-        "__type__": "Type:shape.Point2D",
-        "x_pm": 5120000000,
-        "y_pm": 34850000000
-      }
-    ],
-    "stroke_width_pm": 127000000
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
   "id": "rt8F-w0IDXDeVBFER-7V3g",
   "object": {
     "__type__": "Type:shape.Circle",
@@ -26993,86 +25259,6 @@
   "__type__": "Type:ll.Op",
   "op": "create",
   "timestamp": "1970-01-01T00:00:00Z",
-  "id": "DunTxatBKxMIhhWEwaRO4g",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "DunTxatBKxMIhhWEwaRO4g",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -1310000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 150000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "RMR6ccT5_XX6RFGJ1duLYw",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "RMR6ccT5_XX6RFGJ1duLYw",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -1310000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "ykQOgNthkjveTjO5637kNA",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "ykQOgNthkjveTjO5637kNA",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -1310000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "yg1L1nANOPs8K-u8fMEbNQ",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "yg1L1nANOPs8K-u8fMEbNQ",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -1310000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "LCfgzbrMB5_QRmWNgmnCXQ",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "LCfgzbrMB5_QRmWNgmnCXQ",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": -1310000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
   "id": "rQ8PryBBxPyCc5-BpikvKA",
   "object": {
     "__type__": "Type:shape.Line",
@@ -27236,86 +25422,6 @@
       }
     ],
     "stroke_width_pm": 127000000
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "CIyej2A2537NII5ESy0oaQ",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "CIyej2A2537NII5ESy0oaQ",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 840000000,
-      "y_pm": 34850000000
-    },
-    "radius_pm": 150000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "d38Cee3Mzx19D9u-y5sHwg",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "d38Cee3Mzx19D9u-y5sHwg",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 840000000,
-      "y_pm": 34850000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "9f4uScf9U6mewGtlo7mocQ",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "9f4uScf9U6mewGtlo7mocQ",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 840000000,
-      "y_pm": 34850000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "39jv96GCq0iyYbsaWERd2A",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "39jv96GCq0iyYbsaWERd2A",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 840000000,
-      "y_pm": 34850000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "oj7giXEdG9PbgFGsdrnrgw",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "oj7giXEdG9PbgFGsdrnrgw",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 840000000,
-      "y_pm": 34850000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
   }
 }{
   "__type__": "Type:ll.Op",
@@ -30101,28 +28207,6 @@
   "__type__": "Type:ll.Op",
   "op": "create",
   "timestamp": "1970-01-01T00:00:00Z",
-  "id": "UUip4oHBCWpIyRL3R0rO7g",
-  "object": {
-    "__type__": "Type:shape.Line",
-    "id": "UUip4oHBCWpIyRL3R0rO7g",
-    "points": [
-      {
-        "__type__": "Type:shape.Point2D",
-        "x_pm": -7020000000,
-        "y_pm": -3250000000
-      },
-      {
-        "__type__": "Type:shape.Point2D",
-        "x_pm": -7020000000,
-        "y_pm": 35250000000
-      }
-    ],
-    "stroke_width_pm": 127000000
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
   "id": "4HwWLbxIP6AsZPS_75kk6g",
   "object": {
     "__type__": "Type:shape.Circle",
@@ -31663,28 +29747,6 @@
   "__type__": "Type:ll.Op",
   "op": "create",
   "timestamp": "1970-01-01T00:00:00Z",
-  "id": "LnoeNJl09lFmAnuT_tMm0g",
-  "object": {
-    "__type__": "Type:shape.Line",
-    "id": "LnoeNJl09lFmAnuT_tMm0g",
-    "points": [
-      {
-        "__type__": "Type:shape.Point2D",
-        "x_pm": 840000000,
-        "y_pm": -3250000000
-      },
-      {
-        "__type__": "Type:shape.Point2D",
-        "x_pm": 840000000,
-        "y_pm": 34850000000
-      }
-    ],
-    "stroke_width_pm": 127000000
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
   "id": "oclE-hWLCcT1CzNcI5Xd0g",
   "object": {
     "__type__": "Type:shape.Line",
@@ -32272,108 +30334,6 @@
       }
     ],
     "stroke_width_pm": 127000000
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "KRAeHxT5s-ZPutKO5zH46A",
-  "object": {
-    "__type__": "Type:shape.Line",
-    "id": "KRAeHxT5s-ZPutKO5zH46A",
-    "points": [
-      {
-        "__type__": "Type:shape.Point2D",
-        "x_pm": -8450000000,
-        "y_pm": -3250000000
-      },
-      {
-        "__type__": "Type:shape.Point2D",
-        "x_pm": -8450000000,
-        "y_pm": 35250000000
-      }
-    ],
-    "stroke_width_pm": 127000000
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "jdvJ4Htkcsbbk0mnsv_eGg",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "jdvJ4Htkcsbbk0mnsv_eGg",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 120000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 150000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "GhmdxLiBmE7xwh8cmEWwhA",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "GhmdxLiBmE7xwh8cmEWwhA",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 120000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "Rl6iOuY5DgffkgFo_zdsNQ",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "Rl6iOuY5DgffkgFo_zdsNQ",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 120000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "e_Hs5yjOSjk2bn9oFdYnKg",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "e_Hs5yjOSjk2bn9oFdYnKg",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 120000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "TbXD53d3vcSAIG13Wenfxg",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "TbXD53d3vcSAIG13Wenfxg",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 120000000,
-      "y_pm": 35250000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
   }
 }{
   "__type__": "Type:ll.Op",
@@ -34753,28 +32713,6 @@
   "__type__": "Type:ll.Op",
   "op": "create",
   "timestamp": "1970-01-01T00:00:00Z",
-  "id": "HsH10b6ujjFoQFv1coemQw",
-  "object": {
-    "__type__": "Type:shape.Line",
-    "id": "HsH10b6ujjFoQFv1coemQw",
-    "points": [
-      {
-        "__type__": "Type:shape.Point2D",
-        "x_pm": 5840000000,
-        "y_pm": -3250000000
-      },
-      {
-        "__type__": "Type:shape.Point2D",
-        "x_pm": 5840000000,
-        "y_pm": 35250000000
-      }
-    ],
-    "stroke_width_pm": 127000000
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
   "id": "g7cvcG0d-Lpml9hT24xtGQ",
   "object": {
     "__type__": "Type:shape.Line",
@@ -35717,28 +33655,6 @@
   "__type__": "Type:ll.Op",
   "op": "create",
   "timestamp": "1970-01-01T00:00:00Z",
-  "id": "NPjXfrdimXSMGd1tZbPkaQ",
-  "object": {
-    "__type__": "Type:shape.Line",
-    "id": "NPjXfrdimXSMGd1tZbPkaQ",
-    "points": [
-      {
-        "__type__": "Type:shape.Point2D",
-        "x_pm": 120000000,
-        "y_pm": -3250000000
-      },
-      {
-        "__type__": "Type:shape.Point2D",
-        "x_pm": 120000000,
-        "y_pm": 35250000000
-      }
-    ],
-    "stroke_width_pm": 127000000
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
   "id": "qiWkIx7rY4xO0bFccYuy0g",
   "object": {
     "__type__": "Type:shape.Line",
@@ -36420,86 +34336,6 @@
       }
     ],
     "stroke_width_pm": 127000000
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "TODnp0YwTN786fuJUsB5qQ",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "TODnp0YwTN786fuJUsB5qQ",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 5120000000,
-      "y_pm": 34850000000
-    },
-    "radius_pm": 150000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "TtyxcrXOCDLFsoqugvzvCA",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "TtyxcrXOCDLFsoqugvzvCA",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 5120000000,
-      "y_pm": 34850000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "cOHdXIHnU8WAVu5cU0dwpQ",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "cOHdXIHnU8WAVu5cU0dwpQ",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 5120000000,
-      "y_pm": 34850000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "806BJTb5mlFhGJbIZ0FLzg",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "806BJTb5mlFhGJbIZ0FLzg",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 5120000000,
-      "y_pm": 34850000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "Z1AM7t17fozM6s5fQgoipw",
-  "object": {
-    "__type__": "Type:shape.Circle",
-    "id": "Z1AM7t17fozM6s5fQgoipw",
-    "center": {
-      "__type__": "Type:shape.Point2D",
-      "x_pm": 5120000000,
-      "y_pm": 34850000000
-    },
-    "radius_pm": 300000000,
-    "filled": true
   }
 }{
   "__type__": "Type:ll.Op",
@@ -122626,5 +120462,445 @@
     ],
     "filled": true,
     "holes": []
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "RFDhHGAyRJBilf4AmmgQgw",
+  "object": {
+    "__type__": "Type:shape.Line",
+    "id": "RFDhHGAyRJBilf4AmmgQgw",
+    "points": [
+      {
+        "__type__": "Type:shape.Point2D",
+        "x_pm": -4160000000,
+        "y_pm": -3250000000
+      },
+      {
+        "__type__": "Type:shape.Point2D",
+        "x_pm": -4160000000,
+        "y_pm": 19150000000
+      }
+    ],
+    "stroke_width_pm": 127000000
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "r0cl0EZK9qToWjVZmT73fg",
+  "object": {
+    "__type__": "Type:shape.Line",
+    "id": "r0cl0EZK9qToWjVZmT73fg",
+    "points": [
+      {
+        "__type__": "Type:shape.Point2D",
+        "x_pm": 4410000000,
+        "y_pm": -3250000000
+      },
+      {
+        "__type__": "Type:shape.Point2D",
+        "x_pm": 4410000000,
+        "y_pm": 31950000000
+      }
+    ],
+    "stroke_width_pm": 127000000
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "rZllmeLgrZCtAjHngSfdGA",
+  "object": {
+    "__type__": "Type:shape.Line",
+    "id": "rZllmeLgrZCtAjHngSfdGA",
+    "points": [
+      {
+        "__type__": "Type:shape.Point2D",
+        "x_pm": -2740000000,
+        "y_pm": -3250000000
+      },
+      {
+        "__type__": "Type:shape.Point2D",
+        "x_pm": -2740000000,
+        "y_pm": 20750000000
+      }
+    ],
+    "stroke_width_pm": 127000000
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "j3mX6Y92Q6UWB-_fSdnTkg",
+  "object": {
+    "__type__": "Type:shape.Line",
+    "id": "j3mX6Y92Q6UWB-_fSdnTkg",
+    "points": [
+      {
+        "__type__": "Type:shape.Point2D",
+        "x_pm": 5840000000,
+        "y_pm": -3250000000
+      },
+      {
+        "__type__": "Type:shape.Point2D",
+        "x_pm": 5840000000,
+        "y_pm": 33550000000
+      }
+    ],
+    "stroke_width_pm": 127000000
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "WabFEZ2GkQc6yfU5d430Nw",
+  "object": {
+    "__type__": "Type:shape.Line",
+    "id": "WabFEZ2GkQc6yfU5d430Nw",
+    "points": [
+      {
+        "__type__": "Type:shape.Point2D",
+        "x_pm": 5120000000,
+        "y_pm": -3250000000
+      },
+      {
+        "__type__": "Type:shape.Point2D",
+        "x_pm": 5120000000,
+        "y_pm": 32750000000
+      }
+    ],
+    "stroke_width_pm": 127000000
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "PBLlXMf2nJh5AiTZ_hpy1A",
+  "object": {
+    "__type__": "Type:shape.Line",
+    "id": "PBLlXMf2nJh5AiTZ_hpy1A",
+    "points": [
+      {
+        "__type__": "Type:shape.Point2D",
+        "x_pm": -3450000000,
+        "y_pm": -3250000000
+      },
+      {
+        "__type__": "Type:shape.Point2D",
+        "x_pm": -3450000000,
+        "y_pm": 19950000000
+      }
+    ],
+    "stroke_width_pm": 127000000
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "P-YD_3gClHdAqFALYX5Kog",
+  "object": {
+    "__type__": "Type:shape.Line",
+    "id": "P-YD_3gClHdAqFALYX5Kog",
+    "points": [
+      {
+        "__type__": "Type:shape.Point2D",
+        "x_pm": -8450000000,
+        "y_pm": -3250000000
+      },
+      {
+        "__type__": "Type:shape.Point2D",
+        "x_pm": -8450000000,
+        "y_pm": 18350000000
+      }
+    ],
+    "stroke_width_pm": 127000000
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "Kg7fbmWTBQcxkk_Q7fqBKA",
+  "object": {
+    "__type__": "Type:shape.Line",
+    "id": "Kg7fbmWTBQcxkk_Q7fqBKA",
+    "points": [
+      {
+        "__type__": "Type:shape.Point2D",
+        "x_pm": -2020000000,
+        "y_pm": -3250000000
+      },
+      {
+        "__type__": "Type:shape.Point2D",
+        "x_pm": -2020000000,
+        "y_pm": 21550000000
+      }
+    ],
+    "stroke_width_pm": 127000000
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "7Hmj-jRO_O0Z7AbkYA8j7Q",
+  "object": {
+    "__type__": "Type:shape.Line",
+    "id": "7Hmj-jRO_O0Z7AbkYA8j7Q",
+    "points": [
+      {
+        "__type__": "Type:shape.Point2D",
+        "x_pm": 3690000000,
+        "y_pm": -3250000000
+      },
+      {
+        "__type__": "Type:shape.Point2D",
+        "x_pm": 3690000000,
+        "y_pm": 31150000000
+      }
+    ],
+    "stroke_width_pm": 127000000
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "rz9aVKASLHAKWO0897LuxQ",
+  "object": {
+    "__type__": "Type:shape.Line",
+    "id": "rz9aVKASLHAKWO0897LuxQ",
+    "points": [
+      {
+        "__type__": "Type:shape.Point2D",
+        "x_pm": -7740000000,
+        "y_pm": -3250000000
+      },
+      {
+        "__type__": "Type:shape.Point2D",
+        "x_pm": -7740000000,
+        "y_pm": 17550000000
+      }
+    ],
+    "stroke_width_pm": 127000000
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "obXuzd-XxtUkAv65DevEuQ",
+  "object": {
+    "__type__": "Type:shape.Line",
+    "id": "obXuzd-XxtUkAv65DevEuQ",
+    "points": [
+      {
+        "__type__": "Type:shape.Point2D",
+        "x_pm": 2980000000,
+        "y_pm": -3250000000
+      },
+      {
+        "__type__": "Type:shape.Point2D",
+        "x_pm": 2980000000,
+        "y_pm": 30350000000
+      }
+    ],
+    "stroke_width_pm": 127000000
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "nbW7vuEBJqSkaumtzr6kfQ",
+  "object": {
+    "__type__": "Type:shape.Line",
+    "id": "nbW7vuEBJqSkaumtzr6kfQ",
+    "points": [
+      {
+        "__type__": "Type:shape.Point2D",
+        "x_pm": -5590000000,
+        "y_pm": -3250000000
+      },
+      {
+        "__type__": "Type:shape.Point2D",
+        "x_pm": -5590000000,
+        "y_pm": 15950000000
+      }
+    ],
+    "stroke_width_pm": 127000000
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "42JGK1eQCPLWqBIbD2Hp4A",
+  "object": {
+    "__type__": "Type:shape.Line",
+    "id": "42JGK1eQCPLWqBIbD2Hp4A",
+    "points": [
+      {
+        "__type__": "Type:shape.Point2D",
+        "x_pm": 1550000000,
+        "y_pm": -3250000000
+      },
+      {
+        "__type__": "Type:shape.Point2D",
+        "x_pm": 1550000000,
+        "y_pm": 28750000000
+      }
+    ],
+    "stroke_width_pm": 127000000
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "IJvzN3KP3Rx3t_S5uCPNHw",
+  "object": {
+    "__type__": "Type:shape.Line",
+    "id": "IJvzN3KP3Rx3t_S5uCPNHw",
+    "points": [
+      {
+        "__type__": "Type:shape.Point2D",
+        "x_pm": 840000000,
+        "y_pm": -3250000000
+      },
+      {
+        "__type__": "Type:shape.Point2D",
+        "x_pm": 840000000,
+        "y_pm": 27950000000
+      }
+    ],
+    "stroke_width_pm": 127000000
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "72TuUdv6oYckGeBJgJWohA",
+  "object": {
+    "__type__": "Type:shape.Line",
+    "id": "72TuUdv6oYckGeBJgJWohA",
+    "points": [
+      {
+        "__type__": "Type:shape.Point2D",
+        "x_pm": -590000000,
+        "y_pm": -3250000000
+      },
+      {
+        "__type__": "Type:shape.Point2D",
+        "x_pm": -590000000,
+        "y_pm": 23150000000
+      }
+    ],
+    "stroke_width_pm": 127000000
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "-eR7Gjjjxc5DQWaepdl4tw",
+  "object": {
+    "__type__": "Type:shape.Line",
+    "id": "-eR7Gjjjxc5DQWaepdl4tw",
+    "points": [
+      {
+        "__type__": "Type:shape.Point2D",
+        "x_pm": -7020000000,
+        "y_pm": -3250000000
+      },
+      {
+        "__type__": "Type:shape.Point2D",
+        "x_pm": -7020000000,
+        "y_pm": 16750000000
+      }
+    ],
+    "stroke_width_pm": 127000000
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "mmrn-DfTxj7H0nGNU82JeA",
+  "object": {
+    "__type__": "Type:shape.Line",
+    "id": "mmrn-DfTxj7H0nGNU82JeA",
+    "points": [
+      {
+        "__type__": "Type:shape.Point2D",
+        "x_pm": -1310000000,
+        "y_pm": -3250000000
+      },
+      {
+        "__type__": "Type:shape.Point2D",
+        "x_pm": -1310000000,
+        "y_pm": 22350000000
+      }
+    ],
+    "stroke_width_pm": 127000000
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "KyhP5DF-EQa1gTtJRcAkrQ",
+  "object": {
+    "__type__": "Type:shape.Line",
+    "id": "KyhP5DF-EQa1gTtJRcAkrQ",
+    "points": [
+      {
+        "__type__": "Type:shape.Point2D",
+        "x_pm": -6310000000,
+        "y_pm": -3250000000
+      },
+      {
+        "__type__": "Type:shape.Point2D",
+        "x_pm": -6310000000,
+        "y_pm": -850000000
+      }
+    ],
+    "stroke_width_pm": 127000000
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "25kj0w_hNdnuF9nSXxrC1w",
+  "object": {
+    "__type__": "Type:shape.Line",
+    "id": "25kj0w_hNdnuF9nSXxrC1w",
+    "points": [
+      {
+        "__type__": "Type:shape.Point2D",
+        "x_pm": 2260000000,
+        "y_pm": -3250000000
+      },
+      {
+        "__type__": "Type:shape.Point2D",
+        "x_pm": 2260000000,
+        "y_pm": 29550000000
+      }
+    ],
+    "stroke_width_pm": 127000000
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "3KRq1BS8bwBbKRUF39-iGA",
+  "object": {
+    "__type__": "Type:shape.Line",
+    "id": "3KRq1BS8bwBbKRUF39-iGA",
+    "points": [
+      {
+        "__type__": "Type:shape.Point2D",
+        "x_pm": 120000000,
+        "y_pm": -3250000000
+      },
+      {
+        "__type__": "Type:shape.Point2D",
+        "x_pm": 120000000,
+        "y_pm": 25550000000
+      }
+    ],
+    "stroke_width_pm": 127000000
   }
 }
