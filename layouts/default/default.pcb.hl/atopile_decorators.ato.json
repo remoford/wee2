@@ -3,7 +3,7 @@
   "schema_version": 0,
   "layer": "atopile_decorators",
   "created_at": "2026-12-13T11:56:46Z",
-  "high_water_mark": "2026-12-13T18:06:52Z",
+  "high_water_mark": "2026-12-13T23:45:15Z",
   "dirty": false,
   "record_count_total": 159,
   "record_count_live": 159
@@ -1518,50 +1518,6 @@
   "__type__": "Type:ll.Op",
   "op": "create",
   "timestamp": "1970-01-01T00:00:00Z",
-  "id": "z-vuJRvCkvV4zXurssrQzQ",
-  "object": {
-    "__type__": "Type:pcb.atopile_decorators.AtopileFootprint",
-    "id": "z-vuJRvCkvV4zXurssrQzQ",
-    "target": "@project:mwVOFFpuRVrN6NJci1R13A",
-    "atopile_address": "mounting_hole[0]"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "TtnxjNTukG9ATZjP47GVQA",
-  "object": {
-    "__type__": "Type:pcb.atopile_decorators.AtopileFootprint",
-    "id": "TtnxjNTukG9ATZjP47GVQA",
-    "target": "@project:kb7BnGWW5k5GFpJpd13Low",
-    "atopile_address": "mounting_hole[1]"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "2cCAIYc8-Me-Ufh3UFcq4g",
-  "object": {
-    "__type__": "Type:pcb.atopile_decorators.AtopileFootprint",
-    "id": "2cCAIYc8-Me-Ufh3UFcq4g",
-    "target": "@project:yoyfRXQlTSnKp0Jovle08w",
-    "atopile_address": "mounting_hole[2]"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "e0eLT_Qdnvvc-MnlIRbXEQ",
-  "object": {
-    "__type__": "Type:pcb.atopile_decorators.AtopileFootprint",
-    "id": "e0eLT_Qdnvvc-MnlIRbXEQ",
-    "target": "@project:2JTavoD1cqI3IsOZF1nI_A",
-    "atopile_address": "mounting_hole[3]"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
   "id": "xgmQGt92R1V2cfWQqPhVpg",
   "object": {
     "__type__": "Type:pcb.atopile_decorators.AtopileFootprint",
@@ -1755,5 +1711,49 @@
     "id": "GQ1V0Suom__VbgemFNR5hQ",
     "target": "@project:dl68ZNqJcxqqvRLN8ljPag",
     "atopile_address": "clock.sck_pulldown"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "P_y7T7VjEr7Q8x88aNB3rw",
+  "object": {
+    "__type__": "Type:pcb.atopile_decorators.AtopileFootprint",
+    "id": "P_y7T7VjEr7Q8x88aNB3rw",
+    "target": "@project:mwVOFFpuRVrN6NJci1R13A",
+    "atopile_address": "mounting_hole[0]"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "JIWTvTb9MrvSlIMGorwv9Q",
+  "object": {
+    "__type__": "Type:pcb.atopile_decorators.AtopileFootprint",
+    "id": "JIWTvTb9MrvSlIMGorwv9Q",
+    "target": "@project:kb7BnGWW5k5GFpJpd13Low",
+    "atopile_address": "mounting_hole[1]"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "2yR6foh65LGsOyche9oXFQ",
+  "object": {
+    "__type__": "Type:pcb.atopile_decorators.AtopileFootprint",
+    "id": "2yR6foh65LGsOyche9oXFQ",
+    "target": "@project:yoyfRXQlTSnKp0Jovle08w",
+    "atopile_address": "mounting_hole[2]"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "yT0Ynpo42dB6LVy4kzFkfg",
+  "object": {
+    "__type__": "Type:pcb.atopile_decorators.AtopileFootprint",
+    "id": "yT0Ynpo42dB6LVy4kzFkfg",
+    "target": "@project:2JTavoD1cqI3IsOZF1nI_A",
+    "atopile_address": "mounting_hole[3]"
   }
 }
