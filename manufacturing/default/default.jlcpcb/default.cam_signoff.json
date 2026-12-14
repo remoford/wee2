@@ -1,0 +1,73 @@
+{
+  "discrepancies": {
+    "missing_pad_copper": [],
+    "opens": [],
+    "shorts": []
+  },
+  "drill_files_checked": [
+    {
+      "backdrill": false,
+      "counterdrill": false,
+      "file": "default-NPTH.drl",
+      "hit_count": 2,
+      "plated": false,
+      "span": [
+        1,
+        4
+      ]
+    },
+    {
+      "backdrill": false,
+      "counterdrill": false,
+      "file": "default-PTH.drl",
+      "hit_count": 642,
+      "plated": true,
+      "span": [
+        1,
+        4
+      ]
+    }
+  ],
+  "layers_checked": [
+    {
+      "file": "default-front_conductor.gbr",
+      "index": 1,
+      "layer": "front_conductor"
+    },
+    {
+      "file": "default-inner_1_conductor.gbr",
+      "index": 2,
+      "layer": "inner_1_conductor"
+    },
+    {
+      "file": "default-inner_2_conductor.gbr",
+      "index": 3,
+      "layer": "inner_2_conductor"
+    },
+    {
+      "file": "default-back_conductor.gbr",
+      "index": 4,
+      "layer": "back_conductor"
+    }
+  ],
+  "missing_pad_copper": [],
+  "nets_checked": 171,
+  "opens": [],
+  "pads_checked": 733,
+  "parse_warnings": [],
+  "shorts": [],
+  "status": "pass",
+  "summary": {
+    "cam_discrepancy_count": 0,
+    "drill_files_checked": 2,
+    "layers_checked": 4,
+    "missing_pad_copper_count": 0,
+    "nets_checked": 171,
+    "open_count": 0,
+    "pads_checked": 733,
+    "short_count": 0,
+    "status": "pass"
+  },
+  "unmapped_files": [],
+  "version": 1
+}

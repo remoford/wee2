@@ -1,0 +1,3124 @@
+{
+  "bom": [
+    {
+      "description": "",
+      "lcsc": "C18080",
+      "manufacturer": "BOOMELE",
+      "mpn": "AV-5",
+      "quantity": 1,
+      "refs": [
+        "AV1"
+      ]
+    },
+    {
+      "description": "10µF ±10% 50V X5R",
+      "lcsc": "C440198",
+      "manufacturer": "Murata Electronics",
+      "mpn": "GRM21BR61H106KE43L",
+      "quantity": 4,
+      "refs": [
+        "C1",
+        "C18",
+        "C33",
+        "C34"
+      ]
+    },
+    {
+      "description": "100nF ±10% 10V X7R",
+      "lcsc": "C71687",
+      "manufacturer": "Murata Electronics",
+      "mpn": "GRM155R71A104KA01D",
+      "quantity": 38,
+      "refs": [
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C9",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17",
+        "C19",
+        "C24",
+        "C25",
+        "C26",
+        "C27",
+        "C28",
+        "C29",
+        "C30",
+        "C31",
+        "C32",
+        "C40",
+        "C41",
+        "C42",
+        "C43",
+        "C44",
+        "C45",
+        "C46",
+        "C47",
+        "C48",
+        "C49",
+        "C50",
+        "C51"
+      ]
+    },
+    {
+      "description": "100nF ±10% 50V X7R",
+      "lcsc": "C960916",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "mpn": "CL05B104KB5NNNC",
+      "quantity": 4,
+      "refs": [
+        "C20",
+        "C21",
+        "C22",
+        "C23"
+      ]
+    },
+    {
+      "description": "4.7µF ±10% 10V X5R",
+      "lcsc": "C1705",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "mpn": "CL10A475KP8NNNC",
+      "quantity": 6,
+      "refs": [
+        "C35",
+        "C36",
+        "C37",
+        "C38",
+        "C39",
+        "C52"
+      ]
+    },
+    {
+      "description": "30pF ±5% 50V C0G",
+      "lcsc": "C159804",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "mpn": "CL05C300JB5NNNC",
+      "quantity": 2,
+      "refs": [
+        "C53",
+        "C54"
+      ]
+    },
+    {
+      "description": "",
+      "lcsc": "C22359735",
+      "manufacturer": "CUI",
+      "mpn": "MD-60SM",
+      "quantity": 1,
+      "refs": [
+        "CN1"
+      ]
+    },
+    {
+      "description": "230mcd RED Vf 2.1V",
+      "lcsc": "C5875723",
+      "manufacturer": "Kingbright",
+      "mpn": "APT1608SURCK",
+      "quantity": 5,
+      "refs": [
+        "D1",
+        "D3",
+        "D5",
+        "D7",
+        "D9"
+      ]
+    },
+    {
+      "description": "",
+      "lcsc": "C7519",
+      "manufacturer": "STMicroelectronics",
+      "mpn": "USBLC6-2SC6",
+      "quantity": 1,
+      "refs": [
+        "D11"
+      ]
+    },
+    {
+      "description": "",
+      "lcsc": "C369167",
+      "manufacturer": "Jinrui Electronic Materials Co.",
+      "mpn": "JK-MSMD050",
+      "quantity": 1,
+      "refs": [
+        "F1"
+      ]
+    },
+    {
+      "description": "",
+      "lcsc": "C492403",
+      "manufacturer": "XFCN",
+      "mpn": "PZ254V-11-04P",
+      "quantity": 1,
+      "refs": [
+        "H1"
+      ]
+    },
+    {
+      "description": "",
+      "lcsc": "C75750",
+      "manufacturer": "CONNFLY Elec",
+      "mpn": "DS1037-09MNAKT74-0CC",
+      "quantity": 1,
+      "refs": [
+        "J1"
+      ]
+    },
+    {
+      "description": "",
+      "lcsc": "C80165",
+      "manufacturer": "Murata Electronics",
+      "mpn": "BLM18PG221SN1D",
+      "quantity": 2,
+      "refs": [
+        "L1",
+        "L2"
+      ]
+    },
+    {
+      "description": "",
+      "lcsc": "C1995362",
+      "manufacturer": "Abracon LLC",
+      "mpn": "ASE-14.31818MHZ-LR-T",
+      "quantity": 1,
+      "refs": [
+        "OSC1"
+      ]
+    },
+    {
+      "description": "1kΩ ±5% 62.5mW 50V",
+      "lcsc": "C140196",
+      "manufacturer": "FH",
+      "mpn": "RC-02K102JT",
+      "quantity": 7,
+      "refs": [
+        "R1",
+        "R25",
+        "R36",
+        "R37",
+        "R38",
+        "R39",
+        "R40"
+      ]
+    },
+    {
+      "description": "10kΩ ±0.5% 62.5mW 50V",
+      "lcsc": "C326912",
+      "manufacturer": "YAGEO",
+      "mpn": "RT0402DRE0710KL",
+      "quantity": 50,
+      "refs": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "R16",
+        "R17",
+        "R18",
+        "R19",
+        "R20",
+        "R21",
+        "R22",
+        "R23",
+        "R24",
+        "R26",
+        "R27",
+        "R28",
+        "R30",
+        "R31",
+        "R32",
+        "R33",
+        "R34",
+        "R35",
+        "R41",
+        "R42",
+        "R43",
+        "R44",
+        "R45",
+        "R46",
+        "R47",
+        "R48",
+        "R49",
+        "R50",
+        "R51",
+        "R52",
+        "R53",
+        "R54",
+        "R56",
+        "R57",
+        "R62",
+        "R64"
+      ]
+    },
+    {
+      "description": "47kΩ ±1% 62.5mW 50V",
+      "lcsc": "C93943",
+      "manufacturer": "YAGEO",
+      "mpn": "RC0402FR-0747KL",
+      "quantity": 1,
+      "refs": [
+        "R29"
+      ]
+    },
+    {
+      "description": "1kΩ ±1% 62.5mW 50V",
+      "lcsc": "C106235",
+      "manufacturer": "YAGEO",
+      "mpn": "RC0402FR-071KL",
+      "quantity": 1,
+      "refs": [
+        "R55"
+      ]
+    },
+    {
+      "description": "240Ω ±1% 62.5mW 50V",
+      "lcsc": "C100326",
+      "manufacturer": "LIZ Elec",
+      "mpn": "CR0402FF2400G",
+      "quantity": 1,
+      "refs": [
+        "R58"
+      ]
+    },
+    {
+      "description": "560Ω ±1% 62.5mW 50V",
+      "lcsc": "C100477",
+      "manufacturer": "LIZ Elec",
+      "mpn": "CR0402FF5600G",
+      "quantity": 1,
+      "refs": [
+        "R59"
+      ]
+    },
+    {
+      "description": "5.1kΩ ±1% 62.5mW 50V",
+      "lcsc": "C25905",
+      "manufacturer": "UNI-ROYAL",
+      "mpn": "0402WGF5101TCE",
+      "quantity": 2,
+      "refs": [
+        "R60",
+        "R61"
+      ]
+    },
+    {
+      "description": "12kΩ ±1% 62.5mW 50V",
+      "lcsc": "C144798",
+      "manufacturer": "YAGEO",
+      "mpn": "AC0402FR-0712KL",
+      "quantity": 1,
+      "refs": [
+        "R63"
+      ]
+    },
+    {
+      "description": "",
+      "lcsc": "C221943",
+      "manufacturer": "C&K",
+      "mpn": "SDA01H0SBR",
+      "quantity": 1,
+      "refs": [
+        "SW1"
+      ]
+    },
+    {
+      "description": "",
+      "lcsc": "C2677743",
+      "manufacturer": "Texas Instruments",
+      "mpn": "SN74LVC2G80DCTR",
+      "quantity": 1,
+      "refs": [
+        "U1"
+      ]
+    },
+    {
+      "description": "",
+      "lcsc": "C503437",
+      "manufacturer": "Nexperia",
+      "mpn": "74LVC1G157GV,125",
+      "quantity": 1,
+      "refs": [
+        "U2"
+      ]
+    },
+    {
+      "description": "",
+      "lcsc": "C36836",
+      "manufacturer": "Microchip Tech",
+      "mpn": "SST39VF6401B-70-4I-EKE",
+      "quantity": 2,
+      "refs": [
+        "U3",
+        "U4"
+      ]
+    },
+    {
+      "description": "",
+      "lcsc": "C7665",
+      "manufacturer": "Texas Instruments",
+      "mpn": "SN74LVC16374ADGGR",
+      "quantity": 2,
+      "refs": [
+        "U5",
+        "U6"
+      ]
+    },
+    {
+      "description": "",
+      "lcsc": "C7826",
+      "manufacturer": "Texas Instruments",
+      "mpn": "SN74LVC1G00DBVR",
+      "quantity": 1,
+      "refs": [
+        "U7"
+      ]
+    },
+    {
+      "description": "",
+      "lcsc": "C7837",
+      "manufacturer": "Texas Instruments",
+      "mpn": "SN74LVC1G240DBVR",
+      "quantity": 1,
+      "refs": [
+        "U8"
+      ]
+    },
+    {
+      "description": "",
+      "lcsc": "C110471",
+      "manufacturer": "Diodes Incorporated",
+      "mpn": "APX811-29UG-7",
+      "quantity": 1,
+      "refs": [
+        "U9"
+      ]
+    },
+    {
+      "description": "",
+      "lcsc": "C97521",
+      "manufacturer": "Winbond Elec",
+      "mpn": "W25Q128JVSIQ",
+      "quantity": 1,
+      "refs": [
+        "U10"
+      ]
+    },
+    {
+      "description": "",
+      "lcsc": "C7258",
+      "manufacturer": "Analog Devices Inc./Maxim Integrated",
+      "mpn": "MAX3232CSE+T",
+      "quantity": 1,
+      "refs": [
+        "U11"
+      ]
+    },
+    {
+      "description": "",
+      "lcsc": "C48388",
+      "manufacturer": "Microchip Tech",
+      "mpn": "23LC1024-I/SN",
+      "quantity": 1,
+      "refs": [
+        "U12"
+      ]
+    },
+    {
+      "description": "",
+      "lcsc": "C729142",
+      "manufacturer": "NXP Semicon",
+      "mpn": "SC16IS762IPW,128",
+      "quantity": 1,
+      "refs": [
+        "U13"
+      ]
+    },
+    {
+      "description": "",
+      "lcsc": "C5947",
+      "manufacturer": "Nexperia",
+      "mpn": "74HC595D,118",
+      "quantity": 4,
+      "refs": [
+        "U14",
+        "U15",
+        "U16",
+        "U17"
+      ]
+    },
+    {
+      "description": "",
+      "lcsc": "C347589",
+      "manufacturer": "Texas Instruments",
+      "mpn": "SN74LVC2G34DBVR",
+      "quantity": 1,
+      "refs": [
+        "U18"
+      ]
+    },
+    {
+      "description": "",
+      "lcsc": "C27882",
+      "manufacturer": "FTDI",
+      "mpn": "FT2232HL-REEL",
+      "quantity": 1,
+      "refs": [
+        "U19"
+      ]
+    },
+    {
+      "description": "",
+      "lcsc": "C51118",
+      "manufacturer": "Diodes Incorporated",
+      "mpn": "AP2112K-3.3TRG1",
+      "quantity": 1,
+      "refs": [
+        "U20"
+      ]
+    },
+    {
+      "description": "",
+      "lcsc": "C165948",
+      "manufacturer": "Korean Hroparts Elec",
+      "mpn": "TYPE-C-31-M-12",
+      "quantity": 1,
+      "refs": [
+        "USBC1"
+      ]
+    },
+    {
+      "description": "",
+      "lcsc": "C9002",
+      "manufacturer": "YXC Crystal Oscillators",
+      "mpn": "X322512MSB4SI",
+      "quantity": 1,
+      "refs": [
+        "X1"
+      ]
+    }
+  ],
+  "build": "default",
+  "checks": [
+    {
+      "against": "JLCPCB process `fabrication`",
+      "failures": [
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0 mm",
+          "where": "x -30.743 y 22.4731 mm",
+          "x_mm": -30.743,
+          "y_mm": 22.4731
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0 mm",
+          "where": "x 28.3684 y 17.0004 mm",
+          "x_mm": 28.3684,
+          "y_mm": 17.0004
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.6476 y -0.6236 mm",
+          "x_mm": 14.6476,
+          "y_mm": -0.6236
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.6476 y -0.6264 mm",
+          "x_mm": 14.6476,
+          "y_mm": -0.6264
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.6476 y -1.6236 mm",
+          "x_mm": 14.6476,
+          "y_mm": -1.6236
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.6476 y -1.6264 mm",
+          "x_mm": 14.6476,
+          "y_mm": -1.6264
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.6476 y -2.6236 mm",
+          "x_mm": 14.6476,
+          "y_mm": -2.6236
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.6476 y -2.6264 mm",
+          "x_mm": 14.6476,
+          "y_mm": -2.6264
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.6476 y -3.6236 mm",
+          "x_mm": 14.6476,
+          "y_mm": -3.6236
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.6476 y -4.6264 mm",
+          "x_mm": 14.6476,
+          "y_mm": -4.6264
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.6476 y -5.6236 mm",
+          "x_mm": 14.6476,
+          "y_mm": -5.6236
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.6476 y -5.6264 mm",
+          "x_mm": 14.6476,
+          "y_mm": -5.6264
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.6476 y -6.6236 mm",
+          "x_mm": 14.6476,
+          "y_mm": -6.6236
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.6476 y -6.6264 mm",
+          "x_mm": 14.6476,
+          "y_mm": -6.6264
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.6476 y -7.6236 mm",
+          "x_mm": 14.6476,
+          "y_mm": -7.6236
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.6476 y -7.6264 mm",
+          "x_mm": 14.6476,
+          "y_mm": -7.6264
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.6476 y -8.6236 mm",
+          "x_mm": 14.6476,
+          "y_mm": -8.6236
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.6476 y -8.6264 mm",
+          "x_mm": 14.6476,
+          "y_mm": -8.6264
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.6476 y -9.6236 mm",
+          "x_mm": 14.6476,
+          "y_mm": -9.6236
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.6476 y 0.3736 mm",
+          "x_mm": 14.6476,
+          "y_mm": 0.3736
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.6476 y 0.3764 mm",
+          "x_mm": 14.6476,
+          "y_mm": 0.3764
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.6476 y 1.3736 mm",
+          "x_mm": 14.6476,
+          "y_mm": 1.3736
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.6476 y 1.3764 mm",
+          "x_mm": 14.6476,
+          "y_mm": 1.3764
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.6476 y 8.3764 mm",
+          "x_mm": 14.6476,
+          "y_mm": 8.3764
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.9524 y -0.1236 mm",
+          "x_mm": 14.9524,
+          "y_mm": -0.1236
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.9524 y -0.395 mm",
+          "x_mm": 14.9524,
+          "y_mm": -0.395
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.9524 y -1.1236 mm",
+          "x_mm": 14.9524,
+          "y_mm": -1.1236
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.9524 y -1.395 mm",
+          "x_mm": 14.9524,
+          "y_mm": -1.395
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.9524 y -2.1236 mm",
+          "x_mm": 14.9524,
+          "y_mm": -2.1236
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.9524 y -2.395 mm",
+          "x_mm": 14.9524,
+          "y_mm": -2.395
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.9524 y -3.1236 mm",
+          "x_mm": 14.9524,
+          "y_mm": -3.1236
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.9524 y -3.395 mm",
+          "x_mm": 14.9524,
+          "y_mm": -3.395
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.9524 y -5.1236 mm",
+          "x_mm": 14.9524,
+          "y_mm": -5.1236
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.9524 y -5.395 mm",
+          "x_mm": 14.9524,
+          "y_mm": -5.395
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.9524 y -6.1236 mm",
+          "x_mm": 14.9524,
+          "y_mm": -6.1236
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.9524 y -6.395 mm",
+          "x_mm": 14.9524,
+          "y_mm": -6.395
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.9524 y -7.1236 mm",
+          "x_mm": 14.9524,
+          "y_mm": -7.1236
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.9524 y -7.395 mm",
+          "x_mm": 14.9524,
+          "y_mm": -7.395
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.9524 y -8.1236 mm",
+          "x_mm": 14.9524,
+          "y_mm": -8.1236
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.9524 y -8.395 mm",
+          "x_mm": 14.9524,
+          "y_mm": -8.395
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.9524 y -9.1236 mm",
+          "x_mm": 14.9524,
+          "y_mm": -9.1236
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.9524 y -9.395 mm",
+          "x_mm": 14.9524,
+          "y_mm": -9.395
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.9524 y 0.605 mm",
+          "x_mm": 14.9524,
+          "y_mm": 0.605
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.9524 y 0.8764 mm",
+          "x_mm": 14.9524,
+          "y_mm": 0.8764
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.9524 y 1.605 mm",
+          "x_mm": 14.9524,
+          "y_mm": 1.605
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.9524 y 8.605 mm",
+          "x_mm": 14.9524,
+          "y_mm": 8.605
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.6483 y -0.609 mm",
+          "x_mm": 14.6483,
+          "y_mm": -0.609
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.6483 y -0.6118 mm",
+          "x_mm": 14.6483,
+          "y_mm": -0.6118
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.6483 y -1.609 mm",
+          "x_mm": 14.6483,
+          "y_mm": -1.609
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.6483 y -1.6118 mm",
+          "x_mm": 14.6483,
+          "y_mm": -1.6118
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.6483 y -2.609 mm",
+          "x_mm": 14.6483,
+          "y_mm": -2.609
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.6483 y -2.6118 mm",
+          "x_mm": 14.6483,
+          "y_mm": -2.6118
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.6483 y -3.609 mm",
+          "x_mm": 14.6483,
+          "y_mm": -3.609
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.6483 y -4.6118 mm",
+          "x_mm": 14.6483,
+          "y_mm": -4.6118
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.6483 y -5.609 mm",
+          "x_mm": 14.6483,
+          "y_mm": -5.609
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.6483 y -5.6118 mm",
+          "x_mm": 14.6483,
+          "y_mm": -5.6118
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.6483 y -6.609 mm",
+          "x_mm": 14.6483,
+          "y_mm": -6.609
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.6483 y -6.6118 mm",
+          "x_mm": 14.6483,
+          "y_mm": -6.6118
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.6483 y -7.609 mm",
+          "x_mm": 14.6483,
+          "y_mm": -7.609
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.6483 y -7.6118 mm",
+          "x_mm": 14.6483,
+          "y_mm": -7.6118
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.6483 y -8.609 mm",
+          "x_mm": 14.6483,
+          "y_mm": -8.609
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.6483 y -8.6118 mm",
+          "x_mm": 14.6483,
+          "y_mm": -8.6118
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.6483 y -9.609 mm",
+          "x_mm": 14.6483,
+          "y_mm": -9.609
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.6483 y 0.3882 mm",
+          "x_mm": 14.6483,
+          "y_mm": 0.3882
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.6483 y 0.391 mm",
+          "x_mm": 14.6483,
+          "y_mm": 0.391
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.6483 y 1.3882 mm",
+          "x_mm": 14.6483,
+          "y_mm": 1.3882
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.6483 y 1.391 mm",
+          "x_mm": 14.6483,
+          "y_mm": 1.391
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.6483 y 8.391 mm",
+          "x_mm": 14.6483,
+          "y_mm": 8.391
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.9517 y -0.1382 mm",
+          "x_mm": 14.9517,
+          "y_mm": -0.1382
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.9517 y -0.141 mm",
+          "x_mm": 14.9517,
+          "y_mm": -0.141
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.9517 y -1.1382 mm",
+          "x_mm": 14.9517,
+          "y_mm": -1.1382
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.9517 y -1.141 mm",
+          "x_mm": 14.9517,
+          "y_mm": -1.141
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.9517 y -2.1382 mm",
+          "x_mm": 14.9517,
+          "y_mm": -2.1382
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.9517 y -2.141 mm",
+          "x_mm": 14.9517,
+          "y_mm": -2.141
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.9517 y -3.1382 mm",
+          "x_mm": 14.9517,
+          "y_mm": -3.1382
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.9517 y -3.141 mm",
+          "x_mm": 14.9517,
+          "y_mm": -3.141
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.9517 y -5.1382 mm",
+          "x_mm": 14.9517,
+          "y_mm": -5.1382
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.9517 y -5.141 mm",
+          "x_mm": 14.9517,
+          "y_mm": -5.141
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.9517 y -6.1382 mm",
+          "x_mm": 14.9517,
+          "y_mm": -6.1382
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.9517 y -6.141 mm",
+          "x_mm": 14.9517,
+          "y_mm": -6.141
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.9517 y -7.1382 mm",
+          "x_mm": 14.9517,
+          "y_mm": -7.1382
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.9517 y -7.141 mm",
+          "x_mm": 14.9517,
+          "y_mm": -7.141
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.9517 y -8.1382 mm",
+          "x_mm": 14.9517,
+          "y_mm": -8.1382
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.9517 y -8.141 mm",
+          "x_mm": 14.9517,
+          "y_mm": -8.141
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.9517 y -9.1382 mm",
+          "x_mm": 14.9517,
+          "y_mm": -9.1382
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.9517 y -9.141 mm",
+          "x_mm": 14.9517,
+          "y_mm": -9.141
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.9517 y 0.859 mm",
+          "x_mm": 14.9517,
+          "y_mm": 0.859
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.9517 y 0.8618 mm",
+          "x_mm": 14.9517,
+          "y_mm": 0.8618
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.9517 y 1.859 mm",
+          "x_mm": 14.9517,
+          "y_mm": 1.859
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.9517 y 8.859 mm",
+          "x_mm": 14.9517,
+          "y_mm": 8.859
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.08092 mm",
+          "where": "x 28.73 y 16.6013 mm",
+          "x_mm": 28.73,
+          "y_mm": 16.6013
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.08092 mm",
+          "where": "x 31.27 y 16.6013 mm",
+          "x_mm": 31.27,
+          "y_mm": 16.6013
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.09897 mm",
+          "where": "x 12.6947 y 12.3749 mm",
+          "x_mm": 12.6947,
+          "y_mm": 12.3749
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.1011 mm",
+          "where": "x 12.6957 y 11.3749 mm",
+          "x_mm": 12.6957,
+          "y_mm": 11.3749
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.11 mm",
+          "where": "x 32.925 y 19.6344 mm",
+          "x_mm": 32.925,
+          "y_mm": 19.6344
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.11 mm",
+          "where": "x 32.925 y 20.5 mm",
+          "x_mm": 32.925,
+          "y_mm": 20.5
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.1178 mm",
+          "where": "x 31.9113 y 14.3988 mm",
+          "x_mm": 31.9113,
+          "y_mm": 14.3988
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.1178 mm",
+          "where": "x 31.9113 y 15.9386 mm",
+          "x_mm": 31.9113,
+          "y_mm": 15.9386
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.1184 mm",
+          "where": "x 32.616 y 19.4058 mm",
+          "x_mm": 32.616,
+          "y_mm": 19.4058
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.1198 mm",
+          "where": "x 32.6167 y 19.4204 mm",
+          "x_mm": 32.6167,
+          "y_mm": 19.4204
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.1243 mm",
+          "where": "x 31.913 y 16.5747 mm",
+          "x_mm": 31.913,
+          "y_mm": 16.5747
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.1334 mm",
+          "where": "x 32.6199 y 20.521 mm",
+          "x_mm": 32.6199,
+          "y_mm": 20.521
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.1349 mm",
+          "where": "x -7.3548 y 6.1675 mm",
+          "x_mm": -7.3548,
+          "y_mm": 6.1675
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.1349 mm",
+          "where": "x -8.0452 y 2.0825 mm",
+          "x_mm": -8.0452,
+          "y_mm": 2.0825
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.1359 mm",
+          "where": "x -7.3408 y 2.083 mm",
+          "x_mm": -7.3408,
+          "y_mm": 2.083
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.1359 mm",
+          "where": "x -7.3429 y 6.167 mm",
+          "x_mm": -7.3429,
+          "y_mm": 6.167
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.1359 mm",
+          "where": "x -8.0571 y 2.083 mm",
+          "x_mm": -8.0571,
+          "y_mm": 2.083
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.1359 mm",
+          "where": "x -8.0592 y 6.167 mm",
+          "x_mm": -8.0592,
+          "y_mm": 6.167
+        },
+        {
+          "label": "Silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.1368 mm",
+          "where": "x 32.54 y 16.5734 mm",
+          "x_mm": 32.54,
+          "y_mm": 16.5734
+        },
+        {
+          "label": "Silk text height",
+          "limit": "≥ 1 mm",
+          "value": "0.762 mm"
+        }
+      ],
+      "key": "manufacturing:fabrication",
+      "label": "Manufacturing rules",
+      "ok": true,
+      "result": "Passed"
+    },
+    {
+      "against": "the design's layout rules",
+      "failures": [
+        {
+          "label": "Body clearance",
+          "value": "Body clearance: SW1 has no 3D model, so its body's clearance is not checked. Add a 3D model to the part; or, if it is only board copper (a solder jumper, net tie, test pad or fiducial), mark it `@trait(_): ELEC::PARTS::has_part_removed`, which also leaves it out of the BOM and pick-and-place."
+        },
+        {
+          "label": "Body clearance",
+          "value": "Body clearance: U20 has no 3D model, so its body's clearance is not checked. Add a 3D model to the part; or, if it is only board copper (a solder jumper, net tie, test pad or fiducial), mark it `@trait(_): ELEC::PARTS::has_part_removed`, which also leaves it out of the BOM and pick-and-place."
+        },
+        {
+          "label": "Body overhang",
+          "value": "1.298 mm",
+          "where": "x 25.5431 y 34.1492 mm",
+          "x_mm": 25.5431,
+          "y_mm": 34.1492
+        },
+        {
+          "label": "Body overhang",
+          "value": "1.499 mm",
+          "where": "x 10.7246 y 34.2497 mm",
+          "x_mm": 10.7246,
+          "y_mm": 34.2497
+        },
+        {
+          "label": "Body overhang",
+          "value": "10.8 mm",
+          "where": "x 22.44 y 38.9018 mm",
+          "x_mm": 22.44,
+          "y_mm": 38.9018
+        },
+        {
+          "label": "Body overhang",
+          "value": "7.6 mm",
+          "where": "x -12.0151 y 37.3 mm",
+          "x_mm": -12.0151,
+          "y_mm": 37.3
+        },
+        {
+          "label": "Ipc clearance",
+          "value": "IPC clearance: the design states no voltage between some nets, so the spacing between them is not checked. Nets with no voltage to the rest of the board: 1, 18, 2, 21, 22, 23, 24, 26, 27, 28, 29, 30 and 100 more. The nearest such copper is pad of D11 on net usb_dp and pour on front on net gnd. Bound each net's voltage: carry it on a rail that states its `.voltage` (`ELEC::V2::Power::Bus`, `ELEC::V2::Power::Peripheral` or `ELEC::Interfaces::Power`), make it the `.line` of an `ELEC::Interfaces::Logic` or `ELEC::Interfaces::Signal` whose `.reference` is such a rail, or join it to a bounded net through a resistor, inductor or fuse.",
+          "where": "x 26.6295 y 21.0149 mm",
+          "x_mm": 26.6295,
+          "y_mm": 21.0149
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0 mm",
+          "where": "x -30.743 y 22.4731 mm",
+          "x_mm": -30.743,
+          "y_mm": 22.4731
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0 mm",
+          "where": "x 28.3684 y 17.0004 mm",
+          "x_mm": 28.3684,
+          "y_mm": 17.0004
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.6476 y -0.6236 mm",
+          "x_mm": 14.6476,
+          "y_mm": -0.6236
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.6476 y -0.6264 mm",
+          "x_mm": 14.6476,
+          "y_mm": -0.6264
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.6476 y -1.6236 mm",
+          "x_mm": 14.6476,
+          "y_mm": -1.6236
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.6476 y -1.6264 mm",
+          "x_mm": 14.6476,
+          "y_mm": -1.6264
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.6476 y -2.6236 mm",
+          "x_mm": 14.6476,
+          "y_mm": -2.6236
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.6476 y -2.6264 mm",
+          "x_mm": 14.6476,
+          "y_mm": -2.6264
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.6476 y -3.6236 mm",
+          "x_mm": 14.6476,
+          "y_mm": -3.6236
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.6476 y -4.6264 mm",
+          "x_mm": 14.6476,
+          "y_mm": -4.6264
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.6476 y -5.6236 mm",
+          "x_mm": 14.6476,
+          "y_mm": -5.6236
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.6476 y -5.6264 mm",
+          "x_mm": 14.6476,
+          "y_mm": -5.6264
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.6476 y -6.6236 mm",
+          "x_mm": 14.6476,
+          "y_mm": -6.6236
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.6476 y -6.6264 mm",
+          "x_mm": 14.6476,
+          "y_mm": -6.6264
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.6476 y -7.6236 mm",
+          "x_mm": 14.6476,
+          "y_mm": -7.6236
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.6476 y -7.6264 mm",
+          "x_mm": 14.6476,
+          "y_mm": -7.6264
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.6476 y -8.6236 mm",
+          "x_mm": 14.6476,
+          "y_mm": -8.6236
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.6476 y -8.6264 mm",
+          "x_mm": 14.6476,
+          "y_mm": -8.6264
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.6476 y -9.6236 mm",
+          "x_mm": 14.6476,
+          "y_mm": -9.6236
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.6476 y 0.3736 mm",
+          "x_mm": 14.6476,
+          "y_mm": 0.3736
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.6476 y 0.3764 mm",
+          "x_mm": 14.6476,
+          "y_mm": 0.3764
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.6476 y 1.3736 mm",
+          "x_mm": 14.6476,
+          "y_mm": 1.3736
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.6476 y 1.3764 mm",
+          "x_mm": 14.6476,
+          "y_mm": 1.3764
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.6476 y 8.3764 mm",
+          "x_mm": 14.6476,
+          "y_mm": 8.3764
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.9524 y -0.1236 mm",
+          "x_mm": 14.9524,
+          "y_mm": -0.1236
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.9524 y -0.395 mm",
+          "x_mm": 14.9524,
+          "y_mm": -0.395
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.9524 y -1.1236 mm",
+          "x_mm": 14.9524,
+          "y_mm": -1.1236
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.9524 y -1.395 mm",
+          "x_mm": 14.9524,
+          "y_mm": -1.395
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.9524 y -2.1236 mm",
+          "x_mm": 14.9524,
+          "y_mm": -2.1236
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.9524 y -2.395 mm",
+          "x_mm": 14.9524,
+          "y_mm": -2.395
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.9524 y -3.1236 mm",
+          "x_mm": 14.9524,
+          "y_mm": -3.1236
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.9524 y -3.395 mm",
+          "x_mm": 14.9524,
+          "y_mm": -3.395
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.9524 y -5.1236 mm",
+          "x_mm": 14.9524,
+          "y_mm": -5.1236
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.9524 y -5.395 mm",
+          "x_mm": 14.9524,
+          "y_mm": -5.395
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.9524 y -6.1236 mm",
+          "x_mm": 14.9524,
+          "y_mm": -6.1236
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.9524 y -6.395 mm",
+          "x_mm": 14.9524,
+          "y_mm": -6.395
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.9524 y -7.1236 mm",
+          "x_mm": 14.9524,
+          "y_mm": -7.1236
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.9524 y -7.395 mm",
+          "x_mm": 14.9524,
+          "y_mm": -7.395
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.9524 y -8.1236 mm",
+          "x_mm": 14.9524,
+          "y_mm": -8.1236
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.9524 y -8.395 mm",
+          "x_mm": 14.9524,
+          "y_mm": -8.395
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.9524 y -9.1236 mm",
+          "x_mm": 14.9524,
+          "y_mm": -9.1236
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.9524 y -9.395 mm",
+          "x_mm": 14.9524,
+          "y_mm": -9.395
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.9524 y 0.605 mm",
+          "x_mm": 14.9524,
+          "y_mm": 0.605
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.9524 y 0.8764 mm",
+          "x_mm": 14.9524,
+          "y_mm": 0.8764
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.9524 y 1.605 mm",
+          "x_mm": 14.9524,
+          "y_mm": 1.605
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06391 mm",
+          "where": "x 14.9524 y 8.605 mm",
+          "x_mm": 14.9524,
+          "y_mm": 8.605
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.6483 y -0.609 mm",
+          "x_mm": 14.6483,
+          "y_mm": -0.609
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.6483 y -0.6118 mm",
+          "x_mm": 14.6483,
+          "y_mm": -0.6118
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.6483 y -1.609 mm",
+          "x_mm": 14.6483,
+          "y_mm": -1.609
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.6483 y -1.6118 mm",
+          "x_mm": 14.6483,
+          "y_mm": -1.6118
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.6483 y -2.609 mm",
+          "x_mm": 14.6483,
+          "y_mm": -2.609
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.6483 y -2.6118 mm",
+          "x_mm": 14.6483,
+          "y_mm": -2.6118
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.6483 y -3.609 mm",
+          "x_mm": 14.6483,
+          "y_mm": -3.609
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.6483 y -4.6118 mm",
+          "x_mm": 14.6483,
+          "y_mm": -4.6118
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.6483 y -5.609 mm",
+          "x_mm": 14.6483,
+          "y_mm": -5.609
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.6483 y -5.6118 mm",
+          "x_mm": 14.6483,
+          "y_mm": -5.6118
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.6483 y -6.609 mm",
+          "x_mm": 14.6483,
+          "y_mm": -6.609
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.6483 y -6.6118 mm",
+          "x_mm": 14.6483,
+          "y_mm": -6.6118
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.6483 y -7.609 mm",
+          "x_mm": 14.6483,
+          "y_mm": -7.609
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.6483 y -7.6118 mm",
+          "x_mm": 14.6483,
+          "y_mm": -7.6118
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.6483 y -8.609 mm",
+          "x_mm": 14.6483,
+          "y_mm": -8.609
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.6483 y -8.6118 mm",
+          "x_mm": 14.6483,
+          "y_mm": -8.6118
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.6483 y -9.609 mm",
+          "x_mm": 14.6483,
+          "y_mm": -9.609
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.6483 y 0.3882 mm",
+          "x_mm": 14.6483,
+          "y_mm": 0.3882
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.6483 y 0.391 mm",
+          "x_mm": 14.6483,
+          "y_mm": 0.391
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.6483 y 1.3882 mm",
+          "x_mm": 14.6483,
+          "y_mm": 1.3882
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.6483 y 1.391 mm",
+          "x_mm": 14.6483,
+          "y_mm": 1.391
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.6483 y 8.391 mm",
+          "x_mm": 14.6483,
+          "y_mm": 8.391
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.9517 y -0.1382 mm",
+          "x_mm": 14.9517,
+          "y_mm": -0.1382
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.9517 y -0.141 mm",
+          "x_mm": 14.9517,
+          "y_mm": -0.141
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.9517 y -1.1382 mm",
+          "x_mm": 14.9517,
+          "y_mm": -1.1382
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.9517 y -1.141 mm",
+          "x_mm": 14.9517,
+          "y_mm": -1.141
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.9517 y -2.1382 mm",
+          "x_mm": 14.9517,
+          "y_mm": -2.1382
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.9517 y -2.141 mm",
+          "x_mm": 14.9517,
+          "y_mm": -2.141
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.9517 y -3.1382 mm",
+          "x_mm": 14.9517,
+          "y_mm": -3.1382
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.9517 y -3.141 mm",
+          "x_mm": 14.9517,
+          "y_mm": -3.141
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.9517 y -5.1382 mm",
+          "x_mm": 14.9517,
+          "y_mm": -5.1382
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.9517 y -5.141 mm",
+          "x_mm": 14.9517,
+          "y_mm": -5.141
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.9517 y -6.1382 mm",
+          "x_mm": 14.9517,
+          "y_mm": -6.1382
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.9517 y -6.141 mm",
+          "x_mm": 14.9517,
+          "y_mm": -6.141
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.9517 y -7.1382 mm",
+          "x_mm": 14.9517,
+          "y_mm": -7.1382
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.9517 y -7.141 mm",
+          "x_mm": 14.9517,
+          "y_mm": -7.141
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.9517 y -8.1382 mm",
+          "x_mm": 14.9517,
+          "y_mm": -8.1382
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.9517 y -8.141 mm",
+          "x_mm": 14.9517,
+          "y_mm": -8.141
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.9517 y -9.1382 mm",
+          "x_mm": 14.9517,
+          "y_mm": -9.1382
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.9517 y -9.141 mm",
+          "x_mm": 14.9517,
+          "y_mm": -9.141
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.9517 y 0.859 mm",
+          "x_mm": 14.9517,
+          "y_mm": 0.859
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.9517 y 0.8618 mm",
+          "x_mm": 14.9517,
+          "y_mm": 0.8618
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.9517 y 1.859 mm",
+          "x_mm": 14.9517,
+          "y_mm": 1.859
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.06533 mm",
+          "where": "x 14.9517 y 8.859 mm",
+          "x_mm": 14.9517,
+          "y_mm": 8.859
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.08092 mm",
+          "where": "x 28.73 y 16.6013 mm",
+          "x_mm": 28.73,
+          "y_mm": 16.6013
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.08092 mm",
+          "where": "x 31.27 y 16.6013 mm",
+          "x_mm": 31.27,
+          "y_mm": 16.6013
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.09897 mm",
+          "where": "x 12.6947 y 12.3749 mm",
+          "x_mm": 12.6947,
+          "y_mm": 12.3749
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.1011 mm",
+          "where": "x 12.6957 y 11.3749 mm",
+          "x_mm": 12.6957,
+          "y_mm": 11.3749
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.11 mm",
+          "where": "x 32.925 y 19.6344 mm",
+          "x_mm": 32.925,
+          "y_mm": 19.6344
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.11 mm",
+          "where": "x 32.925 y 20.5 mm",
+          "x_mm": 32.925,
+          "y_mm": 20.5
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.1178 mm",
+          "where": "x 31.9113 y 14.3988 mm",
+          "x_mm": 31.9113,
+          "y_mm": 14.3988
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.1178 mm",
+          "where": "x 31.9113 y 15.9386 mm",
+          "x_mm": 31.9113,
+          "y_mm": 15.9386
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.1184 mm",
+          "where": "x 32.616 y 19.4058 mm",
+          "x_mm": 32.616,
+          "y_mm": 19.4058
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.1198 mm",
+          "where": "x 32.6167 y 19.4204 mm",
+          "x_mm": 32.6167,
+          "y_mm": 19.4204
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.1243 mm",
+          "where": "x 31.913 y 16.5747 mm",
+          "x_mm": 31.913,
+          "y_mm": 16.5747
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.1334 mm",
+          "where": "x 32.6199 y 20.521 mm",
+          "x_mm": 32.6199,
+          "y_mm": 20.521
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.1349 mm",
+          "where": "x -7.3548 y 6.1675 mm",
+          "x_mm": -7.3548,
+          "y_mm": 6.1675
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.1349 mm",
+          "where": "x -8.0452 y 2.0825 mm",
+          "x_mm": -8.0452,
+          "y_mm": 2.0825
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.1359 mm",
+          "where": "x -7.3408 y 2.083 mm",
+          "x_mm": -7.3408,
+          "y_mm": 2.083
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.1359 mm",
+          "where": "x -7.3429 y 6.167 mm",
+          "x_mm": -7.3429,
+          "y_mm": 6.167
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.1359 mm",
+          "where": "x -8.0571 y 2.083 mm",
+          "x_mm": -8.0571,
+          "y_mm": 2.083
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.1359 mm",
+          "where": "x -8.0592 y 6.167 mm",
+          "x_mm": -8.0592,
+          "y_mm": 6.167
+        },
+        {
+          "label": "Rule silk clearance",
+          "limit": "≥ 0.15 mm",
+          "value": "0.1368 mm",
+          "where": "x 32.54 y 16.5734 mm",
+          "x_mm": 32.54,
+          "y_mm": 16.5734
+        }
+      ],
+      "key": "design",
+      "label": "Design rules",
+      "ok": false,
+      "result": "3 unresolved"
+    },
+    {
+      "against": "the board's physical rules",
+      "key": "physics",
+      "label": "Physics rules",
+      "ok": true,
+      "result": "Passed"
+    },
+    {
+      "against": "the layout rules themselves",
+      "key": "validator",
+      "label": "Rule validation",
+      "ok": true,
+      "result": "Passed"
+    },
+    {
+      "against": "BOM",
+      "key": "placements",
+      "label": "Placements",
+      "ok": true,
+      "result": "155 placed, all in the BOM"
+    }
+  ],
+  "commit": "0863ade2c134055e860e042fe8cd957333081990",
+  "fabrication_notes": {
+    "board": {
+      "bottom_mask_color": {
+        "basis": "resolved",
+        "value": "GREEN"
+      },
+      "bottom_silk_color": {
+        "basis": "to_confirm",
+        "value": null
+      },
+      "calculated_thickness_mm": {
+        "basis": "calculated",
+        "value": 1.5642
+      },
+      "copper_layers": {
+        "basis": "resolved",
+        "value": 4
+      },
+      "finish": {
+        "basis": "resolved",
+        "value": "LEAD_FREE_HASL"
+      },
+      "h_mm": {
+        "basis": "resolved",
+        "value": 67
+      },
+      "ordered_nominal_thickness_mm": {
+        "basis": "resolved",
+        "value": 1.6
+      },
+      "top_mask_color": {
+        "basis": "resolved",
+        "value": "GREEN"
+      },
+      "top_silk_color": {
+        "basis": "to_confirm",
+        "value": null
+      },
+      "w_mm": {
+        "basis": "resolved",
+        "value": 68.4
+      }
+    },
+    "build": "default",
+    "buildability_reason": null,
+    "cam_files": [
+      {
+        "archive": {
+          "basis": "resolved",
+          "value": "default.gerber.zip"
+        },
+        "format": "Gerber / Excellon",
+        "members": [
+          "default-front_conductor.gbr",
+          "default-inner_1_conductor.gbr",
+          "default-inner_2_conductor.gbr",
+          "default-back_conductor.gbr",
+          "default-front_paste.gbr",
+          "default-back_paste.gbr",
+          "default-front_silkscreen.gbr",
+          "default-back_silkscreen.gbr",
+          "default-front_mask.gbr",
+          "default-back_mask.gbr",
+          "default-front_courtyard.gbr",
+          "default-edge_cuts.gbr",
+          "default-user_comments.gbr",
+          "default-user_drawings.gbr",
+          "default-PTH.drl",
+          "default-NPTH.drl"
+        ],
+        "scope": "single_board"
+      },
+      {
+        "archive": {
+          "basis": "resolved",
+          "value": "default.odbpp.zip"
+        },
+        "format": "ODB++",
+        "members": [
+          "default/matrix/matrix",
+          "default/steps/pcb/profile"
+        ],
+        "scope": "single_board"
+      }
+    ],
+    "cannot_build": null,
+    "drill_reconciliation": null,
+    "drill_scope": "Gerber / Excellon · Single board",
+    "drills": [
+      {
+        "authored_width_mm": 0.3,
+        "basis": "resolved",
+        "count": 608,
+        "excellon_tool_mm": 0.3,
+        "from_layer": 1,
+        "origin": "via",
+        "plating": "plated",
+        "slot_length_mm": null,
+        "span": "through",
+        "to_layer": 4
+      },
+      {
+        "authored_width_mm": 0.700024,
+        "basis": "resolved",
+        "count": 1,
+        "excellon_tool_mm": 0.7,
+        "from_layer": 1,
+        "origin": "pad",
+        "plating": "plated",
+        "slot_length_mm": 2.299995,
+        "span": "through",
+        "to_layer": 4
+      },
+      {
+        "authored_width_mm": 0.799998,
+        "basis": "resolved",
+        "count": 2,
+        "excellon_tool_mm": 0.8,
+        "from_layer": 1,
+        "origin": "pad",
+        "plating": "plated",
+        "slot_length_mm": 1.199997,
+        "span": "through",
+        "to_layer": 4
+      },
+      {
+        "authored_width_mm": 0.799998,
+        "basis": "resolved",
+        "count": 2,
+        "excellon_tool_mm": 0.8,
+        "from_layer": 1,
+        "origin": "pad",
+        "plating": "plated",
+        "slot_length_mm": 1.499997,
+        "span": "through",
+        "to_layer": 4
+      },
+      {
+        "authored_width_mm": 0.900024,
+        "basis": "resolved",
+        "count": 2,
+        "excellon_tool_mm": 0.9,
+        "from_layer": 1,
+        "origin": "pad",
+        "plating": "plated",
+        "slot_length_mm": 2.499995,
+        "span": "through",
+        "to_layer": 4
+      },
+      {
+        "authored_width_mm": 0.9144,
+        "basis": "resolved",
+        "count": 6,
+        "excellon_tool_mm": 0.914,
+        "from_layer": 1,
+        "origin": "pad",
+        "plating": "plated",
+        "slot_length_mm": null,
+        "span": "through",
+        "to_layer": 4
+      },
+      {
+        "authored_width_mm": 0.999998,
+        "basis": "resolved",
+        "count": 1,
+        "excellon_tool_mm": 1,
+        "from_layer": 1,
+        "origin": "pad",
+        "plating": "plated",
+        "slot_length_mm": 2.199996,
+        "span": "through",
+        "to_layer": 4
+      },
+      {
+        "authored_width_mm": 1.100024,
+        "basis": "resolved",
+        "count": 13,
+        "excellon_tool_mm": 1.1,
+        "from_layer": 1,
+        "origin": "pad",
+        "plating": "plated",
+        "slot_length_mm": null,
+        "span": "through",
+        "to_layer": 4
+      },
+      {
+        "authored_width_mm": 1.500022,
+        "basis": "resolved",
+        "count": 1,
+        "excellon_tool_mm": 1.5,
+        "from_layer": 1,
+        "origin": "pad",
+        "plating": "plated",
+        "slot_length_mm": 2.499995,
+        "span": "through",
+        "to_layer": 4
+      },
+      {
+        "authored_width_mm": 3.2,
+        "basis": "resolved",
+        "count": 4,
+        "excellon_tool_mm": 3.2,
+        "from_layer": 1,
+        "origin": "pad",
+        "plating": "plated",
+        "slot_length_mm": null,
+        "span": "through",
+        "to_layer": 4
+      },
+      {
+        "authored_width_mm": 3.250032,
+        "basis": "resolved",
+        "count": 2,
+        "excellon_tool_mm": 3.25,
+        "from_layer": 1,
+        "origin": "pad",
+        "plating": "plated",
+        "slot_length_mm": null,
+        "span": "through",
+        "to_layer": 4
+      },
+      {
+        "authored_width_mm": 0.599998,
+        "basis": "resolved",
+        "count": 2,
+        "excellon_tool_mm": 0.6,
+        "from_layer": 1,
+        "origin": "pad",
+        "plating": "nonplated",
+        "slot_length_mm": null,
+        "span": "through",
+        "to_layer": 4
+      }
+    ],
+    "layout_rules": {
+      "basis": "resolved",
+      "value": {
+        "kinds": [],
+        "violations": 0
+      }
+    },
+    "odbpp_drills": {},
+    "open_items": {
+      "finished_hole_tolerances": {
+        "basis": "to_confirm",
+        "value": null
+      },
+      "finished_thickness_tolerance": {
+        "basis": "to_confirm",
+        "value": null
+      },
+      "impedance_targets": {
+        "basis": "to_confirm",
+        "value": null
+      },
+      "ipc_class_acceptance": {
+        "basis": "to_confirm",
+        "value": null
+      },
+      "laminate_grade": {
+        "basis": "to_confirm",
+        "value": null
+      }
+    },
+    "order_status": "review_open_items",
+    "panel": {
+      "delivery": {
+        "basis": "resolved",
+        "value": "single_board"
+      }
+    },
+    "panel_order": {},
+    "process": {
+      "basis": "resolved",
+      "value": "FR4 Process"
+    },
+    "process_buildable": {
+      "basis": "resolved",
+      "value": true
+    },
+    "process_path": {
+      "basis": "resolved",
+      "value": "fabrication"
+    },
+    "profile": {
+      "basis": "resolved",
+      "value": {
+        "height_mm": 67,
+        "rings": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              68.4,
+              0
+            ],
+            [
+              68.4,
+              67
+            ],
+            [
+              0,
+              67
+            ]
+          ]
+        ],
+        "width_mm": 68.4
+      }
+    },
+    "profile_diagnostics": [],
+    "requirements": {},
+    "stackup": {
+      "layers": [
+        {
+          "color": {
+            "basis": "to_confirm",
+            "value": null
+          },
+          "kind": {
+            "basis": "resolved",
+            "value": "silk_screen"
+          },
+          "label": "Top silk screen",
+          "material": {
+            "basis": "to_confirm",
+            "value": null
+          },
+          "name": "front_silkscreen",
+          "thickness_mm": {
+            "basis": "resolved",
+            "value": 0.01
+          }
+        },
+        {
+          "color": {
+            "basis": "resolved",
+            "value": "GREEN"
+          },
+          "kind": {
+            "basis": "resolved",
+            "value": "solder_mask"
+          },
+          "label": "Top solder mask",
+          "material": {
+            "basis": "resolved",
+            "value": "Liquid Photoimageable"
+          },
+          "name": "front_mask",
+          "thickness_mm": {
+            "basis": "resolved",
+            "value": 0.02
+          }
+        },
+        {
+          "conductor_kind": {
+            "basis": "resolved",
+            "value": "signal"
+          },
+          "kind": {
+            "basis": "resolved",
+            "value": "copper"
+          },
+          "label": "Top copper",
+          "material": {
+            "basis": "resolved",
+            "value": "copper"
+          },
+          "name": "front_conductor",
+          "plating_mm": {
+            "basis": "to_confirm",
+            "value": null
+          },
+          "thickness_mm": {
+            "basis": "resolved",
+            "value": 0.035
+          }
+        },
+        {
+          "er": {
+            "basis": "resolved",
+            "value": 4.1
+          },
+          "kind": {
+            "basis": "resolved",
+            "value": "prepreg"
+          },
+          "label": "Prepreg",
+          "material": {
+            "basis": "resolved",
+            "value": "fr4"
+          },
+          "name": "dielectric_1",
+          "thickness_mm": {
+            "basis": "resolved",
+            "value": 0.0994
+          }
+        },
+        {
+          "conductor_kind": {
+            "basis": "resolved",
+            "value": "signal"
+          },
+          "kind": {
+            "basis": "resolved",
+            "value": "copper"
+          },
+          "label": "Inner 1 copper",
+          "material": {
+            "basis": "resolved",
+            "value": "copper"
+          },
+          "name": "inner_1_conductor",
+          "plating_mm": {
+            "basis": "to_confirm",
+            "value": null
+          },
+          "thickness_mm": {
+            "basis": "resolved",
+            "value": 0.0152
+          }
+        },
+        {
+          "er": {
+            "basis": "resolved",
+            "value": 4.43
+          },
+          "kind": {
+            "basis": "resolved",
+            "value": "core"
+          },
+          "label": "Core",
+          "material": {
+            "basis": "resolved",
+            "value": "fr4"
+          },
+          "name": "dielectric_2",
+          "thickness_mm": {
+            "basis": "resolved",
+            "value": 1.265
+          }
+        },
+        {
+          "conductor_kind": {
+            "basis": "resolved",
+            "value": "signal"
+          },
+          "kind": {
+            "basis": "resolved",
+            "value": "copper"
+          },
+          "label": "Inner 2 copper",
+          "material": {
+            "basis": "resolved",
+            "value": "copper"
+          },
+          "name": "inner_2_conductor",
+          "plating_mm": {
+            "basis": "to_confirm",
+            "value": null
+          },
+          "thickness_mm": {
+            "basis": "resolved",
+            "value": 0.0152
+          }
+        },
+        {
+          "er": {
+            "basis": "resolved",
+            "value": 4.1
+          },
+          "kind": {
+            "basis": "resolved",
+            "value": "prepreg"
+          },
+          "label": "Prepreg",
+          "material": {
+            "basis": "resolved",
+            "value": "fr4"
+          },
+          "name": "dielectric_3",
+          "thickness_mm": {
+            "basis": "resolved",
+            "value": 0.0994
+          }
+        },
+        {
+          "conductor_kind": {
+            "basis": "resolved",
+            "value": "signal"
+          },
+          "kind": {
+            "basis": "resolved",
+            "value": "copper"
+          },
+          "label": "Bottom copper",
+          "material": {
+            "basis": "resolved",
+            "value": "copper"
+          },
+          "name": "back_conductor",
+          "plating_mm": {
+            "basis": "to_confirm",
+            "value": null
+          },
+          "thickness_mm": {
+            "basis": "resolved",
+            "value": 0.035
+          }
+        },
+        {
+          "color": {
+            "basis": "resolved",
+            "value": "GREEN"
+          },
+          "kind": {
+            "basis": "resolved",
+            "value": "solder_mask"
+          },
+          "label": "Bottom solder mask",
+          "material": {
+            "basis": "resolved",
+            "value": "Liquid Photoimageable"
+          },
+          "name": "back_mask",
+          "thickness_mm": {
+            "basis": "resolved",
+            "value": 0.02
+          }
+        },
+        {
+          "color": {
+            "basis": "to_confirm",
+            "value": null
+          },
+          "kind": {
+            "basis": "resolved",
+            "value": "silk_screen"
+          },
+          "label": "Bottom silk screen",
+          "material": {
+            "basis": "to_confirm",
+            "value": null
+          },
+          "name": "back_silkscreen",
+          "thickness_mm": {
+            "basis": "resolved",
+            "value": 0.01
+          }
+        }
+      ],
+      "name": {
+        "basis": "resolved",
+        "value": "JLC04161H-3313"
+      }
+    },
+    "units": "mm",
+    "unsupported_drills": [],
+    "vendor": {
+      "basis": "resolved",
+      "value": "JLCPCB"
+    }
+  },
+  "process": {
+    "options": [
+      {
+        "location": {
+          "line": 26,
+          "path": "src/main.ato"
+        },
+        "name": "orders_solder_mask.color",
+        "source": "code",
+        "value": "GREEN"
+      },
+      {
+        "location": {
+          "line": 27,
+          "path": "src/main.ato"
+        },
+        "name": "orders_surface_finish.finish",
+        "source": "code",
+        "value": "LEAD_FREE_HASL"
+      },
+      {
+        "location": {
+          "line": 29,
+          "path": "src/main.ato"
+        },
+        "name": "orders_vias.covering",
+        "source": "code",
+        "value": "TENTED"
+      },
+      {
+        "location": {
+          "line": 28,
+          "path": "src/main.ato"
+        },
+        "name": "orders_vias.min_drill",
+        "source": "code",
+        "value": "300µm"
+      }
+    ],
+    "process": "FR4 Process",
+    "vendor": "JLCPCB"
+  },
+  "process_coverage": "default.processes.json",
+  "sources": {
+    ".gitattributes": "6af987d1a26c179ba773f20b59ea75caf2ebea2c0f3f7807d59f29f74a7f7b6a",
+    ".gitignore": "cd11cb445016a0e5efedf6ae4985e93695092f871753d1977c74848d187519c1",
+    "README.md": "65d720830970b8ff65dd82f8e2e3b7a6853090c876f599928c27668f968d16bb",
+    "ato.yaml": "350f4fc246fc8f15e73dcd3b4d75cd3d8fdaa19be74078492d73e770c726c1a4",
+    "docs/bit_map.md": "bfd2cd8a2f965af149afd26fd38e9079ed95e7fc80a272d3bba9101c80d42af5",
+    "docs/interfaces.md": "424373a577ab0762d3df0fa83ccbaecc6c89fbb7b57bf88d2a8ef6c32f9fea66",
+    "docs/nor_address_pins.svg": "154089c6588388c76bdee8d6daf5149b75a871800edb23d36ce3a72b3cea68d4",
+    "layouts/default/default.pcb.hl/altium_decorators.ato.json": "9dd614ccc4ce319df1928722ac3e619db14722ed67f181ab001bb027a19ef0c3",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_0821ed6ea50c44f4909e4be7610e4198/Footprint_0821ed6ea50c44f4909e4be7610e4198.3dmodel.glb": "0f382fbf2199f64283d551f09214c3127db7ef8cf48fd4fe1ac1d26c4497cc3f",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_0821ed6ea50c44f4909e4be7610e4198/Footprint_0821ed6ea50c44f4909e4be7610e4198.3dmodel.step": "9fa9b7b4370be32514b85828fc86368e0279ba306a7bfad6d3124d0d1e412cca",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_167b97894dec4a7f8d57d82286320642/Footprint_167b97894dec4a7f8d57d82286320642.3dmodel.glb": "2b059d64f5064bdf982fa1c88d25669a362289a0f2d28589285b13576b31ab1e",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_167b97894dec4a7f8d57d82286320642/Footprint_167b97894dec4a7f8d57d82286320642.3dmodel.step": "e2ddeb5e3530361e28434589b8e5c54684d5029629ac1448cdc0a8b8c768a980",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_1f261cf72cb1479ca32177c31156ede3/Footprint_1f261cf72cb1479ca32177c31156ede3.3dmodel.glb": "e9dcd401c496a88d08dd074b3652686e97b5439a2e2d5b7c66db21e034d429e6",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_1f261cf72cb1479ca32177c31156ede3/Footprint_1f261cf72cb1479ca32177c31156ede3.3dmodel.step": "a08817e1faf4c9fad1a397d9eb86879b094c3b960bde12f240f3f38fb687855c",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_1fe0adc377c7472ba321d68db1c050fa/Footprint_1fe0adc377c7472ba321d68db1c050fa.3dmodel.glb": "66dc4c342eef28709cf63c775613ac115d2ee84741888525525344d96a275ed6",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_1fe0adc377c7472ba321d68db1c050fa/Footprint_1fe0adc377c7472ba321d68db1c050fa.3dmodel.step": "2d54379931cd12625b5972dd56643fa437f4a118da01c119aa6775f674a43bf6",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_2cc25ce0470c4943a529e5b6e8d088d0/Footprint_2cc25ce0470c4943a529e5b6e8d088d0.3dmodel.glb": "181eb7a9a7984e5bd1ca7802d0c3c59cad479411c49128398f347622641b036e",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_2cc25ce0470c4943a529e5b6e8d088d0/Footprint_2cc25ce0470c4943a529e5b6e8d088d0.3dmodel.step": "653c9a48accec4e904bd4439fd1e313291f4163f628b2543436be3b9c7cd665e",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_2ee8eb13a0124a108e622ce40c0c25a8/Footprint_2ee8eb13a0124a108e622ce40c0c25a8.3dmodel.glb": "4ffc1a32ee1a44766c77fbf8e6a5fd8a1379eea41a653b873685bdb4579f8d98",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_2ee8eb13a0124a108e622ce40c0c25a8/Footprint_2ee8eb13a0124a108e622ce40c0c25a8.3dmodel.step": "8a81715e78badd1c3d9e60ccbb9f0a3799faaf8c487e84bc99a79c6cc3ea5d0a",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_5cafa9ae5a9e4b2ab529c9f08b47eb94/Footprint_5cafa9ae5a9e4b2ab529c9f08b47eb94.3dmodel.glb": "4fad2291dd864b9ca955dfef03556d9794e2ec261b7adaa61ca448e781f4b84c",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_5cafa9ae5a9e4b2ab529c9f08b47eb94/Footprint_5cafa9ae5a9e4b2ab529c9f08b47eb94.3dmodel.step": "67438ce59f65691a3e9a427c6a6e54827a76eeeed181392e318022cecd0d40a7",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_5cda400279fa4c00b9b1b6612bc03f1f/Footprint_5cda400279fa4c00b9b1b6612bc03f1f.3dmodel.glb": "6b03800f272dc7b4b0c19b66d17eee3a5fb3f11a1c9533300d3119c613e18d11",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_5cda400279fa4c00b9b1b6612bc03f1f/Footprint_5cda400279fa4c00b9b1b6612bc03f1f.3dmodel.step": "c177e6fed9df72517e5f4d15018acce30dc14bb588bf29b1def6c3d3b5d2d24d",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_6096354dbd164d9da7a0d578cee46115/Footprint_6096354dbd164d9da7a0d578cee46115.3dmodel.glb": "0a1d19c03a797bac82f8ba9d18a5805155222a2f153f5737db1faf0f29a2e74e",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_6096354dbd164d9da7a0d578cee46115/Footprint_6096354dbd164d9da7a0d578cee46115.3dmodel.step": "d67da0b54909d06fb9f20ae58ddbbc4f26e2a706bcc37037c03fbb26d61e4125",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_7335dfa67b564d7988d09a073a20aa42/Footprint_7335dfa67b564d7988d09a073a20aa42.3dmodel.glb": "1730adfd979b0a9ed294f11298d372f85d610e6efee275645155caf8cf451bc0",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_7335dfa67b564d7988d09a073a20aa42/Footprint_7335dfa67b564d7988d09a073a20aa42.3dmodel.step": "132abcfb875721b77b33e40970ac201a7f0df70a43be83944f577e4ad31a56ef",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_7a37e729dd254ef09ce6af365374b2d3/Footprint_7a37e729dd254ef09ce6af365374b2d3.3dmodel.glb": "f27f7990b1f93c8ea3393eca4801f389e1c730f07456e66541f5a027869c101e",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_7a37e729dd254ef09ce6af365374b2d3/Footprint_7a37e729dd254ef09ce6af365374b2d3.3dmodel.step": "7c5fb45dacd5061f6764a85c559427431c6ad27362a8366c7b75f7132e8fe889",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_89c6a21dcb8846dd82713ef76ec7a872/Footprint_89c6a21dcb8846dd82713ef76ec7a872.3dmodel.glb": "00278f377bceaabead641c71c209dc1a457ab592b1fa4f68172f835611f2d4be",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_89c6a21dcb8846dd82713ef76ec7a872/Footprint_89c6a21dcb8846dd82713ef76ec7a872.3dmodel.step": "989c5fcda9cb0d9e9609d1b0f3a5d9449f801377f74ab40589e51e8d71f7c424",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_89e1b0a1965349f0b926709f2119eb32/Footprint_89e1b0a1965349f0b926709f2119eb32.3dmodel.glb": "bc0a7dff8f3d03f794cd0d99e1e222cee423d3eb8ca459b5ac26de5e0c9584b0",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_89e1b0a1965349f0b926709f2119eb32/Footprint_89e1b0a1965349f0b926709f2119eb32.3dmodel.step": "4f464bc737ce72be20dde151d15416503fe334c5d9393ecfad21609afb25699a",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_89f5280378144b629de4998ef974b6b8/Footprint_89f5280378144b629de4998ef974b6b8.3dmodel.glb": "298613bd2228dc398f8d50053e27dae2d0d63333b91ee473b800babf1dff150f",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_89f5280378144b629de4998ef974b6b8/Footprint_89f5280378144b629de4998ef974b6b8.3dmodel.step": "8c64f1174bd434768fa5ab9f15c71d8037771c8f698eb60a43642d3950ab3941",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_9a066f903e65476fa74739d5e9b0ceb9/Footprint_9a066f903e65476fa74739d5e9b0ceb9.3dmodel.glb": "25194e5279c2343b55edb0c178f5f98e80a696e89d8dfa7598aff9b77ea3463f",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_9a066f903e65476fa74739d5e9b0ceb9/Footprint_9a066f903e65476fa74739d5e9b0ceb9.3dmodel.step": "e6095e50cd05d69d4f20b4a23465d149d0db8c0b93a2e8566631b1a5a17f92b9",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_9e297fbdb6c24ee39419d7ac96617dbf/Footprint_9e297fbdb6c24ee39419d7ac96617dbf.3dmodel.glb": "fd1e905c75c331ab1c3e1768eae3acc1ee4d4f6f6da33d6eb7ebcf5c2f2c99e4",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_9e297fbdb6c24ee39419d7ac96617dbf/Footprint_9e297fbdb6c24ee39419d7ac96617dbf.3dmodel.step": "2e8d9616f6cf37b0446373cf829ce36c7d7ba9d0d4fa73a3c1f958282f810d74",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_ab17c647a0a943b09958724a36a719c7/Footprint_ab17c647a0a943b09958724a36a719c7.3dmodel.glb": "a48224ce5bf7907cbcd31b107614e8dd9c77fbb1a62f62a7211eb1a6495e1b4c",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_ab17c647a0a943b09958724a36a719c7/Footprint_ab17c647a0a943b09958724a36a719c7.3dmodel.step": "d1ae3336dc34d4c3f1466080efca725d017f1c8a96b4408d50629738a33c6075",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_e04b984d3e73448db42169696a6aae7f/Footprint_e04b984d3e73448db42169696a6aae7f.3dmodel.glb": "4fe613a0f176df001b8d84c2ec741ff3e88d47c136a3f1599780dba7c4449af6",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_e04b984d3e73448db42169696a6aae7f/Footprint_e04b984d3e73448db42169696a6aae7f.3dmodel.step": "9a8ad956fb6d13f0f6d5f91a23f4d9031c54a896a17eb773276090c07c33109c",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_e7f085e4f71344109c090040716070ab/Footprint_e7f085e4f71344109c090040716070ab.3dmodel.glb": "5adb34a9b0b5a564286be8786db12e70755accf0ce37059d7f2d3773ab1c91ea",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_e7f085e4f71344109c090040716070ab/Footprint_e7f085e4f71344109c090040716070ab.3dmodel.step": "29e7bdc870505f8b00d597d1fc8e5e4b21342a96427dfab11595a8d3f2db639c",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_e8e79734f0664b7085cf379c5b3a330e/Footprint_e8e79734f0664b7085cf379c5b3a330e.3dmodel.glb": "3a6f05062cc833456ac997835a7cc24ab606253888c1be91a1294f7cf470919d",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_e8e79734f0664b7085cf379c5b3a330e/Footprint_e8e79734f0664b7085cf379c5b3a330e.3dmodel.step": "fc2d0ad3da322174bf7fe26aff8a74e5326c33cbcac18ef44925bbd0dfa052e8",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_f8151fdc728a41ebbc304e11d39e5437/Footprint_f8151fdc728a41ebbc304e11d39e5437.3dmodel.glb": "74b8aa4f959b4e6894c02ab19cc3cfead40b108be3efc3c0e3f1b172c477c3e1",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_f8151fdc728a41ebbc304e11d39e5437/Footprint_f8151fdc728a41ebbc304e11d39e5437.3dmodel.step": "d89f42922f2faf4232af4b2328e4bc1568bd3bce1c3dfb8c35bd305407d48fa1",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_fafd024f554e426eb74cf4a204aa88b0/Footprint_fafd024f554e426eb74cf4a204aa88b0.3dmodel.glb": "d53940ad6a2dd91d04821db2d1ac4b566557a592759c3f1a96628668eb9c861e",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_fafd024f554e426eb74cf4a204aa88b0/Footprint_fafd024f554e426eb74cf4a204aa88b0.3dmodel.step": "11856671c5b7e56e84a5726ba5a30ac8c41ffc653a597bf9ff6b0cf836d4540a",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_fb1d2705c1334746ae2448f96ac39824/Footprint_fb1d2705c1334746ae2448f96ac39824.3dmodel.glb": "02e1cf5c91f1c04e275107eaba3b7b8fec8a82e011197da10ca068ea95762e8b",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_fb1d2705c1334746ae2448f96ac39824/Footprint_fb1d2705c1334746ae2448f96ac39824.3dmodel.step": "fb2e21e031b658aaef8034b7a9e6c0254e5b8c2ca5cefcd254a0f70a01a69681",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_fde525906f004b04890fe3f9fe02cca8/Footprint_fde525906f004b04890fe3f9fe02cca8.3dmodel.glb": "5790297396549723f185b65d6c878f8ce1547bb4fa12abc889f1663850d954b2",
+    "layouts/default/default.pcb.hl/assets/3d_models/Footprint_fde525906f004b04890fe3f9fe02cca8/Footprint_fde525906f004b04890fe3f9fe02cca8.3dmodel.step": "265b4b8012ae48a76f272d9ddc0754eb65192f55aaffe64804ec863b608f02a3",
+    "layouts/default/default.pcb.hl/assets/3d_models/Korean_Hroparts_Elec_TYPE_C_31_M_12/Korean_Hroparts_Elec_TYPE_C_31_M_12.3dmodel.glb": "dbd93516b415686177f3772933f96bbad1cdaffedf7b2adcf8740863a8ffda1d",
+    "layouts/default/default.pcb.hl/assets/3d_models/Korean_Hroparts_Elec_TYPE_C_31_M_12/Korean_Hroparts_Elec_TYPE_C_31_M_12.3dmodel.step": "28c67d8294f105980c3d4213abfb5bc8b9a2dca131638e45a175a64b2a9a89ce",
+    "layouts/default/default.pcb.hl/assets/3d_models/STMicroelectronics_USBLC6_2SC6/STMicroelectronics_USBLC6_2SC6.3dmodel.glb": "0381325649b691a58380d2c99bfd36ee8d31189b6e52966d17701da9822344a0",
+    "layouts/default/default.pcb.hl/assets/3d_models/STMicroelectronics_USBLC6_2SC6/STMicroelectronics_USBLC6_2SC6.3dmodel.step": "7f1bc12013e126cbf4832edfca77020fb6dbefa75ea3b4528378ec39327f29f2",
+    "layouts/default/default.pcb.hl/assets/3d_models/Winbond_Elec_W25Q128JVSIQ/Winbond_Elec_W25Q128JVSIQ.3dmodel.glb": "ae7857691078f7e146728696af2e59496c80973928f63eec75988c5f0c6ba27e",
+    "layouts/default/default.pcb.hl/assets/3d_models/Winbond_Elec_W25Q128JVSIQ/Winbond_Elec_W25Q128JVSIQ.3dmodel.step": "d1ca35ef058352dba7ab114357f2f1dc78135d73d565362495854daa4fa3a7f7",
+    "layouts/default/default.pcb.hl/atopile_decorators.ato.json": "eff703e36ec225f12bff81928d085f5d027bb8c0d16af3a2fb5bde264569380b",
+    "layouts/default/default.pcb.hl/cadence_decorators.ato.json": "c6a0db6356e0c5ce46732209d42ed7b2e5f049d6594a20494e00b7c976a5ba1e",
+    "layouts/default/default.pcb.hl/easyeda_decorators.ato.json": "b01d0b02b4dff1a458a742491b7f87c0f1f77c38fbb32ccaaa3bee42ec238acf",
+    "layouts/default/default.pcb.hl/electrical.ato.json": "2e9871a648117c8ab9d3c3f654caef1798ae9ca15142ee0dbfcff19fc5b88d9e",
+    "layouts/default/default.pcb.hl/kicad_decorators.ato.json": "14d29a45345df54ef255a11d4c71f9fe50ab0103de0334cbb627bc9196d015b0",
+    "layouts/default/default.pcb.hl/layout_rules.ato.json": "bc3d3769de2d4b70087e4b30c6f24f38fc0f2d5b90898bb9fb4163ae9066ac7d",
+    "layouts/default/default.pcb.hl/manufacturing.ato.json": "efb6a836eaabc859bb7da7201282f5ddc3b695eb56ac61297fd37c4e00e6dec1",
+    "layouts/default/default.pcb.hl/project.ato.json": "6bf6f5b5064a97f5f971714c18d674c314cb93d159cc143fdd1f852c848c4645",
+    "layouts/default/default.pcb.hl/shape.ato.json": "6160b931045e2eebd1d8aa6e05e607e2855620cc37e8c6445738b8d19d971da8",
+    "plans/nor-state-machine-computer.html": "e4cdb4e0b32db1876715eff494288efa815738606f7e9d81b720b29bd410bd2a",
+    "repo.ato.yaml": "770adb31abf10dab72304912b57233913dcc0cbc5dda442335867c2bdbc8c859",
+    "scripts/gen_core.py": "092994fed1b120c72a402772365938a9f3632faf6b2cb6a966239a6de5f99905",
+    "scripts/layout/core_plan.py": "d780ceaf07ac54d2266e118f8c9d73fa6fedce69775ccff93770b09fc85ad36c",
+    "scripts/layout/dump.py": "0b39f653a6625120ced85a103f90d337f646de84a26922a94ffe7249a8574b4f",
+    "scripts/layout/gen_permutation.py": "60b2c885d3cfcd0dc2e36851dda55ab539ebe1cf1dc2e16b5762e658971a3acb",
+    "scripts/layout/place_anchors.py": "7e82a2d5b7b3c4b6003d095ec9b3fc9878ef92ddf9f8ce5965d31cc42466f82c",
+    "scripts/layout/place_passives.py": "fafa59b1abe1ebb0dfd2bf6d76840f204e43de293bca8575c0fbf13fe22313f4",
+    "src/main.ato": "0d3d406df7af1ce075f60942b0ec38f6b588674bc8309378651ff4ec52a3c1c6",
+    "src/modules/clock.ato": "bdfad740a56b9ac00970026f4ead15956ae018618b5d68d7a0079583904c71ab",
+    "src/modules/core.ato": "c21c3c8fedb45497e0c8aa631e6b9e692ffa75b36f989b4fd306aec06076a313",
+    "src/modules/peripherals.ato": "2edba6ee253c4d382f5778757eabe12076e52819d44ab50b1b92841f571239a9",
+    "src/modules/programmer.ato": "fc3b843246165b3d17f1e6692cf8f1e89cd97da6b5598c57d2fd431f9e40774e",
+    "src/modules/ps2_video.ato": "26d83883d0a95821834de8d55af902120dd94e468155f63a8d0c57cec352eca3",
+    "src/modules/usb_power.ato": "f40b0cb3bdf10485ff32ddc50feec4b5d25ba8d258fd3faf3cfaa4458ac6bf8c"
+  },
+  "stackup": {
+    "layers": [
+      {
+        "kind": "silk_screen",
+        "name": "Top silk screen",
+        "thickness_mm": 0.01
+      },
+      {
+        "color": "Green",
+        "kind": "solder_mask",
+        "material": "Liquid Photoimageable",
+        "name": "Top solder mask",
+        "thickness_mm": 0.02
+      },
+      {
+        "kind": "copper",
+        "material": "copper",
+        "name": "Top copper",
+        "thickness_mm": 0.035
+      },
+      {
+        "er": 4.1,
+        "kind": "prepreg",
+        "material": "fr4",
+        "name": "Prepreg",
+        "thickness_mm": 0.0994
+      },
+      {
+        "kind": "copper",
+        "material": "copper",
+        "name": "Inner 1 copper",
+        "thickness_mm": 0.0152
+      },
+      {
+        "er": 4.43,
+        "kind": "core",
+        "material": "fr4",
+        "name": "Core",
+        "thickness_mm": 1.265
+      },
+      {
+        "kind": "copper",
+        "material": "copper",
+        "name": "Inner 2 copper",
+        "thickness_mm": 0.0152
+      },
+      {
+        "er": 4.1,
+        "kind": "prepreg",
+        "material": "fr4",
+        "name": "Prepreg",
+        "thickness_mm": 0.0994
+      },
+      {
+        "kind": "copper",
+        "material": "copper",
+        "name": "Bottom copper",
+        "thickness_mm": 0.035
+      },
+      {
+        "color": "Green",
+        "kind": "solder_mask",
+        "material": "Liquid Photoimageable",
+        "name": "Bottom solder mask",
+        "thickness_mm": 0.02
+      },
+      {
+        "kind": "silk_screen",
+        "name": "Bottom silk screen",
+        "thickness_mm": 0.01
+      }
+    ],
+    "name": "JLC04161H-3313"
+  },
+  "version": 1
+}
