@@ -7,7 +7,7 @@ module tb_vt;
   string text = "Hello, World!", dump = "video.txt";
   int baud = 9622, frames = 0, fd;
   logic rx = 1;
-  initial force dut.console_rx = rx;
+  initial begin force dut.console_rx = rx; force dut.U13.RXA = rx; end
   task automatic send(byte b);
     realtime bit_t = 1s / baud;
     rx = 0; #(bit_t/2); $display("%t tx %h RXA=%b", $realtime, b, dut.U13.RXA); #(bit_t/2);
