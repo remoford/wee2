@@ -1,0 +1,37 @@
+`timescale 1ns/1ps
+// Terminal test: a host sends +TEXT= over console_rx (8N1, +BAUD=, default
+// 9622), then after +FRAMES= frames one frame of video is dumped to +DUMP=
+// ("sync luma" per clock, for sim/rom/video_to_pgm.py). Verilator only.
+module tb_vt;
+  wee2_top dut();
+  string text = "Hello, World!", dump = "video.txt";
+  int baud = 9622, frames = 0, fd;
+  logic rx = 1;
+  initial force dut.console_rx = rx;
+  task automatic send(byte b);
+    realtime bit_t = 1s / baud;
+    rx = 0; #(bit_t);
+    for (int i = 0; i < 8; i++) begin rx = b[i]; #(bit_t); end
+    rx = 1; #(bit_t);
+  endtask
+  initial begin
+    void'($value$plusargs("TEXT=%s", text));
+    void'($value$plusargs("BAUD=%d", baud));
+    void'($value$plusargs("DUMP=%s", dump));
+    void'($value$plusargs("FRAMES=%d", frames));
+    if (frames == 0) frames = text.len() + 3;
+    wait (dut.reset_n === 1'b1);
+    #(1ms);
+    foreach (text[i]) send(text[i]);
+  end
+  initial begin
+    fd = $fopen(dump, "w");
+    wait (dut.reset_n === 1'b1);
+    wait (dut.ctl_oe_n === 1'b0);
+    repeat (frames * 455 * 262) @(negedge dut.P2CLK);
+    repeat (455 * 262) begin @(negedge dut.P2CLK); $fwrite(fd, "%b%b\n", dut.sync_buf, dut.luma_buf); end
+    $fclose(fd);
+    $display("DONE");
+    $finish;
+  end
+endmodule
