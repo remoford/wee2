@@ -33,6 +33,7 @@
 
 # Diodes AP2112K-3.3TRG1, 600 mA LDO (SOT-23-5)
 .LDO: @STD::Import { .uri &= "../../parts/ap2112k/Diodes_Incorporated_AP2112K_3_3TRG1.ato" }
+.LDO_SPICE: @STD::Import { .uri &= "../../parts/ap2112k/AP2112K_spice.ato" }
 
 # YXC X322512MSB4SI, 12 MHz 20 pF crystal (3225)
 .XTAL: @STD::Import {
@@ -194,6 +195,15 @@
     .decap_ldo_out: Decap100n
     .decap_ldo_out.vcc ~ .power_3v3.vcc
     .decap_ldo_out.gnd ~ .gnd
+
+    # SPICE stand-in for the LDO (startup simulation is in main.ato)
+    .ldo_spice: LDO_SPICE::AP2112K_3V3_Spice
+    .ldo_spice.VIN  ~ .ldo.VIN
+    .ldo_spice.GND  ~ .ldo.GND
+    .ldo_spice.EN   ~ .ldo.EN
+    .ldo_spice.VOUT ~ .ldo.VOUT
+    .ldo_spice.NC   ~ .ldo.NC
+    @trait(_, .ldo): ELEC::V2::is_simulated_by { .model := ldo_spice }
 
     # ---------------- FT2232H ----------------
     .ft: FT::FTDI_FT2232HL_REEL

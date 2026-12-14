@@ -1,0 +1,13 @@
+* APX811-29 behavioural model (hand-written from the Diodes datasheet DS31960,
+* not a vendor model). Push-pull active-low reset: low while VCC < 2.93 V or
+* nMR < 0.5*VCC, held low 240 ms (typ) after both clear. Output valid > 1 V.
+.subckt APX811_29 VCC GND nRESET nMR
+Rq   VCC GND 110k
+Rmr  nMR GND 10meg
+Bok  ok  GND V = (V(VCC,GND) > 2.93 && V(nMR,GND) > 0.5*V(VCC,GND)) ? 1 : 0
+* Timer: charges while ok, discharges at once when not; trips at 63 %.
+Bchg tmr GND I = V(ok,GND) > 0.5 ? -(1 - V(tmr,GND))/240k : V(tmr,GND)/10
+Ctmr tmr GND 1u
+Bout drv GND V = V(tmr,GND) > 0.632 ? V(VCC,GND) : 0
+Rout drv nRESET 50
+.ends APX811_29

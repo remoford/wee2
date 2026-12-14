@@ -1,0 +1,16 @@
+.ELEC: @STD::Import {
+    .org     &= "atopile"
+    .project &= "electronics"
+}
+
+# Behavioural SPICE stand-in for the APX811-29 (hand-written, see the .lib).
+.APX811_29_Spice: @type {
+    @trait(_): ELEC::V2::is_spice_model {
+        .file   &= "spice/apx811_29.lib"
+        .subckt &= "APX811_29"
+    }
+    .VCC:    ELEC::V2::Electrical
+    .GND:    ELEC::V2::Electrical
+    .nRESET: ELEC::V2::Electrical
+    .nMR:    ELEC::V2::Electrical
+}

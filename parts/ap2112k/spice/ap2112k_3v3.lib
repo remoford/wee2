@@ -1,0 +1,15 @@
+* AP2112K-3.3 behavioural model (hand-written from the Diodes datasheet, not a
+* vendor model). Regulates 3.3 V; dropout 250 mV at 600 mA (0.42 ohm pass
+* device); EN threshold ~1.5 V; UVLO ~1.8 V; ~55 uA quiescent; 1 A current
+* limit; ~100 us soft start.
+.subckt AP2112K_3V3 VIN GND EN VOUT NC
+Rq    VIN GND 60k
+Ren   EN  GND 10meg
+Bref  ref GND V = 3.3 / (1 + exp(-(V(EN,GND) - 1.5) * 40)) / (1 + exp(-(V(VIN,GND) - 1.8) * 40))
+Rss   ref ss  10k
+Css   ss  GND 10n
+* Pass device: output follows the reference, but never above VIN - Iout*0.42,
+* and current limited to 1 A.
+Vsns  out VOUT 0
+Bout  out GND V = min(V(ss,GND), max(V(VIN,GND) - 0.42*max(I(Vsns),0), 0))
+.ends AP2112K_3V3

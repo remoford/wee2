@@ -17,6 +17,8 @@
     .version &= "0.1.0"
 }
 
+.SUP_SPICE: @STD::Import { .uri &= "../../parts/apx811/APX811_spice.ato" }
+
 .SUP: @STD::Import {
     .org     &= "jlc"
     .project &= "C110471"
@@ -128,6 +130,13 @@
     .supervisor.GND    ~ .gnd
     .supervisor.nRESET ~ .reset_n
     .supervisor.nMR    ~ .mr_n
+    # SPICE stand-in for the supervisor (startup simulation is in main.ato)
+    .supervisor_spice: SUP_SPICE::APX811_29_Spice
+    .supervisor_spice.VCC    ~ .supervisor.VCC
+    .supervisor_spice.GND    ~ .supervisor.GND
+    .supervisor_spice.nRESET ~ .supervisor.nRESET
+    .supervisor_spice.nMR    ~ .supervisor.nMR
+    @trait(_, .supervisor): ELEC::V2::is_simulated_by { .model := supervisor_spice }
 
     .sck_pulldown:          ELEC::Resistor
     .mr_pullup:             ELEC::Resistor

@@ -1,0 +1,17 @@
+.ELEC: @STD::Import {
+    .org     &= "atopile"
+    .project &= "electronics"
+}
+
+# Behavioural SPICE stand-in for the AP2112K-3.3 (hand-written, see the .lib).
+.AP2112K_3V3_Spice: @type {
+    @trait(_): ELEC::V2::is_spice_model {
+        .file   &= "spice/ap2112k_3v3.lib"
+        .subckt &= "AP2112K_3V3"
+    }
+    .VIN:  ELEC::V2::Electrical
+    .GND:  ELEC::V2::Electrical
+    .EN:   ELEC::V2::Electrical
+    .VOUT: ELEC::V2::Electrical
+    .NC:   ELEC::V2::Electrical
+}

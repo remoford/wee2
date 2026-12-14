@@ -78,7 +78,50 @@
     .environment.air.enclosure   &= ELEC::PCB::Placement::Enclosure.OPEN
     .environment.air.orientation &= ELEC::PCB::Placement::Orientation.HORIZONTAL
 
-    .usb_power:   USB::UsbPower
+    .usb_power: USB::UsbPower
+
+    # ---- SPICE: power-up (USB plugged in) ----
+    # 5 V ramps 0 -> 5 V over 1 ms; the 3.3 V rail feeds 150 mA (22 ohm).
+    # Behavioural models: parts/ap2112k/spice, parts/apx811/spice.
+    .plug_in:     ELEC::V2::State
+    @trait(.vbus_ramp, .usb_power.power_5v):     ELEC::V2::has_waveform {
+        .state := plug_in
+        .waveform &= "RAMP"
+        .voltage  &= 5V
+        .rise     &= 1ms
+        .at       &= 100us
+    }
+    @trait(.rail_load, .usb_power.power_3v3):    ELEC::V2::has_load {
+        .state := plug_in
+        .resistance &= 22ohm
+    }
+    .startup:     ELEC::PCB::Simulation::Transient {
+        .of    := [
+            usb_power.ldo,
+            usb_power.ldo_in,
+            usb_power.bulk_3v3,
+            usb_power.decap_ldo_out,
+            clock.supervisor,
+            clock.mr_pullup,
+        ]
+        .state := plug_in
+        .stop     &= 500ms
+        .max_step &= 50us
+    }
+    @trait(.rail_final, .usb_power.power_3v3):   ELEC::PCB::Simulation::Final {
+        .simulation := startup
+        .limit &= 3.2V..3.4V
+    }
+    @trait(.rail_settles, .usb_power.power_3v3): ELEC::PCB::Simulation::SettlingTime {
+        .simulation := startup
+        .limit &= 0s..3ms
+    }
+    @trait(.reset_release, .clock.reset_n):      ELEC::PCB::Simulation::Crossing {
+        .simulation := startup
+        .level &= 1.65V
+        .after &= 2ms
+        .limit &= 200ms..300ms
+    }
     .core:        CORE::Core
     .clock:       CLOCK::Clock
     .peripherals: PERIPH::Peripherals
