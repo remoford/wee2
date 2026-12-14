@@ -19,14 +19,10 @@ module ps2_keyboard #(parameter real CLK_US = 80.0) (inout wire clk, inout wire 
 
   // Wait until clk has been released (high) for 50 us continuously.
   task automatic wait_released();
-    forever begin
-      wait (clk !== 1'b0);
-      fork : w
-        begin #(50us); disable w; end
-        begin @(negedge clk); end
-      join_any
-      disable w;
-      if (clk !== 1'b0) return;
+    int hi = 0;
+    while (hi < 50) begin          // poll in 1 us steps
+      #(1us);
+      hi = (clk === 1'b0) ? 0 : hi + 1;
     end
   endtask
 
