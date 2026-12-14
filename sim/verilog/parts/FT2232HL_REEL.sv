@@ -68,6 +68,11 @@ module FT2232HL_REEL (
   inout wire nSUSPEND
 );
   // UART mode: ADBUS0 is TXD. Testbenches set txd_a hierarchically (idle 1).
+`ifdef WEE2_CYCLE
+  // Cycle mode: channel A's TXD is the C++ harness's console (wee2_sim.usb_txd).
+  wire txd_a = $root.wee2_sim.usb_txd;
+`else
   logic txd_a = 1'b1;
+`endif
   assign ADBUS0 = txd_a;
 endmodule

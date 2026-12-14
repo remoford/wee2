@@ -17,7 +17,12 @@ module DS1037_09MNAKT74_0CC (
   inout wire pad_8,
   inout wire pad_9
 );
+`ifdef WEE2_CYCLE
+  // Cycle mode: the far end is the C++ harness (wee2_sim's host_* ports).
+  wire rxd = $root.wee2_sim.host_rxd, cts = $root.wee2_sim.host_cts;
+`else
   logic rxd = 1'b0, cts = 1'b1;
+`endif
   assign pad_2 = rxd;
   assign pad_8 = cts;
 endmodule

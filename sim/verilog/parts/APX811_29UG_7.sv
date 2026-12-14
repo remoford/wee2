@@ -10,6 +10,15 @@ module APX811_29UG_7 #(parameter longint T_RESET_NS = 240_000_000) (
   logic r = 1'b0;
   assign nRESET = r;
   longint t_reset = T_RESET_NS;
+`ifdef WEE2_CYCLE
+  // Cycle mode: the hold time counted in machine clocks (7.15909 MHz).
+  longint n = 0;
+  initial void'($value$plusargs("T_RESET_NS=%d", t_reset));
+  always @(posedge $root.wee2_sim.mclk) begin
+    if (nMR === 1'b0) begin n = 0; r = 1'b0; end
+    else if (!r) begin n++; if (n * 1000 >= t_reset * 7159) r = 1'b1; end
+  end
+`else
   initial begin
     void'($value$plusargs("T_RESET_NS=%d", t_reset));
     forever begin
@@ -20,4 +29,5 @@ module APX811_29UG_7 #(parameter longint T_RESET_NS = 240_000_000) (
       @(negedge nMR);
     end
   end
+`endif
 endmodule

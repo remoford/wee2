@@ -19,6 +19,11 @@ module SST39VF6401B_70_4I_EKE #(parameter string INIT_FILE = "") (
   input  wire nCE, nOE, nWE, nRST, nWP,
   input  wire VDD, VSS_27, VSS_46, NC_15, NC_47
 );
+`ifdef WEE2_CYCLE
+  import "DPI-C" function int wee2_image_open(input string key);
+  import "DPI-C" function int wee2_image_size(input int h);
+  import "DPI-C" function int wee2_image_byte(input int h, input int i);
+`endif
   logic [15:0] mem [0:(1<<22)-1];
   wire  [21:0] a = {A21,A20,A19,A18,A17,A16,A15,A14,A13,A12,A11,
                     A10,A9,A8,A7,A6,A5,A4,A3,A2,A1,A0};
@@ -31,6 +36,20 @@ module SST39VF6401B_70_4I_EKE #(parameter string INIT_FILE = "") (
 
   initial begin
     for (int i = 0; i < (1<<22); i++) mem[i] = 16'hFFFF;
+`ifdef WEE2_CYCLE
+    begin : load
+      // Cycle mode: a binary image (little-endian words for the NORs),
+      // handed over by the C++ harness under this instance's name.
+      static string path = $sformatf("%m");
+      static string key = "";
+      static int cut = 0, h, n;
+      for (int i = 0; i < path.len() - 5; i++) if (path[i] == ".") cut = i + 1;
+      key = path.substr(cut, path.len() - 6);
+      h = wee2_image_open(key);
+      n = h < 0 ? 0 : wee2_image_size(h);
+      for (int i = 0; i < n / 2 && i < $size(mem); i++) mem[i] = 16'(wee2_image_byte(h, 2 * i) | wee2_image_byte(h, 2 * i + 1) << 8);
+    end
+`else
     begin : load
       // +<instance>=file (e.g. +U3=rom_lo.hex) overrides INIT_FILE. Needed
       // because hierarchical defparam is not supported by every simulator.
@@ -44,6 +63,7 @@ module SST39VF6401B_70_4I_EKE #(parameter string INIT_FILE = "") (
       void'($value$plusargs({key, "=%s"}, f));
       if (f != "") $readmemh(f, mem);
     end
+`endif
   end
 
   // Command state: 0 idle, 1 got AA, 2 got 55, 3 program armed,

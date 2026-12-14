@@ -19,6 +19,11 @@ module n_23LC1024_I_SN #(parameter string INIT_FILE = "") (
   inout  wire SO_SIO1,
   input  wire SIO2, HOLDh_SIO3, VCC, VSS
 );
+`ifdef WEE2_CYCLE
+  import "DPI-C" function int wee2_image_open(input string key);
+  import "DPI-C" function int wee2_image_size(input int h);
+  import "DPI-C" function int wee2_image_byte(input int h, input int i);
+`endif
   logic [7:0]  mem [0:131071];
   logic [7:0]  mode = 8'h40;          // sequential
   logic [7:0]  cmd, sh_in, sh_out;
@@ -39,6 +44,20 @@ module n_23LC1024_I_SN #(parameter string INIT_FILE = "") (
 
   initial begin
     for (int i = 0; i < 131072; i++) mem[i] = 8'h00;
+`ifdef WEE2_CYCLE
+    begin : load
+      // Cycle mode: a binary image (little-endian words for the NORs),
+      // handed over by the C++ harness under this instance's name.
+      static string path = $sformatf("%m");
+      static string key = "";
+      static int cut = 0, h, n;
+      for (int i = 0; i < path.len() - 5; i++) if (path[i] == ".") cut = i + 1;
+      key = path.substr(cut, path.len() - 6);
+      h = wee2_image_open(key);
+      n = h < 0 ? 0 : wee2_image_size(h);
+      for (int i = 0; i < n && i < $size(mem); i++) mem[i] = 8'(wee2_image_byte(h, i));
+    end
+`else
     begin : load
       // +<instance>=file (e.g. +U3=rom_lo.hex) overrides INIT_FILE. Needed
       // because hierarchical defparam is not supported by every simulator.
@@ -52,6 +71,7 @@ module n_23LC1024_I_SN #(parameter string INIT_FILE = "") (
       void'($value$plusargs({key, "=%s"}, f));
       if (f != "") $readmemh(f, mem);
     end
+`endif
   end
 
   function automatic logic [16:0] next(input logic [16:0] a);
@@ -62,8 +82,8 @@ module n_23LC1024_I_SN #(parameter string INIT_FILE = "") (
     endcase
   endfunction
 
-  always @(negedge nCS) begin nbit = 0; so_en = 0; bits_out = 0; end
-  always @(posedge nCS) so_en = 0;
+  always @(negedge nCS) begin nbit = 0; so_en <= 0; bits_out = 0; end
+  always @(posedge nCS) so_en <= 0;
 
   // Input side: sample SI on rising SCK.
   always @(posedge SCK) if (!nCS) begin
@@ -92,12 +112,12 @@ module n_23LC1024_I_SN #(parameter string INIT_FILE = "") (
         sh_out = mem[addr];
         addr   = next(addr);
       end
-      so_bit = sh_out[7 - (nbit - 32) % 8];
-      so_en  = 1;
+      so_bit <= sh_out[7 - (nbit - 32) % 8];
+      so_en <= 1;
       bits_out++;
     end else if (cmd == 8'h05 && nbit >= 8) begin
-      so_bit = mode[7 - (nbit - 8) % 8];
-      so_en  = 1;
+      so_bit <= mode[7 - (nbit - 8) % 8];
+      so_en <= 1;
     end
   end
 endmodule

@@ -140,8 +140,8 @@ module SC16IS762IPW_128 (
   assign #15 so_d = so_bit;
   assign n_c_SO = so_on ? so_d : 1'bz;
 
-  always @(negedge nA0_CS) begin nbit = 0; so_en = 0; end
-  always @(posedge nA0_CS) so_en = 0;
+  always @(negedge nA0_CS) begin nbit = 0; so_en <= 0; end
+  always @(posedge nA0_CS) so_en <= 0;
 
   always @(posedge SCL_SCLK) if (!nA0_CS) begin
     sh = {sh[6:0], A1_SI};
@@ -149,7 +149,7 @@ module SC16IS762IPW_128 (
     if (nbit % 8 == 0) begin
       if (nbit == 8) begin
         cmd = sh;
-        if (cmd[7]) begin dout = rd(cmd[2:1], cmd[6:3]); so_en = 1; if ($test$plusargs("UARTDBG") && cmd[6:3] != 9) $display("%t uart rd a%0d -> %h", $realtime, cmd[6:3], dout); end
+        if (cmd[7]) begin dout = rd(cmd[2:1], cmd[6:3]); so_en <= 1; if ($test$plusargs("UARTDBG") && cmd[6:3] != 9) $display("%t uart rd a%0d -> %h", $realtime, cmd[6:3], dout); end
       end else if (cmd[7]) begin
         // a whole byte went out: consume it if it came from the RX FIFO
         if (cmd[6:3] == 0 && !lcr[cmd[2:1]][7] && rxn[cmd[2:1]] != 0)
@@ -163,7 +163,7 @@ module SC16IS762IPW_128 (
   // Shift the read byte out MSB first, one bit per falling edge after the
   // command byte (bit 7 appears on the falling edge ending the command).
   always @(negedge SCL_SCLK) if (!nA0_CS && so_en) begin
-    so_bit = dout[7 - (nbit % 8)];
+    so_bit <= dout[7 - (nbit % 8)];
   end
 
   // ----------------------------------------------------------------- UART
@@ -178,43 +178,71 @@ module SC16IS762IPW_128 (
   assign TXA = txa_q;
   assign TXB = txb_q;
 
-  task automatic xtal(int n); repeat (n) @(posedge XTAL1); endtask
+  // The serial side is clocked logic: one step per XTAL1 cycle, or in cycle
+  // mode (WEE2_CYCLE) one tick per machine clock counting two XTAL1 cycles,
+  // which is exactly what the board's 14.318 MHz oscillator gives it (the
+  // machine clock is that oscillator halved). Bit times are in XTAL1 cycles.
+`ifdef WEE2_CYCLE
+  wire utick = $root.wee2_sim.mclk;
+  localparam int USTEP = 2;
+`else
+  wire utick = XTAL1;
+  localparam int USTEP = 1;
+`endif
+  int tx_t[2], tx_i[2], rx_t[2], rx_i[2];   // tx_i/rx_i: -2 idle, -1 start bit, 0.. data, nbits stop
+  logic [7:0] tx_b[2], rx_b[2];
+  logic rx_prev[2];
+  initial for (int c = 0; c < 2; c++) begin tx_i[c] = -2; rx_i[c] = -2; tx_busy[c] = 0; rx_prev[c] = 1; end
 
-  task automatic tx_loop(int ch);
-    logic [7:0] b;
-    forever begin
-      wait (txn[ch] != 0 && bit_clocks(ch) != 0);
-      if (efr[ch][7]) wait ((ch == 0 ? nCTSA : nCTSB) !== 1'b1);
-      tx_busy[ch] = 1;
-      b = pop(1, ch);
-      for (int i = -1; i <= nbits(ch); i++) begin       // start, data, stop
-        logic v = i < 0 ? 0 : (i == nbits(ch) ? 1 : b[i]);
-        if (ch == 0) txa_q = v; else txb_q = v;
-        xtal(bit_clocks(ch));
-      end
-      tx_busy[ch] = 0;
-    end
-  endtask
+  function automatic void set_tx(int ch, logic v);
+    if (ch == 0) txa_q = v; else txb_q = v;
+  endfunction
 
-  task automatic rx_loop(int ch);
-    logic [7:0] b;
-    forever begin
-      if (ch == 0) @(negedge RXA); else @(negedge RXB);
-      if ($test$plusargs("UARTDBG")) $display("%t uart start ch%0d bc=%0d", $realtime, ch, bit_clocks(ch));
-      if (bit_clocks(ch) != 0) begin
-        xtal(bit_clocks(ch) / 2);                       // middle of start bit
-        b = 0;
-        for (int i = 0; i < nbits(ch); i++) begin
-          xtal(bit_clocks(ch));
-          b[i] = ch == 0 ? RXA : RXB;
+  always @(posedge utick) begin
+    for (int ch = 0; ch < 2; ch++) begin
+      logic cts_hi = (ch == 0 ? nCTSA : nCTSB) === 1'b1;
+      logic rx_in = ch == 0 ? RXA : RXB;
+      // transmitter: start, data LSB first, stop
+      if (tx_i[ch] == -2) begin
+        if (txn[ch] != 0 && bit_clocks(ch) != 0 && !(efr[ch][7] && cts_hi)) begin
+          tx_busy[ch] = 1;
+          tx_b[ch] = pop(1, ch);
+          tx_i[ch] = -1;
+          tx_t[ch] = 0;
+          set_tx(ch, 0);
         end
-        xtal(bit_clocks(ch));                           // stop bit
-        push(0, ch, b);
-        void'(flow(ch));
-        if ($test$plusargs("UARTDBG")) $display("%t uart rx ch%0d %h", $realtime, ch, b);
+      end else begin
+        tx_t[ch] += USTEP;
+        if (tx_t[ch] >= bit_clocks(ch)) begin
+          tx_t[ch] -= bit_clocks(ch);
+          tx_i[ch]++;
+          if (tx_i[ch] < nbits(ch)) set_tx(ch, tx_b[ch][tx_i[ch]]);
+          else if (tx_i[ch] == nbits(ch)) set_tx(ch, 1);
+          else begin tx_i[ch] = -2; tx_busy[ch] = 0; end
+        end
       end
+      // receiver: a falling edge, then the middle of each bit
+      if (rx_i[ch] == -2) begin
+        if (rx_prev[ch] && !rx_in && bit_clocks(ch) != 0) begin
+          rx_i[ch] = -1;
+          rx_t[ch] = 0;
+          rx_b[ch] = 0;
+          if ($test$plusargs("UARTDBG")) $display("%t uart start ch%0d bc=%0d", $realtime, ch, bit_clocks(ch));
+        end
+      end else begin
+        rx_t[ch] += USTEP;
+        if (rx_t[ch] >= (rx_i[ch] == -1 ? bit_clocks(ch) / 2 : bit_clocks(ch))) begin
+          rx_t[ch] -= rx_i[ch] == -1 ? bit_clocks(ch) / 2 : bit_clocks(ch);
+          if (rx_i[ch] >= 0 && rx_i[ch] < nbits(ch)) rx_b[ch][rx_i[ch]] = rx_in;
+          if (rx_i[ch] == nbits(ch)) begin               // the stop bit's middle
+            push(0, ch, rx_b[ch]);
+            void'(flow(ch));
+            if ($test$plusargs("UARTDBG")) $display("%t uart rx ch%0d %h", $realtime, ch, rx_b[ch]);
+            rx_i[ch] = -2;
+          end else rx_i[ch]++;
+        end
+      end
+      rx_prev[ch] = rx_in;
     end
-  endtask
-
-  initial fork tx_loop(0); tx_loop(1); rx_loop(0); rx_loop(1); join_none
+  end
 endmodule
