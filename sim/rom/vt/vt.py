@@ -33,7 +33,7 @@ import parser
 
 TOP, BYTES, PITCH, FB = 22, 47, 64, 0x4000
 COLS, TROWS = 47, 30
-REC, SCRATCH, PR = 0x000200, 0x000300, 0x000600
+REC, SCRATCH, PR = 0x000200, 0x000300, 0x000608   # PR+1 doubles as the RHR read command (channel B)
 DIVISOR = 93                       # 14.31818 MHz / 16 / 93 = 9622 baud
 CH = 1                             # channel B: MAX3232 -> DB9 (J1)
 UART_RXLVL, UART_RHR = 0xC8 | CH << 1, 0x80 | CH << 1  # R | A<<3 | CH<<1
