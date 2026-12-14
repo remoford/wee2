@@ -29,7 +29,7 @@ module tb_vt;
     wait (dut.reset_n === 1'b1);
     wait (dut.ctl_oe_n === 1'b0);
     repeat (frames * 455 * 262) @(negedge dut.P2CLK);
-    repeat (455 * 262) begin @(negedge dut.P2CLK); $fwrite(fd, "%b%b\n", dut.sync_buf, dut.luma_buf); end
+    repeat (2 * 455 * 262) begin @(negedge dut.P2CLK); $fwrite(fd, "%b%b\n", dut.sync_buf, dut.luma_buf); end
     $fclose(fd);
     $display("DONE");
     $finish;
