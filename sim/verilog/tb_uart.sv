@@ -3,7 +3,7 @@
 // FIFO levels, LSR, and GPIO drive/readback (the PS/2 pins).
 module tb_uart;
   logic xtal_r = 0, cs_r = 1, sck_r = 0, si_r = 0, rst_r = 0;
-  wire xtal = xtal_r, cs_r = cs_r, sck_r = sck_r, si_r = si_r, rst = rst_r;
+  wire xtal = xtal_r, cs = cs_r, sck = sck_r, si = si_r, rst = rst_r;
   always #(1000.0/14.31818/2) xtal_r = ~xtal_r;
   wire so, txa, txb, g0, g1;
   pullup (g0); pullup (g1); pullup (so);
