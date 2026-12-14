@@ -3,10 +3,10 @@
   "schema_version": 0,
   "layer": "project",
   "created_at": "2026-12-13T11:56:46Z",
-  "high_water_mark": "2026-12-14T05:47:23Z",
+  "high_water_mark": "2026-12-14T06:05:08Z",
   "dirty": false,
-  "record_count_total": 6435,
-  "record_count_live": 6435
+  "record_count_total": 6524,
+  "record_count_live": 6524
 }{
   "__type__": "Type:ll.Op",
   "op": "create",
@@ -78988,47 +78988,6 @@
   "__type__": "Type:ll.Op",
   "op": "create",
   "timestamp": "1970-01-01T00:00:00Z",
-  "id": "RTe47kXJCK2t01pkVMAQmQ",
-  "object": {
-    "__type__": "Type:pcb.project.Routing.Via",
-    "layers": [],
-    "locked": false,
-    "is_fiducial": false,
-    "tenting_front": true,
-    "tenting_back": true,
-    "keep_end_layers": true,
-    "placed_by_user": true,
-    "plated": true,
-    "copper_span": {
-      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
-      "start_layer": "front_conductor",
-      "end_layer": "back_conductor"
-    },
-    "manufacturing_operations": [
-      "@manufacturing:p0EymWmePEzFYIFhVa4bFQ",
-      "@manufacturing:mcPEH64_8nSj69PwLNFKvQ",
-      "@manufacturing:GRKoSZdd_bH0P8K-lWDL3A",
-      "@manufacturing:WjEe46y6JPhq0SD5UpvHog",
-      "@manufacturing:sbQRR91vOEolb3QcLzhJ7g"
-    ],
-    "id": "RTe47kXJCK2t01pkVMAQmQ"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "PGdbWN_Kadw0fMgS-PullQ",
-  "object": {
-    "__type__": "Type:pcb.project.Routing.ConductiveGeometry",
-    "locked": false,
-    "placed_by_user": true,
-    "manufacturing_operation": "@manufacturing:8W05DpdkidkfDbS2HA-EUA",
-    "id": "PGdbWN_Kadw0fMgS-PullQ"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
   "id": "qjE8_Z2uUWJPqM-Ijn6eLQ",
   "object": {
     "__type__": "Type:pcb.project.Routing.Via",
@@ -83611,18 +83570,6 @@
     "placed_by_user": true,
     "manufacturing_operation": "@manufacturing:Wfb0K0N1TQN9-tQeeu_roA",
     "id": "DKmTRWTXP05BQ5N_1rep6Q"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "ag_wTzQJ0UIP3U5gcyvQ7g",
-  "object": {
-    "__type__": "Type:pcb.project.Routing.ConductiveGeometry",
-    "locked": false,
-    "placed_by_user": true,
-    "manufacturing_operation": "@manufacturing:cImUb4O-I7ieXMjIOGTBuA",
-    "id": "ag_wTzQJ0UIP3U5gcyvQ7g"
   }
 }{
   "__type__": "Type:ll.Op",
@@ -89909,30 +89856,6 @@
     "placed_by_user": true,
     "manufacturing_operation": "@manufacturing:a8kP-RYNHtWe5hLKmdaoDQ",
     "id": "RdMTI-jMRalyV6Wq6uAMGg"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "4m4GLP0fRpmJhwNpEmDz3g",
-  "object": {
-    "__type__": "Type:pcb.project.Routing.ConductiveGeometry",
-    "locked": false,
-    "placed_by_user": true,
-    "manufacturing_operation": "@manufacturing:265m3GXv7CU_PguTGnjYig",
-    "id": "4m4GLP0fRpmJhwNpEmDz3g"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "joHpAGUzk3AdG_K11yGPGQ",
-  "object": {
-    "__type__": "Type:pcb.project.Routing.ConductiveGeometry",
-    "locked": false,
-    "placed_by_user": true,
-    "manufacturing_operation": "@manufacturing:Jt6-U6VWkd95qM6pcEkVsw",
-    "id": "joHpAGUzk3AdG_K11yGPGQ"
   }
 }{
   "__type__": "Type:ll.Op",
@@ -97090,18 +97013,6 @@
   "__type__": "Type:ll.Op",
   "op": "create",
   "timestamp": "1970-01-01T00:00:00Z",
-  "id": "aN6SsUTz4ruxRsDOsJKehA",
-  "object": {
-    "__type__": "Type:pcb.project.Routing.ConductiveGeometry",
-    "locked": false,
-    "placed_by_user": true,
-    "manufacturing_operation": "@manufacturing:PDmOw3Yw3djoU-X9Jxhf-w",
-    "id": "aN6SsUTz4ruxRsDOsJKehA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
   "id": "KZlu1ZMWSZ4_2esmvWa3Tw",
   "object": {
     "__type__": "Type:pcb.project.Routing.ConductiveGeometry",
@@ -98218,18 +98129,6 @@
   "__type__": "Type:ll.Op",
   "op": "create",
   "timestamp": "1970-01-01T00:00:00Z",
-  "id": "JNxVFoEu_2pmYnyzYnOMGQ",
-  "object": {
-    "__type__": "Type:pcb.project.Routing.ConductiveGeometry",
-    "locked": false,
-    "placed_by_user": true,
-    "manufacturing_operation": "@manufacturing:n-GydElBXLh8esiLZmNRAg",
-    "id": "JNxVFoEu_2pmYnyzYnOMGQ"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
   "id": "tK9RTAt0vTPSrwrtrbeMlg",
   "object": {
     "__type__": "Type:pcb.project.Routing.ConductiveGeometry",
@@ -99245,30 +99144,6 @@
     "placed_by_user": true,
     "manufacturing_operation": "@manufacturing:Uub3GVAqxDrhzwBNL9rSnQ",
     "id": "E8cMQCR3Se6Um_0Zy3tfXQ"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "C7QLC8c2mQ4vzs5tbzqzRw",
-  "object": {
-    "__type__": "Type:pcb.project.Routing.ConductiveGeometry",
-    "locked": false,
-    "placed_by_user": true,
-    "manufacturing_operation": "@manufacturing:PrCSOCZxt6MNL62U_Crw7Q",
-    "id": "C7QLC8c2mQ4vzs5tbzqzRw"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "QXzLwqowq9zd-HBFyjZemg",
-  "object": {
-    "__type__": "Type:pcb.project.Routing.ConductiveGeometry",
-    "locked": false,
-    "placed_by_user": true,
-    "manufacturing_operation": "@manufacturing:uwks--4mYAM1iXMYA3FGTA",
-    "id": "QXzLwqowq9zd-HBFyjZemg"
   }
 }{
   "__type__": "Type:ll.Op",
@@ -100361,30 +100236,6 @@
     "placed_by_user": true,
     "manufacturing_operation": "@manufacturing:wX3q2hbxSACSqvMxBw1v9g",
     "id": "lHfzn47Pl32MednUL4Xg7A"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "V4IUWkUnnHn85eoO4TDDkQ",
-  "object": {
-    "__type__": "Type:pcb.project.Routing.ConductiveGeometry",
-    "locked": false,
-    "placed_by_user": true,
-    "manufacturing_operation": "@manufacturing:r3iEMjA5yhV9oQsV4FuGUA",
-    "id": "V4IUWkUnnHn85eoO4TDDkQ"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "1LKy4q0SL0uBQnnJR-1LKw",
-  "object": {
-    "__type__": "Type:pcb.project.Routing.ConductiveGeometry",
-    "locked": false,
-    "placed_by_user": true,
-    "manufacturing_operation": "@manufacturing:rgNFfy3DgGlZRAsjrnG64A",
-    "id": "1LKy4q0SL0uBQnnJR-1LKw"
   }
 }{
   "__type__": "Type:ll.Op",
@@ -110396,35 +110247,6 @@
   "__type__": "Type:ll.Op",
   "op": "create",
   "timestamp": "1970-01-01T00:00:00Z",
-  "id": "2qcSyPE3KpKDWgvqTMrCHA",
-  "object": {
-    "__type__": "Type:pcb.project.Routing.Via",
-    "layers": [],
-    "locked": false,
-    "is_fiducial": false,
-    "tenting_front": true,
-    "tenting_back": true,
-    "keep_end_layers": true,
-    "placed_by_user": true,
-    "plated": true,
-    "copper_span": {
-      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
-      "start_layer": "front_conductor",
-      "end_layer": "back_conductor"
-    },
-    "manufacturing_operations": [
-      "@manufacturing:8eYxQ3CH0UjHwIiLcv0New",
-      "@manufacturing:mdiFP3F3qrMMTa1uTJsibQ",
-      "@manufacturing:dq2ebmkXljCbCSq_pvKQfw",
-      "@manufacturing:n1ScfAKvzQOxRcoBUvR75w",
-      "@manufacturing:v-EFUI5ilcaxVfia_GHTLQ"
-    ],
-    "id": "2qcSyPE3KpKDWgvqTMrCHA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
   "id": "3yb8om8MD6m_zgNr-k_g7w",
   "object": {
     "__type__": "Type:pcb.project.Routing.Via",
@@ -112803,35 +112625,6 @@
   "__type__": "Type:ll.Op",
   "op": "create",
   "timestamp": "1970-01-01T00:00:00Z",
-  "id": "IGs5egvoTCyQjZQuFoEWlA",
-  "object": {
-    "__type__": "Type:pcb.project.Routing.Via",
-    "layers": [],
-    "locked": false,
-    "is_fiducial": false,
-    "tenting_front": true,
-    "tenting_back": true,
-    "keep_end_layers": true,
-    "placed_by_user": true,
-    "plated": true,
-    "copper_span": {
-      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
-      "start_layer": "front_conductor",
-      "end_layer": "back_conductor"
-    },
-    "manufacturing_operations": [
-      "@manufacturing:cj6aSiZVRuSwq1Y4qMU5hg",
-      "@manufacturing:m4SEtxaHZLHHi_NYrA_7_A",
-      "@manufacturing:uAwNlsBqhxJlF06N1uSvlA",
-      "@manufacturing:WgrN250HenEdyFTHj8k6tQ",
-      "@manufacturing:hQR2UJWH7-MQ9Navj8AN4g"
-    ],
-    "id": "IGs5egvoTCyQjZQuFoEWlA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
   "id": "Bn_mtdWue734VIeCjl43Ag",
   "object": {
     "__type__": "Type:pcb.project.Routing.Via",
@@ -113296,35 +113089,6 @@
   "__type__": "Type:ll.Op",
   "op": "create",
   "timestamp": "1970-01-01T00:00:00Z",
-  "id": "Kn29ovs5xUsosTU0NbfADQ",
-  "object": {
-    "__type__": "Type:pcb.project.Routing.Via",
-    "layers": [],
-    "locked": false,
-    "is_fiducial": false,
-    "tenting_front": true,
-    "tenting_back": true,
-    "keep_end_layers": true,
-    "placed_by_user": true,
-    "plated": true,
-    "copper_span": {
-      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
-      "start_layer": "front_conductor",
-      "end_layer": "back_conductor"
-    },
-    "manufacturing_operations": [
-      "@manufacturing:xd2Raye3orplseASjUPeTQ",
-      "@manufacturing:rdsKee58FMV51t5XsT8YmA",
-      "@manufacturing:QhiTvMUJOnGZ97IAwHgTzQ",
-      "@manufacturing:FQHozhRnxXD9kqohdrvFNw",
-      "@manufacturing:dZBl8H_7qv65rS0loihCKQ"
-    ],
-    "id": "Kn29ovs5xUsosTU0NbfADQ"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
   "id": "swLH8ex97gBq2nUwIVOiUA",
   "object": {
     "__type__": "Type:pcb.project.Routing.Via",
@@ -113639,35 +113403,6 @@
       "@manufacturing:k2zSMvRpnu96holSIBUc1Q"
     ],
     "id": "4vFv9A6ZfXvF22QOza-8Tw"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "y3sUj83PuE_w-ys0d0fzpg",
-  "object": {
-    "__type__": "Type:pcb.project.Routing.Via",
-    "layers": [],
-    "locked": false,
-    "is_fiducial": false,
-    "tenting_front": true,
-    "tenting_back": true,
-    "keep_end_layers": true,
-    "placed_by_user": true,
-    "plated": true,
-    "copper_span": {
-      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
-      "start_layer": "front_conductor",
-      "end_layer": "back_conductor"
-    },
-    "manufacturing_operations": [
-      "@manufacturing:P0Xn2w5wrVoOePxypxx9tg",
-      "@manufacturing:aFo5XgntjAtPtpACQbStYw",
-      "@manufacturing:ZlyZCgzxM-Gcmo0p8ALv4A",
-      "@manufacturing:QyIx60v2oMSMS4pCsQYOqQ",
-      "@manufacturing:o2ZDRummBpXlaWa0E6gTxw"
-    ],
-    "id": "y3sUj83PuE_w-ys0d0fzpg"
   }
 }{
   "__type__": "Type:ll.Op",
@@ -114277,35 +114012,6 @@
       "@manufacturing:lcdgh8A4i0l7RgA0kUVGWg"
     ],
     "id": "PZ0TqWSa1XGCKk_ZEHP10Q"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "e33c2Ghaku8D2bc1n4blmg",
-  "object": {
-    "__type__": "Type:pcb.project.Routing.Via",
-    "layers": [],
-    "locked": false,
-    "is_fiducial": false,
-    "tenting_front": true,
-    "tenting_back": true,
-    "keep_end_layers": true,
-    "placed_by_user": true,
-    "plated": true,
-    "copper_span": {
-      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
-      "start_layer": "front_conductor",
-      "end_layer": "back_conductor"
-    },
-    "manufacturing_operations": [
-      "@manufacturing:aB5bDEKmoOT-HBhPFQ-uNQ",
-      "@manufacturing:S4hkMUnBy-fPc3z729K07Q",
-      "@manufacturing:jXmRY4l6XIEKbeOym2rUkA",
-      "@manufacturing:jKFUPh59-ohn4V8tdkFXRQ",
-      "@manufacturing:9ONZJB-mzjZhuXrxx3QDQg"
-    ],
-    "id": "e33c2Ghaku8D2bc1n4blmg"
   }
 }{
   "__type__": "Type:ll.Op",
@@ -123676,18 +123382,6 @@
     "placed_by_user": true,
     "manufacturing_operation": "@manufacturing:MAByFtg7ApuNLGLCYac9Bw",
     "id": "UPodxjv8FQRK8rbsFF9_6A"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "2AtC7olAhzSxBwOyuG8SmA",
-  "object": {
-    "__type__": "Type:pcb.project.Routing.ConductiveGeometry",
-    "locked": false,
-    "placed_by_user": true,
-    "manufacturing_operation": "@manufacturing:TDMTfXrfCzFW3hF33yMTuQ",
-    "id": "2AtC7olAhzSxBwOyuG8SmA"
   }
 }{
   "__type__": "Type:ll.Op",
@@ -136802,18 +136496,6 @@
   "__type__": "Type:ll.Op",
   "op": "create",
   "timestamp": "1970-01-01T00:00:00Z",
-  "id": "rE9b5KZMUx7AdeA3DXj28Q",
-  "object": {
-    "__type__": "Type:pcb.project.Routing.ConductiveGeometry",
-    "locked": false,
-    "placed_by_user": true,
-    "manufacturing_operation": "@manufacturing:3COsOwg7MDAL8IBu-F-naA",
-    "id": "rE9b5KZMUx7AdeA3DXj28Q"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
   "id": "mA51DDd0XV3OL3V_nq88-A",
   "object": {
     "__type__": "Type:pcb.project.Routing.ConductiveGeometry",
@@ -140433,5 +140115,2733 @@
       "@manufacturing:T0xZnRE9dQRQfNzWuraNpw"
     ],
     "id": "eDwoFJxvl3sIDVnEbgUTRQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "QzNzbOMkjtZPtuahGZTqrw",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.ConductiveGeometry",
+    "locked": false,
+    "manufacturing_operation": "@manufacturing:QQv7VmK84EtKleLv9YT7CA",
+    "id": "QzNzbOMkjtZPtuahGZTqrw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "nOZFMpJH1O6BpqnvLm9wIg",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.ConductiveGeometry",
+    "locked": false,
+    "manufacturing_operation": "@manufacturing:oG3eCJVPC7TT551L7twmxQ",
+    "id": "nOZFMpJH1O6BpqnvLm9wIg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "13CPgGe4RQabl79wGiKVeQ",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.ConductiveGeometry",
+    "locked": false,
+    "manufacturing_operation": "@manufacturing:a5zHVbhIkcPcyfogMcYH2Q",
+    "id": "13CPgGe4RQabl79wGiKVeQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "zlLpMw7NSroX_JeZYWOIYw",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.ConductiveGeometry",
+    "locked": false,
+    "manufacturing_operation": "@manufacturing:mtfkoIIZLb6iUSovmp6dJw",
+    "id": "zlLpMw7NSroX_JeZYWOIYw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "QQhs-WQTRA3y5Hu3MLkNvg",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.ConductiveGeometry",
+    "locked": false,
+    "manufacturing_operation": "@manufacturing:FeFziT62osNfpK7bx5g8WA",
+    "id": "QQhs-WQTRA3y5Hu3MLkNvg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "eL5mfYGL67uN1Diw7mXrgw",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.ConductiveProceduralFill",
+    "engine": "altium",
+    "layers": [
+      "@manufacturing:3yMLSWFdF1MH1YDDPW_aYQ"
+    ],
+    "hatch_origins": [],
+    "outline": "@manufacturing:j1UpACSQ-A7zSgFf3TR7KA",
+    "generated_geometry": [
+      "@manufacturing:QQv7VmK84EtKleLv9YT7CA",
+      "@manufacturing:oG3eCJVPC7TT551L7twmxQ",
+      "@manufacturing:a5zHVbhIkcPcyfogMcYH2Q",
+      "@manufacturing:mtfkoIIZLb6iUSovmp6dJw",
+      "@manufacturing:FeFziT62osNfpK7bx5g8WA"
+    ],
+    "generation_complete": true,
+    "minimum_geometry": [],
+    "fill": {
+      "__type__": "Type:pcb.project.SolidFill",
+      "arc_approx_pm": 10000000,
+      "remove_necks_less_than_pm": 127000000,
+      "obey_rules": true
+    },
+    "pour_over": "same_net_objects",
+    "remove_dead_copper": true,
+    "optimal_void_rotation": false,
+    "pad_connect": {
+      "__type__": "Type:pcb.project.PourPadConnect",
+      "default_style": "direct",
+      "clearance_pm": 127000000
+    },
+    "priority": 0,
+    "locked": false,
+    "user_routed": true,
+    "is_board_cutout": false,
+    "id": "eL5mfYGL67uN1Diw7mXrgw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "5HD3smN9vz3u5bJCkCz05A",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.ConductiveGeometry",
+    "locked": false,
+    "manufacturing_operation": "@manufacturing:Fz6EcIhaLx1o82MtxH7cxw",
+    "id": "5HD3smN9vz3u5bJCkCz05A"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "ZNhxJBk5VhHACZNf-6FVHw",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.ConductiveGeometry",
+    "locked": false,
+    "manufacturing_operation": "@manufacturing:sH9sIzsyitWTr7B2k2rb-w",
+    "id": "ZNhxJBk5VhHACZNf-6FVHw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "bxbUTFrkdjvs8Xgprqh8Yg",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.ConductiveGeometry",
+    "locked": false,
+    "manufacturing_operation": "@manufacturing:CzuvG2G9v2SGdD23HJD2Bg",
+    "id": "bxbUTFrkdjvs8Xgprqh8Yg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "OdgeKPO1e7ph9HFeBYdWyg",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.ConductiveGeometry",
+    "locked": false,
+    "manufacturing_operation": "@manufacturing:YVnaASULY6PI1ujxsRJ8-w",
+    "id": "OdgeKPO1e7ph9HFeBYdWyg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "ePS651_hmMdgMMtu_89htA",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.ConductiveGeometry",
+    "locked": false,
+    "manufacturing_operation": "@manufacturing:kD7UOymFuZGiKy5BEfdfOw",
+    "id": "ePS651_hmMdgMMtu_89htA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "PQobviOf7D6ZEubgEPjcjQ",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.ConductiveGeometry",
+    "locked": false,
+    "manufacturing_operation": "@manufacturing:LRctlz9NZqKnTFd1ST-g1A",
+    "id": "PQobviOf7D6ZEubgEPjcjQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "nfY2gR5662oc8n8oUswVgQ",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.ConductiveProceduralFill",
+    "engine": "altium",
+    "layers": [
+      "@manufacturing:_Hua7JHfD1waXr47jL_uAg"
+    ],
+    "hatch_origins": [],
+    "outline": "@manufacturing:eXchFLisxgRRMnf-0lY7bg",
+    "generated_geometry": [
+      "@manufacturing:Fz6EcIhaLx1o82MtxH7cxw",
+      "@manufacturing:sH9sIzsyitWTr7B2k2rb-w",
+      "@manufacturing:CzuvG2G9v2SGdD23HJD2Bg",
+      "@manufacturing:YVnaASULY6PI1ujxsRJ8-w",
+      "@manufacturing:kD7UOymFuZGiKy5BEfdfOw",
+      "@manufacturing:LRctlz9NZqKnTFd1ST-g1A"
+    ],
+    "generation_complete": true,
+    "minimum_geometry": [],
+    "fill": {
+      "__type__": "Type:pcb.project.SolidFill",
+      "arc_approx_pm": 10000000,
+      "remove_necks_less_than_pm": 127000000,
+      "obey_rules": true
+    },
+    "pour_over": "same_net_objects",
+    "remove_dead_copper": true,
+    "optimal_void_rotation": false,
+    "pad_connect": {
+      "__type__": "Type:pcb.project.PourPadConnect",
+      "default_style": "direct",
+      "clearance_pm": 127000000
+    },
+    "priority": 0,
+    "locked": false,
+    "user_routed": true,
+    "is_board_cutout": false,
+    "id": "nfY2gR5662oc8n8oUswVgQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "YLxVED668pZjj_avUBi36g",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:5cVPvXnSlz3H5SGrZiPbIA",
+      "@manufacturing:n_jm94SFRo_65xHQgHe-Ug",
+      "@manufacturing:XRa0g_ezlfquNLDzkHr7Lg",
+      "@manufacturing:Kd-3nJp4lFpiB05Zq9AGYA",
+      "@manufacturing:NR9w5AgyWvJm9UL_2yeXuQ"
+    ],
+    "id": "YLxVED668pZjj_avUBi36g"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "SSH2kN2CZ8urHC1a3pecVg",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:yMy6gskTsJ1zOPMJWNsQDg",
+      "@manufacturing:c3839rGiFK8Twddw4B4FKA",
+      "@manufacturing:9-GvOyOUfuW_ghMGktWNYw",
+      "@manufacturing:20qoPoqB7kx7Mn9vAM1gcQ",
+      "@manufacturing:7hhkr_fwEuJcbxFKQhHBlA"
+    ],
+    "id": "SSH2kN2CZ8urHC1a3pecVg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "kclRrsCHQTYZ1BTThqId7w",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:VJTlrG26n2PyEyI9WPMJeA",
+      "@manufacturing:Lezt9Q5vmPFs3g2_Btlagg",
+      "@manufacturing:eQpbGebeoa1F5AO1AO0xig",
+      "@manufacturing:tPPBgh252kk9TrRV4uZ3Fg",
+      "@manufacturing:GjFbMyP0qOAYMT0Zkz7kZA"
+    ],
+    "id": "kclRrsCHQTYZ1BTThqId7w"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "xxafBROMcZbmIzEQyDs8Pw",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:Y5Zz6zqW-Zugv307F9DQAg",
+      "@manufacturing:AHuvfRX074KYfKYplDO6gg",
+      "@manufacturing:gOY5SYkOjneP97Lk4sYoew",
+      "@manufacturing:wdPM5YMmnijCBafDzbI4VA",
+      "@manufacturing:dZSkoOnDEsNqoWPagKbLeA"
+    ],
+    "id": "xxafBROMcZbmIzEQyDs8Pw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "nZxYOMLKVCpEJt3j-j01-Q",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:lfjNRn-iexQfyd2TKkSwBg",
+      "@manufacturing:uk-iMWTew0yY02-_FQurrw",
+      "@manufacturing:AvcjNyljCYgoXi3VICMF5w",
+      "@manufacturing:BA9cXfPXIzbpTpii4tZGCA",
+      "@manufacturing:QRc9LdH1-PoyisDH-vD37Q"
+    ],
+    "id": "nZxYOMLKVCpEJt3j-j01-Q"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "K7rEd4ONyCvbNKP1PO9NxQ",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:L2vRv1pl4s1R2f5Tbgoagg",
+      "@manufacturing:wiiA64rSwp2girbYPt3lqg",
+      "@manufacturing:1Gd2kweGaketdRBtPeRwVQ",
+      "@manufacturing:rqOcOngCXC4HHMRk6XVzyA",
+      "@manufacturing:u7QJZ5mwAyokrg2ejqfiuA"
+    ],
+    "id": "K7rEd4ONyCvbNKP1PO9NxQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "y_p9w7zlc6XagP19gUF0IA",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:vkyjNZ9zYEdmOlBiglVEcQ",
+      "@manufacturing:dHjPqIPmSS8v4NkxK8Qplg",
+      "@manufacturing:uB2Y7_YCq_wlOMSQqDxBuw",
+      "@manufacturing:oo1RKR7IfceeKQxMJJto_g",
+      "@manufacturing:d8FRR8AgxgAc28Kng4ZIaw"
+    ],
+    "id": "y_p9w7zlc6XagP19gUF0IA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "DKS8oFFqkjh0u9tGDGyicA",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:LADmBUFFL0Ve8iiqQSumCw",
+      "@manufacturing:zt3-qBxgzIBonaPKkC5dMw",
+      "@manufacturing:xjAh7BksPq6BDX9vaU7nXQ",
+      "@manufacturing:wSTHvctKQHdvzzU7s7CTPA",
+      "@manufacturing:YKr1eIFr7jS1sEYEyY7rlA"
+    ],
+    "id": "DKS8oFFqkjh0u9tGDGyicA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "YJHc7sU0XdjNqKLb2GJ5GQ",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:GQNLsoqEyz521HXyrt_tGA",
+      "@manufacturing:fRw5dHjGpKYnlVQHxUlY8g",
+      "@manufacturing:1uDb7a_EjExU2K2vWYJx9A",
+      "@manufacturing:HAfEizI-Ps1T1YuIWUOwhg",
+      "@manufacturing:0eiIMt-t0odLycABuBNDSw"
+    ],
+    "id": "YJHc7sU0XdjNqKLb2GJ5GQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "fxZ1vfrIuRD9arRhaALlWw",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:aSsBEDY7PktLyVa7TN_3Ig",
+      "@manufacturing:kCIM1H8bSIycTxDzDAxO3g",
+      "@manufacturing:utI6UStXS-By2IaNvughfw",
+      "@manufacturing:BpAZSDykpO8hTRh2dZb2WA",
+      "@manufacturing:b-hL3t0Nv_2TvTxWhC75og"
+    ],
+    "id": "fxZ1vfrIuRD9arRhaALlWw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "1r6UMwzoxgTIdSyHms-5sA",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:EAJAVldf4OjMmsjWNWWILA",
+      "@manufacturing:DA-vYG_eTqk0g-cUDqOG-A",
+      "@manufacturing:4uQAJffT-TQ-YmZNgqFI1Q",
+      "@manufacturing:CkyKze65j6DMAFTMphAOKg",
+      "@manufacturing:i1HtRxUhDLcbHL6eHr0EtQ"
+    ],
+    "id": "1r6UMwzoxgTIdSyHms-5sA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "NTaIqVIn-8QxiwF0VrqKNw",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:r3DiftCsry5_L52EuxUzUg",
+      "@manufacturing:uhhnSZU7nvDw-xFTU25ABg",
+      "@manufacturing:o2onZ0LXpKc7O6QtliC8ow",
+      "@manufacturing:URdh8BjjjSCMe_gl5tdiWw",
+      "@manufacturing:GxN3LHXrYypdgHT7cuhwvQ"
+    ],
+    "id": "NTaIqVIn-8QxiwF0VrqKNw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "_i0ZXRWHvU2D0jc1fs8ieg",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:jhgLoCLAvZVLXiwInjOzcQ",
+      "@manufacturing:u_tBUjBnvZuxC6xhzrDUKA",
+      "@manufacturing:YLId0OEGGpcCI6GMwQK_UA",
+      "@manufacturing:uMwUGUtahs4hlttztBOJkg",
+      "@manufacturing:9pOF7JX3C53tq4aflWt3BA"
+    ],
+    "id": "_i0ZXRWHvU2D0jc1fs8ieg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "qYOwSnZR1Hw5ff5gU8xZ_A",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:YU3zJ2GYz4jAe0QvhFxbtA",
+      "@manufacturing:5tczsNmV_R2U0aUBc3nIfQ",
+      "@manufacturing:O_uHzfRAB2Zo2tvmt4FYgw",
+      "@manufacturing:VA2Ly0IkDFbTbqzmzqiVRQ",
+      "@manufacturing:DhPr7Z4Bue6uiowRAQpjFA"
+    ],
+    "id": "qYOwSnZR1Hw5ff5gU8xZ_A"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "pwaV_g7z9h6sYhEQqbUxhA",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:Cv3NdzYAOM8ZqeEHVIkKPQ",
+      "@manufacturing:0h_uA1ue9wYBReTjNxrflQ",
+      "@manufacturing:90p3hReBOdXSDG66XVpHCA",
+      "@manufacturing:1jfX6Fy7uRv00IRwajH4rw",
+      "@manufacturing:NNuJnDEVucTzNT6nTRCC4w"
+    ],
+    "id": "pwaV_g7z9h6sYhEQqbUxhA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "Qyy1pobLJNoeh6UqJueuFQ",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:GVP7mLwIB4LU9Jfl3W9mdQ",
+      "@manufacturing:FqitgLE-rd97WLYagjHMbQ",
+      "@manufacturing:qWYGffsqI4a8HuZlkPYzaQ",
+      "@manufacturing:uT5KxAjLoANzI6mOHLLqvw",
+      "@manufacturing:5iWYx_sH64pG06uKLC-S8g"
+    ],
+    "id": "Qyy1pobLJNoeh6UqJueuFQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "51kKu3RVohJW5bHqCaCMlA",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:7AaVjQ0OlbRvvfCG-THfEQ",
+      "@manufacturing:Z5jOGBC1X18X3fe0UCUoYg",
+      "@manufacturing:IgNh44ZqeIoZI_qpIvbrRw",
+      "@manufacturing:6jNemrFVWNkwCYaFxJO7Mg",
+      "@manufacturing:sWrnINEMxqwU1XJVvlMcuA"
+    ],
+    "id": "51kKu3RVohJW5bHqCaCMlA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "DRlNqpJoowSDy6YvlxBPcw",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:iE3-P6eVPO-O0Wv5cW3Hug",
+      "@manufacturing:gAcJxTXF7Z3939Lwlq9cQw",
+      "@manufacturing:irkF9XdEhbcxXhaHYNy9dA",
+      "@manufacturing:2Ij1BeSYmOdaS5CQgqnxLw",
+      "@manufacturing:8MUylyGwU4S5YV2kl_Oazg"
+    ],
+    "id": "DRlNqpJoowSDy6YvlxBPcw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "KpJNLkViBOHKdiSEDUodhw",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:HEnfyVxL5bgMythTgeMaRA",
+      "@manufacturing:cbbe7JiiH1fgOutB60s8WA",
+      "@manufacturing:oQVmYUIW9G4BzL80ZAdFQg",
+      "@manufacturing:QJDLF8WSga6UC_kOifyqig",
+      "@manufacturing:-doP_1d5UGnI5OAY1Rc-qA"
+    ],
+    "id": "KpJNLkViBOHKdiSEDUodhw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "tAHJct_4PlI-rvySnh6kHQ",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:k2HiTLrtnCSUYMvtoI3XlA",
+      "@manufacturing:bBKpf_5RSzz2Oxt3grdyuw",
+      "@manufacturing:SC2NSIvOue_xSQw28YLFnQ",
+      "@manufacturing:AVyYLTew19GoTvtsy6LJDg",
+      "@manufacturing:3Zms3hRyQkKCDXb7GKvqSw"
+    ],
+    "id": "tAHJct_4PlI-rvySnh6kHQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "p12ZTj0-Sm2cFso3_0mlNg",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:Uf40UgXg8XQCyqbfM1WvLQ",
+      "@manufacturing:pDjLGeyGz2jgEzsouxGvww",
+      "@manufacturing:SrXwnenyrYT1A72GugnQKw",
+      "@manufacturing:-N5zwBEzo8BQ654JAPURDQ",
+      "@manufacturing:-kM-nEHPCuP9bOPpOSJHAA"
+    ],
+    "id": "p12ZTj0-Sm2cFso3_0mlNg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "dBzTCLqKfu6ZIP24BZDZ-w",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:gRgj5d2nKEP3aJSDUv9Xug",
+      "@manufacturing:aQe9lUFrNs-AGlHcpG7t4A",
+      "@manufacturing:5f4OI1wCz8qOntA4v63fIQ",
+      "@manufacturing:F2n8alJSzkJWangDvMBMqw",
+      "@manufacturing:ERYw4q88J6OtBsZdL_xAjA"
+    ],
+    "id": "dBzTCLqKfu6ZIP24BZDZ-w"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "wxFmuVBQN4uMU49zvXHUVA",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:ojdaEMdyUUeLUkZecpbrog",
+      "@manufacturing:8ZZMsYYTgih76Y4LWoM0eQ",
+      "@manufacturing:HgiEdmqNstAgdQtrYstNSg",
+      "@manufacturing:_EMKf8yCHP27Hv_KzqqEeQ",
+      "@manufacturing:1SJZr8iQe6cmHnqSYlU-UA"
+    ],
+    "id": "wxFmuVBQN4uMU49zvXHUVA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "nb64DzKQy72uYaO-2jPo5g",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:Z-FCAYWp9osu_5ppBiKGIA",
+      "@manufacturing:YTsZ7eHu9yf_97kmqNQenw",
+      "@manufacturing:I3n_Pbf43Tc4I6y_9JO0cg",
+      "@manufacturing:V-fwinJzIHRrx-61_y_UOQ",
+      "@manufacturing:PuY3O7YWs03lQA-ouzL-ww"
+    ],
+    "id": "nb64DzKQy72uYaO-2jPo5g"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "4ZaPIy0G-jCVnF0ogpt-jw",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:MC1sQ8xXCRcad9Ufaa3gfg",
+      "@manufacturing:s8X_-LkZoGPj9MwjvrgFow",
+      "@manufacturing:yOcxU7Q2XPD02NI96c459w",
+      "@manufacturing:4EyiMxaRd-c-qyQgC10Pfw",
+      "@manufacturing:9hrj5GSHhZhIkR9ObNrJxQ"
+    ],
+    "id": "4ZaPIy0G-jCVnF0ogpt-jw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "eB4c_I4hdBBT5oK9JGUSbQ",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:0NriZ41McyzENdKh2Un9xw",
+      "@manufacturing:pUxrAdayC0SRkps45gn8fg",
+      "@manufacturing:cilPW-_uJi2VZg4NAbCUqQ",
+      "@manufacturing:_OFdYCiuYss05Zai-h_Fmg",
+      "@manufacturing:6_wym1-MMDgDGET11yDSpQ"
+    ],
+    "id": "eB4c_I4hdBBT5oK9JGUSbQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "719P2yNxmzCz39GVyS7k9w",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:de7gNHnSzTyFONwEsJeI2Q",
+      "@manufacturing:Nw1kMbEa2zfRah6DZ7w5Fw",
+      "@manufacturing:1si5YBg11Yc-g4Rf39H-pQ",
+      "@manufacturing:r5oXKGOq6gxl98YKHMTGxw",
+      "@manufacturing:0aPmybhGHShV94eKi8UtyQ"
+    ],
+    "id": "719P2yNxmzCz39GVyS7k9w"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "tjeX__6gaf3O7EwLxUMYlg",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:FxtB2_Ect8BxBsw3J4bqqA",
+      "@manufacturing:9c6N-BjJ4xe8LAFHR1HSZg",
+      "@manufacturing:fNwUnlkquZqZJzQi-0AkSQ",
+      "@manufacturing:LYkRdeeK3F97qnIM2WLwGg",
+      "@manufacturing:XXmi43klylWp2nGocIrikA"
+    ],
+    "id": "tjeX__6gaf3O7EwLxUMYlg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "DupyZnPDdCeHshid5nQJ9A",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:0eE-wnOP5TTknFGxTXQZ9A",
+      "@manufacturing:KBVnicl0q1liROygMZJB9Q",
+      "@manufacturing:uUeqCMM3xac-q-OYWyB4GA",
+      "@manufacturing:E9BYYCEBJRzIorm4eKk79Q",
+      "@manufacturing:9fKlc7g7o5_mZdPAupwJ8w"
+    ],
+    "id": "DupyZnPDdCeHshid5nQJ9A"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "N2fLeKIrKPWX6FbOdMnc4Q",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:xsp39iAulvVqc_uEBc1hYw",
+      "@manufacturing:nfZgosyn1c0r0yW9jk4vUQ",
+      "@manufacturing:aciJfeDNeRHrJgrU03Q9Pg",
+      "@manufacturing:ZX78mvbqHCVJ_zSf0V7thw",
+      "@manufacturing:qk-5ST_pZlumrrguxnwRCA"
+    ],
+    "id": "N2fLeKIrKPWX6FbOdMnc4Q"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "9pD5noYnhseVdCKvfn3qkQ",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:ZFOOvEiZRvo3QPTTXeT9Kg",
+      "@manufacturing:tdiXINZxL1QeKAhfPKuZbA",
+      "@manufacturing:q5vnhgAOIOAmVVNDqgv0-Q",
+      "@manufacturing:qkkP6qDCXeoHM8B7h7aoIw",
+      "@manufacturing:RdvawKJIYv1fEd3TKkFzAQ"
+    ],
+    "id": "9pD5noYnhseVdCKvfn3qkQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "QElC0Xdg6Ck9qtJVaeU1SQ",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:UGRjNaiZghM87TTHxBFytw",
+      "@manufacturing:WdV1I5vasg_5rVEl6ynZvg",
+      "@manufacturing:RyZuy8FV0KOGaDh-Yfyoow",
+      "@manufacturing:ICexoZ02zo8ld5ILcjAQFA",
+      "@manufacturing:c51QY5qUBiACiuQSF5eS-A"
+    ],
+    "id": "QElC0Xdg6Ck9qtJVaeU1SQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "TefdZwrp-NH0McWZWGnUjw",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:UJItS-UMoCK3Wfcb-XCeGA",
+      "@manufacturing:XKXvDR4UMOZULbjFwRgU-w",
+      "@manufacturing:7o-uOqMOBWXBdLhdSrBXMg",
+      "@manufacturing:8_K3BL8Wkb8KTE3yq5K8_w",
+      "@manufacturing:ZPoLX1WAtO4mzPM_yxnxHA"
+    ],
+    "id": "TefdZwrp-NH0McWZWGnUjw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "M94U6njM0jdmoxukV6oiiQ",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:DdiAsp1_nENu8nIGETjS1g",
+      "@manufacturing:K_KscLMJH6F-tXjgtScYWg",
+      "@manufacturing:fwow-Pcnr0YuzdhTZtm9-w",
+      "@manufacturing:xbgVUWeeiWAreKNEDPd1-g",
+      "@manufacturing:W-3OKHZwK_7pl_dRLLe0YQ"
+    ],
+    "id": "M94U6njM0jdmoxukV6oiiQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "0iclf4d_lVL8f6muYvHp5Q",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:HJB8a6wzfcqI-Dbk2Qgx6Q",
+      "@manufacturing:KWYg-fkKx9ZhpwC4NE7e5A",
+      "@manufacturing:WaANc5vf9fgegr0hGB9I6Q",
+      "@manufacturing:TYzwSt1IwM1dl-oGQXV10g",
+      "@manufacturing:Kxw8wwcUA1DtZveoSJcNpA"
+    ],
+    "id": "0iclf4d_lVL8f6muYvHp5Q"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "ysUDLdMWIc4UHaaHE8TcsQ",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:wi6OZYtfjTLQKS_84COTsA",
+      "@manufacturing:hOomVTM8w_6udekG9IaCZw",
+      "@manufacturing:xuOlweJrTpVd0HKAoogSHA",
+      "@manufacturing:DGLy8Ia-706j8-VRill01A",
+      "@manufacturing:Lhp1beSJfEhWtdUj2DBF9g"
+    ],
+    "id": "ysUDLdMWIc4UHaaHE8TcsQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "_n_Thy7J6EWV-AjkLhzuHw",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:joYZSNBdBM9Y0pq8YeGddg",
+      "@manufacturing:WMlB-YaqjQ-1e7eu8UN28w",
+      "@manufacturing:Sg7lbTXSVXQPHsgep3Yz_w",
+      "@manufacturing:F1oF63yKxRrrVUE2wfi8MA",
+      "@manufacturing:SMN17v3yQ_L2kQE4Vn9HEQ"
+    ],
+    "id": "_n_Thy7J6EWV-AjkLhzuHw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "VuWiXPKH7JLV4Es_iRsYng",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:R3229LNTYxqzp_S12K9yEA",
+      "@manufacturing:M4S0Tm9c5SmE674-6AHbpw",
+      "@manufacturing:9At4nW62vDpeett_1g0VoQ",
+      "@manufacturing:ijJkeCjpKy0z58_S9js61g",
+      "@manufacturing:797yTRs_8D2v29kSYdzGIQ"
+    ],
+    "id": "VuWiXPKH7JLV4Es_iRsYng"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "ykRz7nV9FJ-suwtMPSEMsQ",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:zNX4muoyPXzAJF_20wcBSA",
+      "@manufacturing:OhwgF0_KF34slOxjU2iVhQ",
+      "@manufacturing:YvYy4r1cMs4azFzZHkdFLg",
+      "@manufacturing:0rxxd4RP-H3bt8ec3cVPOg",
+      "@manufacturing:fVory6CeLVKi3I9_5NKbtw"
+    ],
+    "id": "ykRz7nV9FJ-suwtMPSEMsQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "bCvedqshQ2HheNH7BbHphQ",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:ciwje9ANdvrXgHBmeBBKDw",
+      "@manufacturing:A47kr05ptXs7xPEK2kV4Zw",
+      "@manufacturing:lwyTN9bzKJrePP2ZXu-BNA",
+      "@manufacturing:-FuCgVoiyHvmRPBZw7qzDQ",
+      "@manufacturing:V-kLT2HnXEoakc1wBn0kwA"
+    ],
+    "id": "bCvedqshQ2HheNH7BbHphQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "y2OHRpXCxOohT0tTV5Ftdg",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:kaanFuwAwZkWDOvpWYsmHg",
+      "@manufacturing:dtWoHoEYPNX6UrjVKCOdog",
+      "@manufacturing:ECLkObbjB8PEurLBP5EdqA",
+      "@manufacturing:AabspIq847PPAImNb-zXfg",
+      "@manufacturing:9vd6cinjZgO2aH8_ToGYIQ"
+    ],
+    "id": "y2OHRpXCxOohT0tTV5Ftdg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "8sEG_Iz3RxcfyESgl61qZw",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:ii4voqRmoo3LLGkX8sp6Og",
+      "@manufacturing:QXi8xp6CPXod_sOW3nqKbA",
+      "@manufacturing:IDiEXichcaH1tRVnoBEEsA",
+      "@manufacturing:lxgkqQxJct1w3Np92jHnYA",
+      "@manufacturing:FeCBoulNtz-rS01DExKMIg"
+    ],
+    "id": "8sEG_Iz3RxcfyESgl61qZw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "lWrEtJCC1xurLOGKPktElw",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:I-EWF9XldYJkL2aYDRSf2g",
+      "@manufacturing:4CsQPlf8KZlG6Gh9Cj4_lA",
+      "@manufacturing:gEK-Yqld46d9u8F6V8i_2Q",
+      "@manufacturing:GUZ9DhyXEvCoet8K7bxFFw",
+      "@manufacturing:eR2i0gwANZ5vRP9EfcdyFQ"
+    ],
+    "id": "lWrEtJCC1xurLOGKPktElw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "VCRuCpsQBNjwZLYJYJon4Q",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:c6Nmc34o1mpraoWCK8tjLw",
+      "@manufacturing:7fhGRM4gSCIEbi0kpKjA1w",
+      "@manufacturing:q0qAXjsKPQ7EaZBpog3b-w",
+      "@manufacturing:W1X1Cp3szM5Y8AudZOzTQw",
+      "@manufacturing:IzDkPn-pxGnrfcCFXFm0wA"
+    ],
+    "id": "VCRuCpsQBNjwZLYJYJon4Q"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "cTAKmsiGFJErwbC4fM8WxQ",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:Nakn_p8rRVVeDm5jmIvqNQ",
+      "@manufacturing:LYxG-UoLl2br-2uMjLUUuw",
+      "@manufacturing:-u85spmost68b0gwhLXzAg",
+      "@manufacturing:WEYcqz-BphYVfyIaDusblQ",
+      "@manufacturing:nozd0Emz7Ny8QvQP4ZQqpQ"
+    ],
+    "id": "cTAKmsiGFJErwbC4fM8WxQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "NFx4cTPY5HUKIDCunqjqLw",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:Y5UK4Nnonk0DX_DZBL-ByA",
+      "@manufacturing:R0uutAuzJzrWaAlC02eZaw",
+      "@manufacturing:XndQxV1d_DaqY9HOXQ25Sw",
+      "@manufacturing:m5gSJG1GJ81eC_zPa6s6Cg",
+      "@manufacturing:Mq9savTG_6hjTQN5hfy_xA"
+    ],
+    "id": "NFx4cTPY5HUKIDCunqjqLw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "8BDrymj8i551HzeJK9H_7A",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:k7H4oeYsidOYl5hQUOjCbA",
+      "@manufacturing:g_bVHjR7omWmCJRSYJVt-w",
+      "@manufacturing:FiA59lsj9qJX6pV396BQ0Q",
+      "@manufacturing:B_Do3vSE_xAJgzUYccXv3A",
+      "@manufacturing:AemBsyA_rVOB77LX4tpt5g"
+    ],
+    "id": "8BDrymj8i551HzeJK9H_7A"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "F2fg3dx9z6CjqiBu9OiS3Q",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:WMzfsyUmcEMWMSvGillYdA",
+      "@manufacturing:h88N9gyHbXf2qlRG2haoUQ",
+      "@manufacturing:-6mvWkf4XgCWQMAoBdNPhQ",
+      "@manufacturing:MpTykkVTzl3-UjEc5_m2zg",
+      "@manufacturing:57aLsgLlnYg0Ii1JtbDBGw"
+    ],
+    "id": "F2fg3dx9z6CjqiBu9OiS3Q"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "Ozm9kvOnq_9fNb6Rx9KFOA",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:7Of64pGYFYqUdqdcFCyDVg",
+      "@manufacturing:BdHgvdWw36sEw4UmBREABQ",
+      "@manufacturing:QrsyKwDWKiyOOym11y6koQ",
+      "@manufacturing:Xgk4CiDDNnS5phGw6D-i6Q",
+      "@manufacturing:fXxFHA-h9vdw5XL4tqjVYg"
+    ],
+    "id": "Ozm9kvOnq_9fNb6Rx9KFOA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "k3iW_r8GNdfN-boAD7ia8A",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:QZYGy6-rTMobm68gnUf3tA",
+      "@manufacturing:4r9rNm8U8NBrJybgFZJWXA",
+      "@manufacturing:dNB8WB-2CQHokvmfi4fXPA",
+      "@manufacturing:m6Vu9LJupTzKRqLNQPAasg",
+      "@manufacturing:pYdYsRc6wvYm6Pwt1SBuKQ"
+    ],
+    "id": "k3iW_r8GNdfN-boAD7ia8A"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "t-l6mXFAE257iL_xX4u0FA",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:8GDWuGfRvGqv0y6BpbSRyA",
+      "@manufacturing:D8Lk9igV_aPVUPlPi-he6A",
+      "@manufacturing:gYx-G2YlpKvaG1cFZonuZw",
+      "@manufacturing:bz-VkNsGDLQQFsgGTorJFw",
+      "@manufacturing:M35bBrU-CMKjhf8Fx4d-6Q"
+    ],
+    "id": "t-l6mXFAE257iL_xX4u0FA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "CeNpd0yTU3P_uyGZCRGPUQ",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:CAiGl3iq2lwLU3Z4JfRK8g",
+      "@manufacturing:-Wu0LfyDACSXht1nl5wV-w",
+      "@manufacturing:GNmK8S4SG_9IcI8lxFwxVg",
+      "@manufacturing:lEqayeBACjEA8a9QCA8Mog",
+      "@manufacturing:hL3jjjy9jf2z_IW47-B-SQ"
+    ],
+    "id": "CeNpd0yTU3P_uyGZCRGPUQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "7xiR7dAsaS_sFJyjMB-bHg",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:yduWvWOuE60HqcAI_dgHsw",
+      "@manufacturing:RHsqGoX9cfS1Qcn6WXEyyw",
+      "@manufacturing:9B_ArNDzfp-62J7_6WFBWQ",
+      "@manufacturing:3Ij2VJnRnnZsoFZtoT8OcQ",
+      "@manufacturing:n_9qKgtrt4eaDVr9d8rmVQ"
+    ],
+    "id": "7xiR7dAsaS_sFJyjMB-bHg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "bmOprf58VntrWPrGoNmt9w",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:B_rRy6ByS1rc64e9D3x1lg",
+      "@manufacturing:TKYdnWC75Pe5MIYkfP5gVA",
+      "@manufacturing:WJKY3XzCGkVbhrD4_nYsJg",
+      "@manufacturing:Qj9235CQ0cdE-nZpTRs_dA",
+      "@manufacturing:9J657oXIYrE77dPdNLwA7A"
+    ],
+    "id": "bmOprf58VntrWPrGoNmt9w"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "C4QwyHHwXXIiTtVSjEISaw",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:PHnYTaF_SrsUlBZth9V8KA",
+      "@manufacturing:LwrNkR3-EZaYgB7DWUQKWg",
+      "@manufacturing:CViwn8t3nUeiglCG1Z-mIA",
+      "@manufacturing:LSoeYYrCXvEmBHZcKXRs2Q",
+      "@manufacturing:7WU_Xy6ZH4f7jpU_vzMODg"
+    ],
+    "id": "C4QwyHHwXXIiTtVSjEISaw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "4Kcet4AXtHgVscP255DMXQ",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:1gZOtVsVRuWKbM_AAQF5oQ",
+      "@manufacturing:QVcSYcAZtmNLj1e5PvVMLw",
+      "@manufacturing:vzO7gBNdwWG9Ep0U3b37GQ",
+      "@manufacturing:4u4apHJ6s9wAAKfMwnwUnw",
+      "@manufacturing:A5ziY6Md47DqeisIxyStig"
+    ],
+    "id": "4Kcet4AXtHgVscP255DMXQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "2jZvdo2Kjy-1DQpFZjegYw",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:aTdebFVuQl0tCS7xPDzG9w",
+      "@manufacturing:Ejz8QxdDogATR_lLh3YgYQ",
+      "@manufacturing:nYaqJSFoROkXDuxkojPvOg",
+      "@manufacturing:OuAHE8Dyrp_0IUP8M1rIuQ",
+      "@manufacturing:yHOSixHRf04TRK2IDNK5pw"
+    ],
+    "id": "2jZvdo2Kjy-1DQpFZjegYw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "JiQM_iFG8GWsO4LphSbymQ",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:bnAcdd9UVK0y5ZApE2Yz5A",
+      "@manufacturing:uLcReLuSGpy6mdRXx0LFLQ",
+      "@manufacturing:P9LlsSCBVL04QuG1c3IHUw",
+      "@manufacturing:NZaw89o07u6NzbPilu3wmA",
+      "@manufacturing:O-QIMb30z-itqnzz8ZwnbQ"
+    ],
+    "id": "JiQM_iFG8GWsO4LphSbymQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "qwjDefjQ-gMm1zuVIMVStg",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:Yef9v6gTgyKBXTPptxNErw",
+      "@manufacturing:2c-qdqAFhP7gdnPhoj65tw",
+      "@manufacturing:whft5VQwtnVS_ImNVK31AA",
+      "@manufacturing:pzWLd809fGkFd4J3ljUE_w",
+      "@manufacturing:Ok7BWvQ55obBjlcqdS4TDg"
+    ],
+    "id": "qwjDefjQ-gMm1zuVIMVStg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "ebL6Ytc6utKL93DuDjJHnA",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:AIwTxkfXT_GpEXqwDu7JtQ",
+      "@manufacturing:VyQ6t9Lj1zKAlHYqhrPizg",
+      "@manufacturing:y3zcD1xIiRwBjtUJijZvJg",
+      "@manufacturing:J_50bf4f_AnKTjJCVlOKvg",
+      "@manufacturing:h_MbP2qn4KbwffTRK_0RGg"
+    ],
+    "id": "ebL6Ytc6utKL93DuDjJHnA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "qr9X1h7u41gsvwWBqbtgAQ",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:DiPC1NIvJ5Hh-V-KvrvVKA",
+      "@manufacturing:NoVlBpS9flmXsM-tZ3D7jg",
+      "@manufacturing:jVGR2_3Ldsgbr9yfUe_4Dw",
+      "@manufacturing:BB5FbXRXy6KkyF7r-ydt0Q",
+      "@manufacturing:U4SRp3dWX507LMwz0HQXuA"
+    ],
+    "id": "qr9X1h7u41gsvwWBqbtgAQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "DRpsJMykGAO6AHwaNb-Uog",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:4Vq4wxgFe7u77t9dC0Zy8g",
+      "@manufacturing:Cw5X-4GVTyuKiV4xn5w6jw",
+      "@manufacturing:2XooqdJUONXRbIQjzQAWSA",
+      "@manufacturing:wnrnpw2g95RaQWgrulmkMA",
+      "@manufacturing:kIfE_sDcBNzA5puXRBDSxQ"
+    ],
+    "id": "DRpsJMykGAO6AHwaNb-Uog"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "ce3BZV7IMibNTUjuQ7mn-g",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:3moFoOV8ue2VInkigfIQig",
+      "@manufacturing:pcZ8bHcdPiCWxykfiTOG4g",
+      "@manufacturing:0kTPbpnT6ryFyiD2ko2rLQ",
+      "@manufacturing:YlDC_cdJrY5RoZ9wC7s4jw",
+      "@manufacturing:53o8tChp_yGUPXl3S8hUMw"
+    ],
+    "id": "ce3BZV7IMibNTUjuQ7mn-g"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "bk2jpaNiBXqxdwztnm2d0A",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:oLEWuxBWhkvFMdLF6t3ytw",
+      "@manufacturing:GaaayPBwOUjBMhUc1DhV0Q",
+      "@manufacturing:38u_6RMDQNKOocMBqwCCrw",
+      "@manufacturing:TOFKkUO_04t9UqWL0kdoow",
+      "@manufacturing:ZPqTPWiLECKX1YoVZnmb5A"
+    ],
+    "id": "bk2jpaNiBXqxdwztnm2d0A"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "0-rXPTkJQTeb_NxSfHbIjg",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:lfvaLCsi9JxFElt6l_gNRg",
+      "@manufacturing:W8q5ufdgmdR9TYBf9KpQ-g",
+      "@manufacturing:ENZitI22EceMDffKtkpYpA",
+      "@manufacturing:VA-8g4N1CV4Suxj9v2TlTw",
+      "@manufacturing:3UGowvfOJfg4abHGS89Rjg"
+    ],
+    "id": "0-rXPTkJQTeb_NxSfHbIjg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "pE2ouPgNeDK_mOfCPJVRjw",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:ZEQJvNrUV8mPW9X_KBuEaw",
+      "@manufacturing:QzMZyZ1qzOBPM0j304o0UQ",
+      "@manufacturing:gaj51RWPej2qX7ry0VkzoA",
+      "@manufacturing:KnjGlPfZjPDSRMbTguWInQ",
+      "@manufacturing:RyvI4PNa14Dbt1TLl51BEg"
+    ],
+    "id": "pE2ouPgNeDK_mOfCPJVRjw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "bIdw86DQKIqobi_Bivo5MA",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:By1diXsh0jG94ZN-q2qN9Q",
+      "@manufacturing:dB3b1P4zjfEfPA2yW7XqSA",
+      "@manufacturing:tmpjOa93541eZjCC3unQQg",
+      "@manufacturing:zxNVGEIBjaLs4CbpGV0Hug",
+      "@manufacturing:coQvnFBdUu9nbqfP6e4A-g"
+    ],
+    "id": "bIdw86DQKIqobi_Bivo5MA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "jgmC4ARlpy1B4KXkcZHpAw",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:ass8LNKmA9WIlEGJoLpTEA",
+      "@manufacturing:5f6aaARbVo4FrBKGrPKBng",
+      "@manufacturing:jRV8hZKr-gATEVq_Mr8XTw",
+      "@manufacturing:MTUs9TgmVr8PMXeQe3sH5Q",
+      "@manufacturing:mumBeK-ZdRm5T_-WX2ZSEg"
+    ],
+    "id": "jgmC4ARlpy1B4KXkcZHpAw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "-ghNTurmRL4QBwPbzjpvPg",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:tJmCZyyczH9EvIHV_9L4aA",
+      "@manufacturing:sU9TIxETZ1ZE_EeHp6NALQ",
+      "@manufacturing:BnWRcw0-cum1rTQymV9YGg",
+      "@manufacturing:Q88nkBxDJCoI90BPK7hUCg",
+      "@manufacturing:h5l_jqM11fHF96u1VX8qIg"
+    ],
+    "id": "-ghNTurmRL4QBwPbzjpvPg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "34uDP7rrWG1nJ-BRIMmbog",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:ktvrcSkyMOX6Cy1NvCRmSQ",
+      "@manufacturing:_fOIdJhDgc1dS2sU7u0uYg",
+      "@manufacturing:_4mQ8g5J_NVro5PoVX6FSg",
+      "@manufacturing:zQE2uMOSr8eNXpsIZphm0Q",
+      "@manufacturing:raeaM9epb2L8hl0eNuMkBQ"
+    ],
+    "id": "34uDP7rrWG1nJ-BRIMmbog"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "a6SR20Z9Yzdp9aVZ7MQq4A",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:X1q20AiUXExepGbUmQRpsA",
+      "@manufacturing:8ncitn_xHkl7eTPWvNDSVg",
+      "@manufacturing:GNLMgDYCBVMl7_70fmnXcw",
+      "@manufacturing:BzUFHF8YBKxI3ckbSkzaPw",
+      "@manufacturing:Iqxw9le1c_6mUupYtJ6GRA"
+    ],
+    "id": "a6SR20Z9Yzdp9aVZ7MQq4A"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "pSNoZcFCL5Kbl2viDpLnag",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:Iq-Urpa2WBlkqxDT4FQG8Q",
+      "@manufacturing:RB2V60DYuiJUIWeGqYrXYA",
+      "@manufacturing:sqhwiDZfofZdWEzhSCqYEw",
+      "@manufacturing:L7hOPc3x-SuX8aoY1KAPuQ",
+      "@manufacturing:gu0KDx0vSkwowZQc1M27XA"
+    ],
+    "id": "pSNoZcFCL5Kbl2viDpLnag"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "216-ifmt96QDa2yYaSnd_Q",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:WnywA7RDAIa_cV-AxwbGcw",
+      "@manufacturing:xYblBYSawvHdAYDJVB-u_A",
+      "@manufacturing:VQZ-bucZ6C57ymx0yViY8g",
+      "@manufacturing:aZ0tl8yQ9HXYw40BWRyogw",
+      "@manufacturing:3nd9aFEuPqmactURJFyOoA"
+    ],
+    "id": "216-ifmt96QDa2yYaSnd_Q"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "gsHMaCuNKto5xDPYjInjMg",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:Q6Z7jjo3crn82ssOrP4HSg",
+      "@manufacturing:spJfzZ2eROsNUYFn0-FbRQ",
+      "@manufacturing:LoqAPeWxhAOa10Ed8Ur4Jg",
+      "@manufacturing:7imEy18L9S57syK8grucig",
+      "@manufacturing:AAZ596WJCMWLtwe57OKNCw"
+    ],
+    "id": "gsHMaCuNKto5xDPYjInjMg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "XxO7cHSMTP_b4pHKYVr0vg",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:A-1xtrdlwX3FVpq_CILFrg",
+      "@manufacturing:PpHfwL9J6PkTdN_bGzkCgQ",
+      "@manufacturing:qNGnQ2tNVkUPgOa2IUuykw",
+      "@manufacturing:-agoEG8xzcaW5peytKgVfQ",
+      "@manufacturing:oeaL2EKQzPokNS6aUEOPvA"
+    ],
+    "id": "XxO7cHSMTP_b4pHKYVr0vg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "aMG55CKyn-N-eK0n1M4n9A",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:QIbNrGnft0Drp_AXKbojIA",
+      "@manufacturing:AveEASP2jEGzY5e5NipXIg",
+      "@manufacturing:iQK86OVWSCQdBZrTrvlNRg",
+      "@manufacturing:8oSmRBVWUNkdED5llPm4nQ",
+      "@manufacturing:9t_fFjshvMCzpQdgtGimVw"
+    ],
+    "id": "aMG55CKyn-N-eK0n1M4n9A"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "65kAe8Eb0o24YeKauYeEQQ",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:Zr1TyATRYwRs2y54KqFmZw",
+      "@manufacturing:8pCrMUUNBu9GCEs9-TO4xA",
+      "@manufacturing:HWP3TDp-SLBWWYcN2xivaA",
+      "@manufacturing:PYaylYfdzit0mVI0j3T7ng",
+      "@manufacturing:i4tOHN5MLbTkGly6KkQSxQ"
+    ],
+    "id": "65kAe8Eb0o24YeKauYeEQQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "C6M45XisqmUdQITLC-ciMA",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.ConductiveGeometry",
+    "locked": false,
+    "placed_by_user": true,
+    "manufacturing_operation": "@manufacturing:wWLBWVLiIoBnMztCvpbqag",
+    "id": "C6M45XisqmUdQITLC-ciMA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "8ycin3v6X7VsBT890sHVwQ",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.ConductiveGeometry",
+    "locked": false,
+    "placed_by_user": true,
+    "manufacturing_operation": "@manufacturing:hO6Chtlcs9FtmMe5ouaGag",
+    "id": "8ycin3v6X7VsBT890sHVwQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "jQUqEBdRmLzj9hGPl--0tA",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:2baaz7esDfhtzbBcuqvtDQ",
+      "@manufacturing:TTmUFn7zcJ2VfZIlBuY2tw",
+      "@manufacturing:lfxhkrT4i1twGgL3sFjjaQ",
+      "@manufacturing:HqWjt7OEG7rsHIXv2AjWCA",
+      "@manufacturing:r3cBP3psfrVosmf3ObEqIA"
+    ],
+    "id": "jQUqEBdRmLzj9hGPl--0tA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "uypPuPsLp2Xp1e_9p31pYQ",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.ConductiveGeometry",
+    "locked": false,
+    "placed_by_user": true,
+    "manufacturing_operation": "@manufacturing:rhS5ZAwb2yBUa1mcmnL17Q",
+    "id": "uypPuPsLp2Xp1e_9p31pYQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "rvGC7bG0shHgIc4qIKZ81g",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.ConductiveGeometry",
+    "locked": false,
+    "placed_by_user": true,
+    "manufacturing_operation": "@manufacturing:VlhDnGeZHKFKHuKJ7PZCiA",
+    "id": "rvGC7bG0shHgIc4qIKZ81g"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "ujYyyufyJ6Iit9UK7_Uu7Q",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:xq-sCatJPzkQroBB68TCZw",
+      "@manufacturing:hlNuCgAt-7mBviEJb0uKRA",
+      "@manufacturing:N8zo8cDo-q24a7l1w2UpEQ",
+      "@manufacturing:6_BFcoN8Vfw4uhqRhh9TxA",
+      "@manufacturing:vyUAL5upFAQAuioZ64X12g"
+    ],
+    "id": "ujYyyufyJ6Iit9UK7_Uu7Q"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "fAWyjtC5uLJHV8nWAzNSTg",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.ConductiveGeometry",
+    "locked": false,
+    "placed_by_user": true,
+    "manufacturing_operation": "@manufacturing:kv6zdiNi-axBuWoac5nDlQ",
+    "id": "fAWyjtC5uLJHV8nWAzNSTg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "c0lAIiHbGzUu0DLe1PHGqA",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.ConductiveGeometry",
+    "locked": false,
+    "placed_by_user": true,
+    "manufacturing_operation": "@manufacturing:tX-et_TKSzl68rQqKEUNmA",
+    "id": "c0lAIiHbGzUu0DLe1PHGqA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "ag_wTzQJ0UIP3U5gcyvQ7g",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.ConductiveGeometry",
+    "locked": false,
+    "placed_by_user": true,
+    "manufacturing_operation": "@manufacturing:cImUb4O-I7ieXMjIOGTBuA",
+    "id": "ag_wTzQJ0UIP3U5gcyvQ7g"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "PGdbWN_Kadw0fMgS-PullQ",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.ConductiveGeometry",
+    "locked": false,
+    "placed_by_user": true,
+    "manufacturing_operation": "@manufacturing:8W05DpdkidkfDbS2HA-EUA",
+    "id": "PGdbWN_Kadw0fMgS-PullQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "RTe47kXJCK2t01pkVMAQmQ",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:p0EymWmePEzFYIFhVa4bFQ",
+      "@manufacturing:mcPEH64_8nSj69PwLNFKvQ",
+      "@manufacturing:GRKoSZdd_bH0P8K-lWDL3A",
+      "@manufacturing:WjEe46y6JPhq0SD5UpvHog",
+      "@manufacturing:sbQRR91vOEolb3QcLzhJ7g"
+    ],
+    "id": "RTe47kXJCK2t01pkVMAQmQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "aN6SsUTz4ruxRsDOsJKehA",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.ConductiveGeometry",
+    "locked": false,
+    "placed_by_user": true,
+    "manufacturing_operation": "@manufacturing:PDmOw3Yw3djoU-X9Jxhf-w",
+    "id": "aN6SsUTz4ruxRsDOsJKehA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "IGs5egvoTCyQjZQuFoEWlA",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:cj6aSiZVRuSwq1Y4qMU5hg",
+      "@manufacturing:m4SEtxaHZLHHi_NYrA_7_A",
+      "@manufacturing:uAwNlsBqhxJlF06N1uSvlA",
+      "@manufacturing:WgrN250HenEdyFTHj8k6tQ",
+      "@manufacturing:hQR2UJWH7-MQ9Navj8AN4g"
+    ],
+    "id": "IGs5egvoTCyQjZQuFoEWlA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "2AtC7olAhzSxBwOyuG8SmA",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.ConductiveGeometry",
+    "locked": false,
+    "placed_by_user": true,
+    "manufacturing_operation": "@manufacturing:TDMTfXrfCzFW3hF33yMTuQ",
+    "id": "2AtC7olAhzSxBwOyuG8SmA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "V4IUWkUnnHn85eoO4TDDkQ",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.ConductiveGeometry",
+    "locked": false,
+    "placed_by_user": true,
+    "manufacturing_operation": "@manufacturing:r3iEMjA5yhV9oQsV4FuGUA",
+    "id": "V4IUWkUnnHn85eoO4TDDkQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "1LKy4q0SL0uBQnnJR-1LKw",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.ConductiveGeometry",
+    "locked": false,
+    "placed_by_user": true,
+    "manufacturing_operation": "@manufacturing:rgNFfy3DgGlZRAsjrnG64A",
+    "id": "1LKy4q0SL0uBQnnJR-1LKw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "e33c2Ghaku8D2bc1n4blmg",
+  "object": {
+    "__type__": "Type:pcb.project.Routing.Via",
+    "layers": [],
+    "locked": false,
+    "is_fiducial": false,
+    "tenting_front": true,
+    "tenting_back": true,
+    "keep_end_layers": true,
+    "placed_by_user": true,
+    "plated": true,
+    "copper_span": {
+      "__type__": "Type:pcb.manufacturing.CopperLayerSpan",
+      "start_layer": "front_conductor",
+      "end_layer": "back_conductor"
+    },
+    "manufacturing_operations": [
+      "@manufacturing:aB5bDEKmoOT-HBhPFQ-uNQ",
+      "@manufacturing:S4hkMUnBy-fPc3z729K07Q",
+      "@manufacturing:jXmRY4l6XIEKbeOym2rUkA",
+      "@manufacturing:jKFUPh59-ohn4V8tdkFXRQ",
+      "@manufacturing:9ONZJB-mzjZhuXrxx3QDQg"
+    ],
+    "id": "e33c2Ghaku8D2bc1n4blmg"
   }
 }
