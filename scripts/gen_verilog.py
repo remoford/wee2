@@ -7,8 +7,9 @@ Reads the live layout (designator, source address, pad -> net) and each part's
   sim/verilog/parts/<MPN>.sv     a port-only stub per part type, written only
                                  if it does not exist yet (fill in behaviour)
 
-Passives are not instantiated; a net pulled to a rail through a resistor is
-noted in a comment beside its wire. Every port is `inout wire`: set real
+Passives are not instantiated. The rails are driven (gnd = 0, vcc = 1), and
+a net pulled to a rail through a resistor gets a weak driver to that rail, so
+undriven nets settle as they do on the board. Every port is `inout wire`: set real
 directions when you write each model.
 
 Run from the project root after a build:
@@ -148,6 +149,17 @@ def main() -> None:
     for n in scalar:
         note = f"  // pull-{', pull-'.join(pulls[n])}" if n in pulls else ""
         L.append(f"  wire {ident(n)};{note}")
+    L.append("")
+    L.append("  // Rails and pull resistors.")
+    if "gnd" in nets:
+        L.append("  assign gnd = 1'b0;")
+    if "vcc" in nets:
+        L.append("  assign vcc = 1'b1;")
+    for n in sorted(pulls, key=lambda n: (re.sub(r"\[\d+\]", "", n), int((re.findall(r"\d+", n) or [0])[-1]) if "[" in n else 0)):
+        if n not in nets:
+            continue
+        val = "1'b1" if pulls[n][0].startswith("up") else "1'b0"
+        L.append(f"  assign (weak0, weak1) {ref(n)} = {val};  // pull-{', pull-'.join(pulls[n])}")
     L.append("")
     for r, mod, conns in instances:
         L.append(f"  // {r['ref']}: {r['addr']}")
