@@ -8,7 +8,8 @@ module tb_vt;
   int baud = 9622, frames = 0, fd;
   logic rx = 1;
   always @(rx) dut.J1.rxd = ~rx;     // TTL 1 = mark = line 0
-  int held = 0;
+  int held = 0, rxmax = 0;
+  always @(dut.U13.rxn[1]) if (dut.U13.rxn[1] > rxmax) rxmax = dut.U13.rxn[1];
   task automatic send(byte b);
     realtime bit_t = 1s / baud;
     if (dut.J1.pad_7 !== 1'b1) begin held++; wait (dut.J1.pad_7 === 1'b1); end
@@ -34,7 +35,7 @@ module tb_vt;
     repeat (frames * 455 * 262) @(negedge dut.P2CLK);
     repeat (2 * 455 * 262) begin @(negedge dut.P2CLK); $fwrite(fd, "%b%b\n", dut.sync_buf, dut.luma_buf); end
     $fclose(fd);
-    $display("DONE held=%0d rec=%h", held, %h %h fb0=%h %h %h %h %h %h %h %h fb1=%h %h %h", dut.U12.mem[512], dut.U12.mem[513], dut.U12.mem[514], dut.U12.mem[16384], dut.U12.mem[16384+64], dut.U12.mem[16384+128], dut.U12.mem[16384+192], dut.U12.mem[16384+256], dut.U12.mem[16384+320], dut.U12.mem[16384+384], dut.U12.mem[16384+448], dut.U12.mem[16385], dut.U12.mem[16385+64], dut.U12.mem[16385+192]);
+    $display("DONE held=%0d rxmax=%0d rec=%h %h %h", held, rxmax, dut.U12.mem[512], dut.U12.mem[513], dut.U12.mem[514]);
     $finish;
   end
 endmodule
