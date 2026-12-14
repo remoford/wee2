@@ -128,7 +128,7 @@ module SC16IS762IPW_128 (
     if (nbit % 8 == 0) begin
       if (nbit == 8) begin
         cmd = sh;
-        if (cmd[7]) begin dout = rd(cmd[2:1], cmd[6:3]); so_en = 1; end
+        if (cmd[7]) begin dout = rd(cmd[2:1], cmd[6:3]); so_en = 1; if ($test$plusargs("UARTDBG") && cmd[6:3] != 9) $display("%t uart rd a%0d -> %h", $realtime, cmd[6:3], dout); end
       end else if (cmd[7]) begin
         // a whole byte went out: consume it if it came from the RX FIFO
         if (cmd[6:3] == 0 && !lcr[cmd[2:1]][7] && rxn[cmd[2:1]] != 0)
@@ -187,6 +187,7 @@ module SC16IS762IPW_128 (
         end
         xtal(bit_clocks(ch));                           // stop bit
         push(0, ch, b);
+        if ($test$plusargs("UARTDBG")) $display("%t uart rx ch%0d %h", $realtime, ch, b);
       end
     end
   endtask
