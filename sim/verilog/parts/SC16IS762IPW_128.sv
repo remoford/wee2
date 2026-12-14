@@ -115,7 +115,7 @@ module SC16IS762IPW_128 (
     else if (lcr[ch][7] && a == 1) dlh[ch] = d;
     else if (lcr[ch] == 8'hBF && a == 2) begin efr[ch] = d; void'(flow(ch)); end
     else if (lcr[ch] == 8'hBF) ;
-    else if (tcr_on(ch) && a == 6) tcr[ch] = d;
+    else if (tcr_on(ch) && a == 6) begin tcr[ch] = d; void'(flow(ch)); end
     else if (tcr_on(ch) && a == 7) tlr[ch] = d;
     else case (a)
       0: push(1, ch, d);
