@@ -21,7 +21,7 @@ module tb_vt;
     void'($value$plusargs("FRAMES=%d", frames));
     if (frames == 0) frames = text.len() + 3;
     wait (dut.reset_n === 1'b1);
-    #(1ms);
+    #(20ms);
     foreach (text[i]) send(text[i]);
   end
   initial begin
