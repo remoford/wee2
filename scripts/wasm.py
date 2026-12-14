@@ -93,9 +93,8 @@ class Code:
     def spi_read(self, cs: str, var: str, nbits: int, mosi: int = 0, **out) -> None:
         """Clock in nbits into vars[var] (MSB first), starting right after a
         command: the first instruction waits out the 2-cycle latency."""
-        self.op({cs: 0, "mosi": mosi, **out})                    # device drives bit 0
-        self.op({cs: 0, "mosi": mosi, **out})                    # we see... next cycle
-        for i in range(nbits):
+        self.op({cs: 0, "mosi": mosi, **out})                    # device drives bit 0 now
+        for i in range(nbits):                                   # ...seen from here on
             first = i == 0
             final = i == nbits - 1
             o = {cs: 0, "mosi": mosi, **out}
