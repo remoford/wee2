@@ -1,7 +1,9 @@
 `timescale 1ns/1ps
 // Whole-board test of the ROM compiler: run sim/rom/test/count.states on
 // wee2_top and check spare[2:0] counts 0..7 with led0 toggling.
-//   iverilog -g2012 -s tb_rom -o tb_rom tb_rom.sv wee2_top.sv parts/*.sv && vvp tb_rom
+// From sim/verilog, after `python3 ../../scripts/romc.py ../rom/test/count.states -o ../rom/test/build/count`:
+//   iverilog -g2012 -s tb_rom -o tb_rom tb_rom.sv wee2_top.sv parts/*.sv
+//   vvp tb_rom +U3=../rom/test/build/count_lo.hex +U4=../rom/test/build/count_hi.hex +T_RESET_NS=500
 module tb_rom;
   wee2_top dut();
   // Rails and the board's pull resistors (wee2_top leaves them undriven).
@@ -20,9 +22,6 @@ module tb_rom;
   assign (pull0, pull1) dut.nWP = 1'b1;
   assign (pull0, pull1) dut.nOE = 1'b1;           // 595 outputs off
   assign (pull0, pull1) dut.addr = '0;            // addr_pulldown[22]
-  defparam dut.U3.INIT_FILE = "../rom/test/build/count_lo.hex";
-  defparam dut.U4.INIT_FILE = "../rom/test/build/count_hi.hex";
-  defparam dut.U9.T_RESET_NS = 500;
 
   int fails = 0, n = 0;
   logic [2:0] expect_sp;

@@ -38,7 +38,6 @@ module n_23LC1024_I_SN #(parameter string INIT_FILE = "") (
       // Verilator, which has no hierarchical defparam.
       string f = INIT_FILE, key;
       key = $sformatf("%m");
-      key = key.substr(key.len() - 1, key.len() - 1) == "" ? key : key;
       for (int i = key.len() - 1; i >= 0; i--)
         if (key[i] == ".") begin key = key.substr(i + 1, key.len() - 1); break; end
       void'($value$plusargs({key, "=%s"}, f));
