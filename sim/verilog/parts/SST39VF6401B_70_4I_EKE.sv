@@ -9,7 +9,7 @@
 //                                  50@BA   -> Block-Erase  (32 KWord, A21..A15)
 //   F0 at any address                      -> reset to read
 // Programs and erases complete instantly (no toggle-bit busy period).
-// INIT_FILE: $readmemh image, one 16-bit word per line, loaded at time 0.
+// INIT_FILE (or plusarg +<instance>=file): $readmemh image, one 16-bit word per line, loaded at time 0.
 /* verilator lint_off UNUSEDSIGNAL */
 module SST39VF6401B_70_4I_EKE #(parameter string INIT_FILE = "") (
   input  wire A0, A1, A2, A3, A4, A5, A6, A7, A8, A9, A10,
@@ -31,7 +31,17 @@ module SST39VF6401B_70_4I_EKE #(parameter string INIT_FILE = "") (
 
   initial begin
     for (int i = 0; i < (1<<22); i++) mem[i] = 16'hFFFF;
-    if (INIT_FILE != "") $readmemh(INIT_FILE, mem);
+    begin
+      // +<instance>=file (e.g. +U3=rom_lo.hex) overrides INIT_FILE; works in
+      // Verilator, which has no hierarchical defparam.
+      string f = INIT_FILE, key;
+      key = $sformatf("%m");
+      key = key.substr(key.len() - 1, key.len() - 1) == "" ? key : key;
+      for (int i = key.len() - 1; i >= 0; i--)
+        if (key[i] == ".") begin key = key.substr(i + 1, key.len() - 1); break; end
+      void'($value$plusargs({key, "=%s"}, f));
+      if (f != "") $readmemh(f, mem);
+    end
   end
 
   // Command state: 0 idle, 1 got AA, 2 got 55, 3 program armed,

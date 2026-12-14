@@ -33,7 +33,17 @@ module n_23LC1024_I_SN #(parameter string INIT_FILE = "") (
 
   initial begin
     for (int i = 0; i < 131072; i++) mem[i] = 8'h00;
-    if (INIT_FILE != "") $readmemh(INIT_FILE, mem);
+    begin
+      // +<instance>=file (e.g. +U3=rom_lo.hex) overrides INIT_FILE; works in
+      // Verilator, which has no hierarchical defparam.
+      string f = INIT_FILE, key;
+      key = $sformatf("%m");
+      key = key.substr(key.len() - 1, key.len() - 1) == "" ? key : key;
+      for (int i = key.len() - 1; i >= 0; i--)
+        if (key[i] == ".") begin key = key.substr(i + 1, key.len() - 1); break; end
+      void'($value$plusargs({key, "=%s"}, f));
+      if (f != "") $readmemh(f, mem);
+    end
   end
 
   function automatic logic [16:0] next(input logic [16:0] a);
