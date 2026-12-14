@@ -3,6 +3,7 @@
 // 9622), honouring RTS (pin 7) before each character, then after +FRAMES= frames one frame of video is dumped to +DUMP=
 // ("sync luma" per clock, for sim/rom/video_to_pgm.py). Verilator only.
 module tb_vt;
+  probe p();
   wee2_top dut();
   string text = "Hello, World!", dump = "video.txt";
   int baud = 9622, frames = 0, fd;
