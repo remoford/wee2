@@ -67,7 +67,7 @@ int main(int argc, char **argv) {
   if (w.dump) fclose(w.dump);
   printf("host got   (%zu): %s\n", w.host_rx.got.size(), w.host_rx.got.c_str());
   printf("console got(%zu): %s\n", w.usb_rx.got.size(), w.usb_rx.got.c_str());
-  printf("host unsent: %zu, frames: %ld\n", w.host_tx.q.size(), w.frames);
+  printf("host unsent: %zu, frames: %ld, luma high during sync: %ld clocks\n", w.host_tx.q.size(), w.frames, w.sync_hits);
   double t = w.cycles / (Wee2::MHZ * 1e6);
   printf("%ld clocks: machine %.3f s, wall %.2f s -> %.0f%% real time, %.2f MHz\n",
          w.cycles, t, s, 100 * t / s, w.cycles / s / 1e6);

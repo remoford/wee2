@@ -60,6 +60,10 @@ public:
   int line = LINE;
   std::vector<uint8_t> frame = std::vector<uint8_t>(LINE * LINES, 0);
   long frames = 0, cycles = 0;
+  // Luma is MISO itself (no gate): a device driving a 1 while sync is low
+  // lifts the sync tip (~0.7 V through the DAC's resistors), which a TV
+  // does not see as sync. Counted here, clock by clock.
+  long sync_hits = 0;
   FILE *dump = nullptr;           // optional: "sync luma" per clock
 
   bool in_reset() const;

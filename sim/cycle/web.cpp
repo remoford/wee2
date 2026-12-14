@@ -30,6 +30,7 @@ EMSCRIPTEN_KEEPALIVE void w2_stop() { delete w; w = nullptr; }
 // Run n machine clocks; returns the number of complete frames so far.
 EMSCRIPTEN_KEEPALIVE int w2_run(int n) { w->run(n); return (int)w->frames; }
 EMSCRIPTEN_KEEPALIVE const uint8_t *w2_frame() { return w->frame.data(); }
+EMSCRIPTEN_KEEPALIVE double w2_sync_hits() { return (double)w->sync_hits; }
 EMSCRIPTEN_KEEPALIVE int w2_line() { return w->line; }   // the frame's stride
 EMSCRIPTEN_KEEPALIVE double w2_cycles() { return (double)w->cycles; }
 // The RS-232 host on the DE-9 (port 0) and the USB console (port 1).
