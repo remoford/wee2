@@ -11,7 +11,13 @@ module tb_ps2;
   // Host receiver: sample data on each clk falling edge.
   initial forever begin
     logic [10:0] f;
-    for (int i = 0; i < 11; i++) begin @(negedge clk); if (!h_clk_lo) f[i] = data; else i = -1; end
+    realtime last = 0;
+    for (int i = 0; i < 11; i++) begin
+      @(negedge clk);
+      if (h_clk_lo) begin i = -1; continue; end             // our own inhibit
+      if (i > 0 && $realtime - last > 200us) i = 0;         // stale partial frame
+      f[i] = data; last = $realtime;
+    end
     if (f[0] !== 0 || f[10] !== 1 || f[9] !== ~^f[8:1]) begin $display("frame error %b", f); errs++; end
     got.push_back(f[8:1]);
   end
