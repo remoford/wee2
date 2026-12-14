@@ -5,8 +5,19 @@ The board as generated on the atopile-board branch (manufacturing outputs of
 JLCPCB quote, and its parts were checked against their datasheets.
 
 **Verdict: do not order this revision.** The FT2232H's default pin states
-fight the machine's own signals (section 1). The rest is fixable at order
-time, but section 1 needs a layout change.
+fight the machine's own signals (section 1). The other items are the
+placement rotations (section 2), the out-of-stock parts (section 3), the
+MD-60SM footprint (section 4) and U6's decoupling (section 4). Section 1
+needs a layout change.
+
+Everything else checked out:
+
+- every IC's pinout against its datasheet;
+- the supplies, the USB wiring, the connectors and the LEDs' polarity;
+- every passive's value;
+- the bus timing (but for the UART's tCSS);
+- the video levels;
+- a simulation of the NOR programming path (section 5a).
 
 ## 1. Blocking: the FT2232H's channel B pins are outputs by default
 
@@ -143,9 +154,66 @@ Supplies: every IC's ground pins are on `gnd` and every 3.3 V supply pin on
 VBUS through F1 to the 5 V rail, which feeds the LDO, D11 and the PS/2 jack
 (pin 4; pin 3 GND, 1 data, 5 clock).
 
-Not checked against drawings: the connectors' pad numbering (J1, CN1,
-USBC1, AV1) and the LEDs' polarity (the cathodes, pad 1, go to GND; check
-them in JLC's placement preview).
+### Connectors and LEDs (against their drawings)
+
+| part | result |
+|---|---|
+| J1 DE-9 male (CONNFLY DS1037-09MNAKT74) | correct: it faces the top edge, the wide row (1-5) is the back row, pin 1 at the east end, top-left from the front (the male, DTE, view); RXD 2, TXD 3, GND 5, RTS 7, CTS 8 |
+| AV1 RCA (AV-5) | correct: the drawing puts the outer conductor's tab at the front and the centre pin 3.9 mm behind; pad 1 (front) is GND, pad 2 is `video_out` |
+| CN1 Mini-DIN-6 (CUI MD-60SM) | **footprint mixes two versions.** CUI changed the part in 2022 ("Date Codes prior to / after 03/03/2022"). The footprint's side and centre ground pads are the new slots (0.9 × 1.6 mm at 13.5 mm; 0.7 × 1.6 mm), but its four outer signal pins are at the old spacing, 6.50 mm, where the new part's are at **6.8 mm**: 0.15 mm off per side, in 0.914 mm holes. A pin around 0.4 mm thick may still enter, but only just. Fix the footprint to 6.8 mm |
+| D1-D9 LEDs (Kingbright APT1608SURCK) | correct: the symbol puts the cathode (bar) at pin 1; pad 1 goes to GND, pad 2 through 1 kΩ to the register output |
+| USBC1 (HRO TYPE-C-31-M-12) | pins by name: D+ A6/B6, D- A7/B7, CC 5.1 kΩ, VBUS, GND, as USB-C wants. The pad geometry against HRO's drawing was not checked (image-only datasheet) |
+
+### Passives, decoupling and layers
+
+Every passive was checked against the net it sits on. The values fit:
+
+- **Pull-ups and pull-downs** set the run-mode levels: NOR OE# low, WE# high, PROG high, MR high, the clock switch off, the chip selects high.
+- **AP2112K:** 10 + 4.7 µF in and out.
+- **FT2232H:** VCORE, VPHY and VPLL with 4.7 µF + 100 nF each.
+- **MAX3232:** 100 nF pumps (right for 3.3 V).
+- **Crystal:** 30 pF loads.
+- **REF:** 12 kΩ 1%.
+- **USB-C CC:** 5.1 kΩ.
+- **LEDs:** 1 kΩ (about 1.3 mA).
+- **Video:** 240/560 Ω.
+- **Channel A:** CTS# (pin 19) pulled down by R62, so the console's flow control is always granted.
+
+31 100 nF capacitors serve about 31 supply pins; most within about 4 mm.
+**U6 (the second '16374) has none near:** its supply pins are 12-18 mm
+from the nearest capacitor (U5's pin 18, 12.9 mm). The inner layers are
+GND and 3.3 V pours mixed with signal traces (83 and 170 filled regions),
+not solid planes, so add two 100 nF capacitors beside U6 (and one at U5
+pin 18).
+
+### Timing (datasheet figures; 7.16 MHz, 139.7 ns a clock)
+
+| path | needs | has | |
+|---|---|---|---|
+| register → NOR → register | 4.5 ns ('16374 CLK→Q, 3.3 V) + 70 ns (NOR tAA) + 1.9 ns (tsu) = 76 ns | 139.7 ns | ok (63 ns spare) |
+| 23LC1024: tCSS / tCSH / tCSD / tHI, tLO / tSU | 25 / 50 / 25 / 25 / 10 ns | 70 / 70 / 140 / 70 / about 65 ns | ok |
+| 23LC1024: tV (output valid after SCK low), then the register samples | 25 ns | about 110 ns left | ok |
+| W25Q128JV: tSLCH / tCLQV / tSHSL (read, write) / fR (03h) | 3 / 6 / 10, 50 ns / 50 MHz | 70 / 140 / 140 ns / 7.16 MHz | ok |
+| SC16IS762: tCSS | 100 ns | about 70 ns | **short** (section 5) |
+| SC16IS762: tCSW (CS high) | 200 ns | 2 clocks if software keeps it | software |
+| '16374 hold (1.9 ns) against the NOR's tOH (0 ns min) | | | formally unmet at the fastest corner; in practice the NOR's outputs don't move for many ns after an address change |
+
+### Video, power, mechanical
+
+- **Video DAC** (240 Ω luma, 560 Ω sync, 75 Ω load): sync tip 0 V, black
+  0.306 V (NTSC blanking 0.286 V), white 1.02 V. Correct.
+- **3.3 V load**, from the datasheets:
+  - FT2232H about 70 mA (core) + 30-60 mA (PHY),
+  - the NORs up to 18 mA each (read, 5 MHz),
+  - the rest about 35 mA.
+
+  That's roughly **170-215 mA**. The AP2112K is rated 600 mA. Heat is the
+  limit: (5.0-5.25 V - 3.3 V) × 0.2 A is 0.34-0.39 W, which at 184 °C/W
+  (SOT25) is **+63 to +72 °C** above ambient. That's fine on a bench, warm in
+  a closed case. A keyboard adds up to about 100 mA on 5 V; the USB total
+  stays under the 0.5 A polyfuse.
+- **The design-rule "body overhangs"** are the four connectors, matched by
+  position: AV1 10.8 mm, J1 7.6 mm, CN1 1.5 mm, USBC1 1.3 mm. Intended.
 
 ## 5. Other findings
 
@@ -168,6 +236,38 @@ them in JLC's placement preview).
   differential).
 - **No programming tool exists yet:** the boards arrive with blank NORs and a
   blank SPI flash.
+
+## 5a. The programming path, simulated
+
+`sim/verilog/tb_prog.sv` (`make test`) drives the nets the FT2232H's channel
+B will drive in programming mode, forced (the FT2232H model is a stub), and
+writes both NORs through the real netlist:
+
+- PROG low (oscillator off, control byte off);
+- an address loaded through the state register (the '595s put it on the
+  data bus, a register clock step latches it, bus line 16 comes from MISO,
+  standing in for R1);
+- the word put on the data bus by the '595s, then WE# pulsed;
+- Microchip's Word-Program sequence, for 8 words at bus addresses including
+  000000, 3FFFFF, 155555 and 2AAAAA.
+
+**PASS:** both NORs hold every word. Broken on purpose (wrong unlock data;
+the '595 shift order reversed) it fails all 16 checks.
+
+Found on the way:
+
+- **The NOR model was wrong:** it unlocked at 5555H/2AAAH on A15-A0 (the old
+  SST convention). The SST39VF6401B uses **555H/2AAH on A10-A0** (Table 6:
+  "Address format A10-A0 (Hex). Addresses A11-A21 can be VIL or VIH").
+  Fixed in `sim/verilog/parts/SST39VF6401B_70_4I_EKE.sv`.
+- **Both NORs share WE#, CE# (grounded) and every address line, each in its
+  own order,** so every command cycle must give both chips the command
+  address at once. It works for 555H and 2AAH: the six lines the chips'
+  A10-A0 share happen to want the same values. It fails for other addresses
+  (554H conflicts on bus line 16). Any change to the bus permutation must
+  keep 555H and 2AAH common to both chips; `gen_prog_test.py` checks this.
+  One of the shared lines (bus line 16) is the one loaded from MISO through
+  R1, so the unlock depends on the `a21_set` path. Keep it, switched (section 1).
 
 ## 6. JLCPCB order settings (as worked through)
 

@@ -81,14 +81,21 @@ $(B)/ref/tb_ps2/Vtb_ps2: $(V)/tb_ps2.sv $(V)/ps2_keyboard.sv $(PARTS)
 $(B)/ref/tb_rom/Vtb_rom: $(V)/tb_rom.sv $(V)/wee2_top.sv $(PARTS)
 $(B)/ref/tb_video/Vtb_video: $(V)/tb_video.sv $(V)/wee2_top.sv $(V)/ps2_keyboard.sv $(PARTS)
 $(B)/ref/tb_vt/Vtb_vt: $(V)/tb_vt.sv $(V)/wee2_top.sv $(V)/ps2_keyboard.sv $(PARTS)
+# The programming path (FT2232H MPSSE emulated): sim/prog/gen_prog_test.py.
+$(B)/tb_prog_ops.svh: sim/prog/gen_prog_test.py scripts/romc.py $(V)/wee2_top.sv
+	$(PYTHON) sim/prog/gen_prog_test.py
+$(B)/ref/tb_prog/Vtb_prog: $(V)/tb_prog.sv $(V)/wee2_top.sv $(PARTS) $(B)/tb_prog_ops.svh
+	mkdir -p $(dir $@)
+	verilator $(VFLAGS) -I$(B) -Mdir $(dir $@) --top tb_prog $(filter %.sv,$^) >$@.log 2>&1 || (tail -20 $@.log; false)
 $(B)/ref/%:
 	mkdir -p $(dir $@)
 	verilator $(VFLAGS) -Mdir $(dir $@) --top $(notdir $(patsubst %/,%,$(dir $@))) $^ >$@.log 2>&1 || (tail -20 $@.log; false)
-test-parts: $(foreach t,$(REF_TBS),$(B)/ref/$(t)/V$(t)) $(T_OUT)/count_lo.hex
+test-parts: $(foreach t,$(REF_TBS),$(B)/ref/$(t)/V$(t)) $(T_OUT)/count_lo.hex $(B)/ref/tb_prog/Vtb_prog
 	$(B)/ref/tb_smoke/Vtb_smoke | grep -q PASS && echo "tb_smoke: PASS"
 	$(B)/ref/tb_uart/Vtb_uart | grep -q PASS && echo "tb_uart: PASS"
 	$(B)/ref/tb_ps2/Vtb_ps2 | grep PASS
 	$(B)/ref/tb_rom/Vtb_rom +U3=$(T_OUT)/count_lo.hex +U4=$(T_OUT)/count_hi.hex +T_RESET_NS=500 | grep PASS
+	$(B)/ref/tb_prog/Vtb_prog +T_RESET_NS=1000 | grep PASS
 
 # wee2sim against the reference: the same scanout frame, byte for byte, and
 # the echo test.

@@ -2,9 +2,11 @@
 // SST39VF6401B 4M x16 parallel NOR flash (Microchip DS S71288).
 // Read: DQ driven when CE#=OE#=0, WE#=1. Zero-delay (TAA 70 ns is not modelled;
 // keep the bus cycle >= 70 ns in your timing checks).
-// Write: SST command sequences on WE# rising edge (CE#=0), word addresses:
-//   AA@5555, 55@2AAA, A0@5555, data@addr  -> Word-Program (bits only 1->0)
-//   AA,55,80@5555, AA,55, then 10@5555    -> Chip-Erase
+// Write: SST command sequences on WE# rising edge (CE#=0). Command addresses
+// are A10-A0 only (Microchip DS S71288 Table 6: "Address format A10-A0 (Hex).
+// Addresses A11-A21 can be VIL or VIH, but no other value"):
+//   AA@555, 55@2AA, A0@555, data@addr  -> Word-Program (bits only 1->0)
+//   AA,55,80@555, AA,55, then 10@555    -> Chip-Erase
 //                                  30@SA   -> Sector-Erase (2 KWord, A21..A11)
 //                                  50@BA   -> Block-Erase  (32 KWord, A21..A15)
 //   F0 at any address                      -> reset to read
@@ -73,20 +75,20 @@ module SST39VF6401B_70_4I_EKE #(parameter string INIT_FILE = "") (
   // Command state: 0 idle, 1 got AA, 2 got 55, 3 program armed,
   // 4 got 80, 5 got 80+AA, 6 got 80+AA+55 (erase select)
   int st = 0;
-  wire [15:0] lo = a[15:0];
+  wire [10:0] lo = a[10:0];          // command addresses: A10-A0
   always @(posedge nWE or negedge nRST) if (!nRST) st <= 0;
   else if (!nCE) begin
     if (din[7:0] == 8'hF0) st <= 0;
     else case (st)
-      0: st <= (lo == 16'h5555 && din[7:0] == 8'hAA) ? 1 : 0;
-      1: st <= (lo == 16'h2AAA && din[7:0] == 8'h55) ? 2 : 0;
-      2: st <= (lo == 16'h5555 && din[7:0] == 8'hA0) ? 3 :
-               (lo == 16'h5555 && din[7:0] == 8'h80) ? 4 : 0;
+      0: st <= (lo == 11'h555 && din[7:0] == 8'hAA) ? 1 : 0;
+      1: st <= (lo == 11'h2AA && din[7:0] == 8'h55) ? 2 : 0;
+      2: st <= (lo == 11'h555 && din[7:0] == 8'hA0) ? 3 :
+               (lo == 11'h555 && din[7:0] == 8'h80) ? 4 : 0;
       3: begin mem[a] <= mem[a] & din; st <= 0; end
-      4: st <= (lo == 16'h5555 && din[7:0] == 8'hAA) ? 5 : 0;
-      5: st <= (lo == 16'h2AAA && din[7:0] == 8'h55) ? 6 : 0;
+      4: st <= (lo == 11'h555 && din[7:0] == 8'hAA) ? 5 : 0;
+      5: st <= (lo == 11'h2AA && din[7:0] == 8'h55) ? 6 : 0;
       6: begin
-           if (lo == 16'h5555 && din[7:0] == 8'h10)
+           if (lo == 11'h555 && din[7:0] == 8'h10)
              for (int i = 0; i < (1<<22); i++) mem[i] <= 16'hFFFF;
            else if (din[7:0] == 8'h30)
              for (int i = 0; i < 2048; i++) mem[{a[21:11], 11'(i)}] <= 16'hFFFF;
