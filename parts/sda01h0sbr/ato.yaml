@@ -1,0 +1,9 @@
+requires-atopile: "^0.16.0"
+
+paths:
+  src: ./
+  layout: ./
+
+builds:
+  part:
+    entry: C_K_SDA01H0SBR.ato:C_K_SDA01H0SBR

@@ -1,0 +1,105 @@
+.ELEC: @STD::Import {
+    .org     &= "atopile"
+    .project &= "electronics"
+}
+
+.PARTS := .ELEC::PARTS
+
+.Diodes_Incorporated_AP2112K_3_3TRG1: @type {
+    /// -40℃~+85℃@(Ta) 1 250mV@(600mA) 3.3V 50uVrms 55uA 600mA 65dB@(1kHz) 6V Fixed Over Current Protection、Thermal Shutdown、Enable control Positive SOT-25-5 Voltage Regulators - Linear, Low Drop Out (LDO) Regulators ROHS
+
+    # This trait marks this file as auto-generated
+    # If you want to manually change it, remove the trait
+    # Local copy of easyeda:C51118 with a simple SOT-23-5 body 3D model added.
+    ._footprint: ELEC::Footprint {
+        @getTrait(., PARTS::is_footprint).file &= "part/Diodes_Incorporated_AP2112K_3_3TRG1.pcb.hl"
+    }
+    ._model_0:   ELEC::Model3D {
+        @getTrait(., PARTS::is_3d_model).step &= "part/Diodes_Incorporated_AP2112K_3_3TRG1.pcb.hl/assets/3d_models/body/body.3dmodel.step"
+        @getTrait(., PARTS::is_3d_model).glb &= "part/Diodes_Incorporated_AP2112K_3_3TRG1.pcb.hl/assets/3d_models/body/body.3dmodel.glb"
+    }
+    @trait(_, ._footprint): PARTS::has_3d_model {
+        .models :=: [@getTrait(_model_0, PARTS::is_3d_model)]
+    }
+    ._symbol:    ELEC::Symbol {
+        @getTrait(., PARTS::is_symbol).file &= "part/Diodes_Incorporated_AP2112K_3_3TRG1.sch.hl"
+    }
+    ._datasheet: ELEC::Datasheet {
+        @getTrait(., PARTS::is_datasheet).file &= "Diodes_Incorporated_AP2112K_3_3TRG1.datasheet.pdf"
+    }
+
+    @trait(_): PARTS::is_atomic_part {
+        .manufacturer &= "Diodes Incorporated"
+        .partnumber   &= "AP2112K-3.3TRG1"
+        .footprint_ref :=: @getTrait(_footprint, PARTS::is_footprint)
+        .symbol_ref    :=: @getTrait(_symbol, PARTS::is_symbol)
+        .datasheet_ref :=: @getTrait(_datasheet, PARTS::is_datasheet)
+    }
+    @trait(_): PARTS::has_part_picked {
+        .supplier_id     &= "lcsc"
+        .supplier_partno &= "C51118"
+        .manufacturer    &= "Diodes Incorporated"
+        .partno          &= "AP2112K-3.3TRG1"
+    }
+    @trait(_): PARTS::has_designator_prefix { .prefix &= "U" }
+    @trait(_): PARTS::has_package { .name &= "SOT-25-5" }
+    @trait(_): PARTS::has_tags {
+        .tags &= "Power Management (PMIC),Voltage Regulators - Linear, Low Drop Out (LDO) Regulators"
+    }
+
+    .EN:   ELEC::Interfaces::Electrical
+    .'3':  ELEC::Interfaces::Electrical {
+        @trait(_): ELEC::PARTS::is_lead {
+            @trait(_): ELEC::PARTS::can_attach_to_pad_by_name {
+                .regex          &= "\A(?:3)\Z"
+                .case_sensitive &= true
+                .by_number      &= true
+            }
+        }
+        . ~ EN
+    }
+    .GND:  ELEC::Interfaces::Electrical
+    .'2':  ELEC::Interfaces::Electrical {
+        @trait(_): ELEC::PARTS::is_lead {
+            @trait(_): ELEC::PARTS::can_attach_to_pad_by_name {
+                .regex          &= "\A(?:2)\Z"
+                .case_sensitive &= true
+                .by_number      &= true
+            }
+        }
+        . ~ GND
+    }
+    .NC:   ELEC::Interfaces::Electrical
+    .'4':  ELEC::Interfaces::Electrical {
+        @trait(_): ELEC::PARTS::is_lead {
+            @trait(_): ELEC::PARTS::can_attach_to_pad_by_name {
+                .regex          &= "\A(?:4)\Z"
+                .case_sensitive &= true
+                .by_number      &= true
+            }
+        }
+        . ~ NC
+    }
+    .VIN:  ELEC::Interfaces::Electrical
+    .'1':  ELEC::Interfaces::Electrical {
+        @trait(_): ELEC::PARTS::is_lead {
+            @trait(_): ELEC::PARTS::can_attach_to_pad_by_name {
+                .regex          &= "\A(?:1)\Z"
+                .case_sensitive &= true
+                .by_number      &= true
+            }
+        }
+        . ~ VIN
+    }
+    .VOUT: ELEC::Interfaces::Electrical
+    .'5':  ELEC::Interfaces::Electrical {
+        @trait(_): ELEC::PARTS::is_lead {
+            @trait(_): ELEC::PARTS::can_attach_to_pad_by_name {
+                .regex          &= "\A(?:5)\Z"
+                .case_sensitive &= true
+                .by_number      &= true
+            }
+        }
+        . ~ VOUT
+    }
+}

@@ -3,7 +3,7 @@
   "schema_version": 0,
   "layer": "electrical",
   "created_at": "2026-12-13T11:56:46Z",
-  "high_water_mark": "2026-12-14T06:44:26Z",
+  "high_water_mark": "2026-12-14T06:46:34Z",
   "dirty": false,
   "record_count_total": 171,
   "record_count_live": 171
@@ -8730,6 +8730,37 @@
   "__type__": "Type:ll.Op",
   "op": "create",
   "timestamp": "1970-01-01T00:00:00Z",
+  "id": "ds7GH7WkRAKyfalsTSULYw",
+  "object": {
+    "__type__": "Type:pcb.electrical.NetRule",
+    "name": "clk_fast_sel",
+    "id": "ds7GH7WkRAKyfalsTSULYw",
+    "members": [
+      "@manufacturing:0P9bPBHfFes83jSaO0x0Jg",
+      "@manufacturing:6qWz9S_0k-BLJMoaoZ_2SQ",
+      "@manufacturing:uj8Zi3VtUgDJKE6qlQn68A",
+      "@manufacturing:ZPMVl7PoJ9NT6gGk3qY6hw",
+      "@manufacturing:bpjXeNgmDhopmWxKZVDFAw",
+      "@manufacturing:j84SRy7d0WoDrUPa-1SXBA",
+      "@manufacturing:cZL0qJMPIVR9SAEjOjGTgg",
+      "@manufacturing:Eh0hr5Ve8ED6AvEjBl4RlA",
+      "@manufacturing:UZpzNstPlJ7-utERseHn8A",
+      "@manufacturing:KPCPEKwmpTVDd3o73CW6cg",
+      "@manufacturing:yJEimc4ca7wClEysgGAFXA",
+      "@manufacturing:EQXE-IsIx8QBV2MgFod4bA",
+      "@manufacturing:Wrge8f4GGfsROaYjUtFCMw",
+      "@manufacturing:jzEcTV3wdOEgnP3nxy_qqg",
+      "@manufacturing:R2TKTMJOLRGRdlO63-u8jQ",
+      "@manufacturing:LaDBfUoSdEUx7X5p2HXN0A",
+      "@manufacturing:HRlFzBEEfe7-TNP0pAC1sw",
+      "@manufacturing:ydSeSSBHmfS2PvDt4ZqBzQ"
+    ],
+    "is_no_net": false
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
   "id": "SpwCGtXsRt-i_nAB4hD0zQ",
   "object": {
     "__type__": "Type:pcb.electrical.NetRule",
@@ -10412,37 +10443,6 @@
       "@manufacturing:o15zNDKrAionU6WrFmBnig",
       "@manufacturing:Z9FKTmY86hcFc81YNbnNhA",
       "@manufacturing:5QkKwRvcWqK5qZLO_0KcVQ"
-    ],
-    "is_no_net": false
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "ds7GH7WkRAKyfalsTSULYw",
-  "object": {
-    "__type__": "Type:pcb.electrical.NetRule",
-    "name": "clk_fast_sel",
-    "id": "ds7GH7WkRAKyfalsTSULYw",
-    "members": [
-      "@manufacturing:0P9bPBHfFes83jSaO0x0Jg",
-      "@manufacturing:6qWz9S_0k-BLJMoaoZ_2SQ",
-      "@manufacturing:uj8Zi3VtUgDJKE6qlQn68A",
-      "@manufacturing:ZPMVl7PoJ9NT6gGk3qY6hw",
-      "@manufacturing:bpjXeNgmDhopmWxKZVDFAw",
-      "@manufacturing:j84SRy7d0WoDrUPa-1SXBA",
-      "@manufacturing:cZL0qJMPIVR9SAEjOjGTgg",
-      "@manufacturing:Eh0hr5Ve8ED6AvEjBl4RlA",
-      "@manufacturing:UZpzNstPlJ7-utERseHn8A",
-      "@manufacturing:KPCPEKwmpTVDd3o73CW6cg",
-      "@manufacturing:yJEimc4ca7wClEysgGAFXA",
-      "@manufacturing:EQXE-IsIx8QBV2MgFod4bA",
-      "@manufacturing:Wrge8f4GGfsROaYjUtFCMw",
-      "@manufacturing:jzEcTV3wdOEgnP3nxy_qqg",
-      "@manufacturing:R2TKTMJOLRGRdlO63-u8jQ",
-      "@manufacturing:LaDBfUoSdEUx7X5p2HXN0A",
-      "@manufacturing:HRlFzBEEfe7-TNP0pAC1sw",
-      "@manufacturing:ydSeSSBHmfS2PvDt4ZqBzQ"
     ],
     "is_no_net": false
   }

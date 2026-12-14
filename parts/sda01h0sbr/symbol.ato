@@ -1,0 +1,8 @@
+.ELEC: @STD::Import {
+    .org     &= "atopile"
+    .project &= "electronics"
+}
+
+.Symbol: @type {
+    @trait(_): ELEC::PARTS::is_symbol { .file &= "part/C_K_SDA01H0SBR.sch.hl" }
+}

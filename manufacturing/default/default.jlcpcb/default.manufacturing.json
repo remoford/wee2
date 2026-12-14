@@ -1458,14 +1458,6 @@
       "against": "the design's layout rules",
       "failures": [
         {
-          "label": "Body clearance",
-          "value": "Body clearance: SW1 has no 3D model, so its body's clearance is not checked. Add a 3D model to the part; or, if it is only board copper (a solder jumper, net tie, test pad or fiducial), mark it `@trait(_): ELEC::PARTS::has_part_removed`, which also leaves it out of the BOM and pick-and-place."
-        },
-        {
-          "label": "Body clearance",
-          "value": "Body clearance: U20 has no 3D model, so its body's clearance is not checked. Add a 3D model to the part; or, if it is only board copper (a solder jumper, net tie, test pad or fiducial), mark it `@trait(_): ELEC::PARTS::has_part_removed`, which also leaves it out of the BOM and pick-and-place."
-        },
-        {
           "label": "Body overhang",
           "value": "1.298 mm",
           "where": "x 25.5431 y 34.1492 mm",
@@ -2376,7 +2368,7 @@
       "key": "design",
       "label": "Design rules",
       "ok": false,
-      "result": "3 unresolved"
+      "result": "1 unresolved"
     },
     {
       "against": "the board's physical rules",
@@ -2400,7 +2392,7 @@
       "result": "155 placed, all in the BOM"
     }
   ],
-  "commit": "36d9325e32ba0f04840991c0770f85f4dd29bb45",
+  "commit": "59ecdff9599e740735ec7d775915f69c5ef127b1",
   "fabrication_notes": {
     "board": {
       "bottom_mask_color": {
@@ -3071,15 +3063,19 @@
     "layouts/default/default.pcb.hl/assets/3d_models/STMicroelectronics_USBLC6_2SC6/STMicroelectronics_USBLC6_2SC6.3dmodel.step": "7f1bc12013e126cbf4832edfca77020fb6dbefa75ea3b4528378ec39327f29f2",
     "layouts/default/default.pcb.hl/assets/3d_models/Winbond_Elec_W25Q128JVSIQ/Winbond_Elec_W25Q128JVSIQ.3dmodel.glb": "ae7857691078f7e146728696af2e59496c80973928f63eec75988c5f0c6ba27e",
     "layouts/default/default.pcb.hl/assets/3d_models/Winbond_Elec_W25Q128JVSIQ/Winbond_Elec_W25Q128JVSIQ.3dmodel.step": "d1ca35ef058352dba7ab114357f2f1dc78135d73d565362495854daa4fa3a7f7",
-    "layouts/default/default.pcb.hl/atopile_decorators.ato.json": "eff703e36ec225f12bff81928d085f5d027bb8c0d16af3a2fb5bde264569380b",
+    "layouts/default/default.pcb.hl/assets/3d_models/b3_11baaf6d29e27abccf651f4c45ed311a9ea38910bd3fc08d8ee8bb43e13fc494/body.3dmodel.glb": "05b2ffef1046867f5d4153056deb735cf2cfed5d83207ff99489c60ee9919f1a",
+    "layouts/default/default.pcb.hl/assets/3d_models/b3_11baaf6d29e27abccf651f4c45ed311a9ea38910bd3fc08d8ee8bb43e13fc494/body.3dmodel.step": "9cea48c0a949dde362c7d987dfcaaa26de2620752492aff996ff74ff265e5c31",
+    "layouts/default/default.pcb.hl/assets/3d_models/body/body.3dmodel.glb": "64184a884f73d8a0de411d372ccb0dc7a029479677eefe0026e201f73c7a1b34",
+    "layouts/default/default.pcb.hl/assets/3d_models/body/body.3dmodel.step": "5f8df981ef4b0d95caed3055431a26c5680dfaf098cc3ea0544299cf8fc615b9",
+    "layouts/default/default.pcb.hl/atopile_decorators.ato.json": "eb4e50ce845ec9dfbb81705416dca3dde5753bb0d686391cc2780982e29130cb",
     "layouts/default/default.pcb.hl/cadence_decorators.ato.json": "c6a0db6356e0c5ce46732209d42ed7b2e5f049d6594a20494e00b7c976a5ba1e",
     "layouts/default/default.pcb.hl/easyeda_decorators.ato.json": "b01d0b02b4dff1a458a742491b7f87c0f1f77c38fbb32ccaaa3bee42ec238acf",
-    "layouts/default/default.pcb.hl/electrical.ato.json": "d884c0ecb0665c7da7ea278fe2e69283e07f6f8ea73a62f56ed79a3c5c7171aa",
+    "layouts/default/default.pcb.hl/electrical.ato.json": "78e1103c1376c66336a04657a58719e9f32423a3c7cf98e31420af7a1d7bf55b",
     "layouts/default/default.pcb.hl/kicad_decorators.ato.json": "14d29a45345df54ef255a11d4c71f9fe50ab0103de0334cbb627bc9196d015b0",
     "layouts/default/default.pcb.hl/layout_rules.ato.json": "bc3d3769de2d4b70087e4b30c6f24f38fc0f2d5b90898bb9fb4163ae9066ac7d",
-    "layouts/default/default.pcb.hl/manufacturing.ato.json": "a34a4a2fb6884fbd51fd18abcd0f57f70bc60aae6dcf666edd939b4b33f563a9",
-    "layouts/default/default.pcb.hl/project.ato.json": "c4309ac699bd9995b8876ac3e9f0331c07a0d062d9a62885780d55a41c2c0ef0",
-    "layouts/default/default.pcb.hl/shape.ato.json": "cb8d0b4c1e31091ffb82efec3fea5140966807d57e291bc0916d8032dcb8c6b0",
+    "layouts/default/default.pcb.hl/manufacturing.ato.json": "f52c3f61860a0bad33b7c5631332918d805e8334fa24561c29d41ae7d137ec45",
+    "layouts/default/default.pcb.hl/project.ato.json": "16e2a11f5017fc94de8a5149ac3adb4390effc68d0f932b8a21495f91abfba73",
+    "layouts/default/default.pcb.hl/shape.ato.json": "3083448074d9136d6cac78880b21c3d1317736c219ee209d372a57749c6fe902",
     "plans/nor-state-machine-computer.html": "e4cdb4e0b32db1876715eff494288efa815738606f7e9d81b720b29bd410bd2a",
     "repo.ato.yaml": "770adb31abf10dab72304912b57233913dcc0cbc5dda442335867c2bdbc8c859",
     "scripts/gen_core.py": "092994fed1b120c72a402772365938a9f3632faf6b2cb6a966239a6de5f99905",
@@ -3088,13 +3084,13 @@
     "scripts/layout/gen_permutation.py": "60b2c885d3cfcd0dc2e36851dda55ab539ebe1cf1dc2e16b5762e658971a3acb",
     "scripts/layout/place_anchors.py": "7e82a2d5b7b3c4b6003d095ec9b3fc9878ef92ddf9f8ce5965d31cc42466f82c",
     "scripts/layout/place_passives.py": "fafa59b1abe1ebb0dfd2bf6d76840f204e43de293bca8575c0fbf13fe22313f4",
-    "src/main.ato": "0d3d406df7af1ce075f60942b0ec38f6b588674bc8309378651ff4ec52a3c1c6",
-    "src/modules/clock.ato": "bdfad740a56b9ac00970026f4ead15956ae018618b5d68d7a0079583904c71ab",
+    "src/main.ato": "1eb1ae657db0cb8601d7ff2af67e8c230223d576bc9ab9ebe372885fda7b5cee",
+    "src/modules/clock.ato": "8729008305455faea34d92f9e216661fa735c717aa5f97b60ca7c0b16173c0ec",
     "src/modules/core.ato": "c21c3c8fedb45497e0c8aa631e6b9e692ffa75b36f989b4fd306aec06076a313",
     "src/modules/peripherals.ato": "2edba6ee253c4d382f5778757eabe12076e52819d44ab50b1b92841f571239a9",
     "src/modules/programmer.ato": "fc3b843246165b3d17f1e6692cf8f1e89cd97da6b5598c57d2fd431f9e40774e",
     "src/modules/ps2_video.ato": "26d83883d0a95821834de8d55af902120dd94e468155f63a8d0c57cec352eca3",
-    "src/modules/usb_power.ato": "f40b0cb3bdf10485ff32ddc50feec4b5d25ba8d258fd3faf3cfaa4458ac6bf8c"
+    "src/modules/usb_power.ato": "b8de88f2dcad02e8f2ddf9c78e7e41b1f86ae438f46c9d14a51915732f4ae54b"
   },
   "stackup": {
     "layers": [

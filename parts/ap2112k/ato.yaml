@@ -1,0 +1,9 @@
+requires-atopile: "^0.16.0"
+
+paths:
+  src: ./
+  layout: ./
+
+builds:
+  part:
+    entry: Diodes_Incorporated_AP2112K_3_3TRG1.ato:Diodes_Incorporated_AP2112K_3_3TRG1

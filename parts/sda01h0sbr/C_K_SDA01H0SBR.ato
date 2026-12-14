@@ -1,0 +1,75 @@
+.ELEC: @STD::Import {
+    .org     &= "atopile"
+    .project &= "electronics"
+}
+
+.ASSET_jlc_datasheet_9ebbf820ab53955a19e9673ad1a34902: @STD::Import {
+    .org     &= "jlc"
+    .project &= "datasheet-9ebbf820ab53955a19e9673ad1a34902"
+    .version &= "0.1.0"
+}
+
+.SYMBOL: @STD::Import { .uri &= "./symbol.ato" }
+
+.PARTS := .ELEC::PARTS
+
+.C_K_SDA01H0SBR: @type {
+    /// -40℃~+85℃ 1 24V 25mA Black SPST Slide, Recessed SMD DIP Switches ROHS
+
+    # This trait marks this file as auto-generated
+    # If you want to manually change it, remove the trait
+    # Local copy of easyeda:C221943 with a simple body 3D model added.
+
+    ._datasheet: ASSET_jlc_datasheet_9ebbf820ab53955a19e9673ad1a34902::Datasheet_9ebbf820ab53955a19e9673ad1a34902
+    ._footprint: ELEC::Footprint {
+        @getTrait(., PARTS::is_footprint).file &= "part/C_K_SDA01H0SBR.pcb.hl"
+    }
+    ._model_0: ELEC::Model3D {
+        @getTrait(., PARTS::is_3d_model).step &= "part/C_K_SDA01H0SBR.pcb.hl/assets/3d_models/body/body.3dmodel.step"
+        @getTrait(., PARTS::is_3d_model).glb &= "part/C_K_SDA01H0SBR.pcb.hl/assets/3d_models/body/body.3dmodel.glb"
+    }
+    @trait(_, ._footprint): PARTS::has_3d_model {
+        .models :=: [@getTrait(_model_0, PARTS::is_3d_model)]
+    }
+    ._symbol: SYMBOL::Symbol
+    @trait(_):              PARTS::is_atomic_part {
+        .manufacturer &= "C&K"
+        .partnumber   &= "SDA01H0SBR"
+        .footprint_ref :=: @getTrait(_footprint, PARTS::is_footprint)
+        .symbol_ref    :=: @getTrait(_symbol, PARTS::is_symbol)
+        .datasheet_ref :=: @getTrait(_datasheet, PARTS::is_datasheet)
+    }
+    @trait(_):              PARTS::has_part_picked {
+        .catalog_provider              &= "lcsc"
+        .catalog_part_number           &= "C221943"
+        .catalog_part_number_secondary &= ""
+        .manufacturer                  &= "C&K"
+        .partno                        &= "SDA01H0SBR"
+    }
+    @trait(_): PARTS::has_designator_prefix { .prefix &= "SW" }
+    @trait(_): PARTS::has_package { .name &= "SMD" }
+    @trait(_): PARTS::has_tags { .tags &= "Switches,DIP Switches" }
+
+    .A1:  ELEC::Interfaces::Electrical
+    .'1': ELEC::Interfaces::Electrical {
+        @trait(_): ELEC::PARTS::is_lead {
+            @trait(_): ELEC::PARTS::can_attach_to_pad_by_name {
+                .regex          &= "\A(?:1)\Z"
+                .case_sensitive &= true
+                .by_number      &= true
+            }
+        }
+        . ~ A1
+    }
+    .A2:  ELEC::Interfaces::Electrical
+    .'2': ELEC::Interfaces::Electrical {
+        @trait(_): ELEC::PARTS::is_lead {
+            @trait(_): ELEC::PARTS::can_attach_to_pad_by_name {
+                .regex          &= "\A(?:2)\Z"
+                .case_sensitive &= true
+                .by_number      &= true
+            }
+        }
+        . ~ A2
+    }
+}
