@@ -32,11 +32,7 @@
 }
 
 # Diodes AP2112K-3.3TRG1, 600 mA LDO (SOT-23-5)
-.LDO: @STD::Import {
-    .org     &= "jlc"
-    .project &= "C51118"
-    .version &= "0.1.0"
-}
+.LDO: @STD::Import { .uri &= "../../parts/ap2112k/Diodes_Incorporated_AP2112K_3_3TRG1.ato" }
 
 # YXC X322512MSB4SI, 12 MHz 20 pF crystal (3225)
 .XTAL: @STD::Import {

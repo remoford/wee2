@@ -71,6 +71,13 @@
     .rail_5v: ELEC::V2::ElectricPowerBus { .voltage &= 5V +/- 10% }
     .rail_3v3: ELEC::V2::ElectricPowerBus { .voltage &= 3.3V +/- 5% }
 
+    # Operating environment: indoor desk use (IEC 60721-3-3 3K3, 5-40 degC),
+    # bare board in still air, lying flat.
+    .environment: ELEC::V2::Environments::IEC_60721_3_3_3K3
+    .environment.air.airflow     &= ELEC::PCB::Placement::Airflow.STILL
+    .environment.air.enclosure   &= ELEC::PCB::Placement::Enclosure.OPEN
+    .environment.air.orientation &= ELEC::PCB::Placement::Orientation.HORIZONTAL
+
     .usb_power:   USB::UsbPower
     .core:        CORE::Core
     .clock:       CLOCK::Clock

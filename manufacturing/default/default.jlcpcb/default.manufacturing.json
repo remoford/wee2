@@ -1394,9 +1394,59 @@
           "y_mm": 16.5734
         },
         {
+          "label": "Silk line width",
+          "limit": "≥ 0.15 mm",
+          "value": "0.1125 mm"
+        },
+        {
+          "label": "Silk line width",
+          "limit": "≥ 0.15 mm",
+          "value": "0.1125 mm"
+        },
+        {
+          "label": "Silk line width",
+          "limit": "≥ 0.15 mm",
+          "value": "0.1125 mm"
+        },
+        {
+          "label": "Silk line width",
+          "limit": "≥ 0.15 mm",
+          "value": "0.1125 mm"
+        },
+        {
+          "label": "Silk line width",
+          "limit": "≥ 0.15 mm",
+          "value": "0.1125 mm"
+        },
+        {
           "label": "Silk text height",
           "limit": "≥ 1 mm",
           "value": "0.762 mm"
+        },
+        {
+          "label": "Silk text height",
+          "limit": "≥ 1 mm",
+          "value": "0.9 mm"
+        },
+        {
+          "label": "Silk text height",
+          "limit": "≥ 1 mm",
+          "value": "0.9 mm"
+        },
+        {
+          "label": "Silk text height",
+          "limit": "≥ 1 mm",
+          "value": "0.9 mm"
+        },
+        {
+          "label": "Silk text height",
+          "limit": "≥ 1 mm",
+          "value": "0.9 mm"
+        },
+        {
+          "label": "Silk text height",
+          "limit": "≥ 1 mm",
+          "value": "0.9 mm"
         }
       ],
       "key": "manufacturing:fabrication",
@@ -2350,7 +2400,7 @@
       "result": "155 placed, all in the BOM"
     }
   ],
-  "commit": "0863ade2c134055e860e042fe8cd957333081990",
+  "commit": "36d9325e32ba0f04840991c0770f85f4dd29bb45",
   "fabrication_notes": {
     "board": {
       "bottom_mask_color": {
@@ -3024,12 +3074,12 @@
     "layouts/default/default.pcb.hl/atopile_decorators.ato.json": "eff703e36ec225f12bff81928d085f5d027bb8c0d16af3a2fb5bde264569380b",
     "layouts/default/default.pcb.hl/cadence_decorators.ato.json": "c6a0db6356e0c5ce46732209d42ed7b2e5f049d6594a20494e00b7c976a5ba1e",
     "layouts/default/default.pcb.hl/easyeda_decorators.ato.json": "b01d0b02b4dff1a458a742491b7f87c0f1f77c38fbb32ccaaa3bee42ec238acf",
-    "layouts/default/default.pcb.hl/electrical.ato.json": "2e9871a648117c8ab9d3c3f654caef1798ae9ca15142ee0dbfcff19fc5b88d9e",
+    "layouts/default/default.pcb.hl/electrical.ato.json": "d884c0ecb0665c7da7ea278fe2e69283e07f6f8ea73a62f56ed79a3c5c7171aa",
     "layouts/default/default.pcb.hl/kicad_decorators.ato.json": "14d29a45345df54ef255a11d4c71f9fe50ab0103de0334cbb627bc9196d015b0",
     "layouts/default/default.pcb.hl/layout_rules.ato.json": "bc3d3769de2d4b70087e4b30c6f24f38fc0f2d5b90898bb9fb4163ae9066ac7d",
-    "layouts/default/default.pcb.hl/manufacturing.ato.json": "efb6a836eaabc859bb7da7201282f5ddc3b695eb56ac61297fd37c4e00e6dec1",
-    "layouts/default/default.pcb.hl/project.ato.json": "6bf6f5b5064a97f5f971714c18d674c314cb93d159cc143fdd1f852c848c4645",
-    "layouts/default/default.pcb.hl/shape.ato.json": "6160b931045e2eebd1d8aa6e05e607e2855620cc37e8c6445738b8d19d971da8",
+    "layouts/default/default.pcb.hl/manufacturing.ato.json": "a34a4a2fb6884fbd51fd18abcd0f57f70bc60aae6dcf666edd939b4b33f563a9",
+    "layouts/default/default.pcb.hl/project.ato.json": "c4309ac699bd9995b8876ac3e9f0331c07a0d062d9a62885780d55a41c2c0ef0",
+    "layouts/default/default.pcb.hl/shape.ato.json": "cb8d0b4c1e31091ffb82efec3fea5140966807d57e291bc0916d8032dcb8c6b0",
     "plans/nor-state-machine-computer.html": "e4cdb4e0b32db1876715eff494288efa815738606f7e9d81b720b29bd410bd2a",
     "repo.ato.yaml": "770adb31abf10dab72304912b57233913dcc0cbc5dda442335867c2bdbc8c859",
     "scripts/gen_core.py": "092994fed1b120c72a402772365938a9f3632faf6b2cb6a966239a6de5f99905",

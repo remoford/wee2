@@ -41,11 +41,7 @@
     .version &= "0.1.0"
 }
 
-.SW: @STD::Import {
-    .org     &= "jlc"
-    .project &= "C221943"
-    .version &= "0.1.0"
-}
+.SW: @STD::Import { .uri &= "../../parts/sda01h0sbr/C_K_SDA01H0SBR.ato" }
 
 # Clock, reset and register-enable logic. Split from Core so the layout can
 # place it as one group (top-right corner); it reaches the core through only
