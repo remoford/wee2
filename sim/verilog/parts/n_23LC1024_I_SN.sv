@@ -33,13 +33,16 @@ module n_23LC1024_I_SN #(parameter string INIT_FILE = "") (
 
   initial begin
     for (int i = 0; i < 131072; i++) mem[i] = 8'h00;
-    begin
-      // +<instance>=file (e.g. +U3=rom_lo.hex) overrides INIT_FILE; works in
-      // Verilator, which has no hierarchical defparam.
-      string f = INIT_FILE, key;
-      key = $sformatf("%m");
-      for (int i = key.len() - 1; i >= 0; i--)
-        if (key[i] == ".") begin key = key.substr(i + 1, key.len() - 1); break; end
+    begin : load
+      // +<instance>=file (e.g. +U3=rom_lo.hex) overrides INIT_FILE. Needed
+      // because hierarchical defparam is not supported by every simulator.
+      static string f = INIT_FILE;
+      static string path = $sformatf("%m");
+      static string key = "";
+      static int cut = 0;
+      // %m is tb.dut.U3.load; take the segment before ".load".
+      for (int i = 0; i < path.len() - 5; i++) if (path[i] == ".") cut = i + 1;
+      key = path.substr(cut, path.len() - 6);
       void'($value$plusargs({key, "=%s"}, f));
       if (f != "") $readmemh(f, mem);
     end
