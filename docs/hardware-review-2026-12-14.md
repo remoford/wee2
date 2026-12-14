@@ -2,13 +2,13 @@
 
 The board as generated on the atopile-board branch (manufacturing outputs of
 12-14 06:47, `manufacturing/default/default.jlcpcb/`) was taken through a
-JLCPCB quote, and its parts were checked against their datasheets.
+JLCPCB quote. Its parts were checked against their makers' datasheets, its
+nets (passives included) rebuilt from the layout, and its NOR programming
+path simulated. Datasheets came from LCSC and the makers; FTDI's FT2232H
+datasheet from a mirror (FTDI's site refuses automated downloads).
 
 **Verdict: do not order this revision.** The FT2232H's default pin states
-fight the machine's own signals (section 1). The other items are the
-placement rotations (section 2), the out-of-stock parts (section 3), the
-MD-60SM footprint (section 4) and U6's decoupling (section 4). Section 1
-needs a layout change.
+fight the machine's own signals (section 1), which needs a layout change.
 
 Everything else checked out:
 
@@ -17,7 +17,39 @@ Everything else checked out:
 - every passive's value;
 - the bus timing (but for the UART's tCSS);
 - the video levels;
-- a simulation of the NOR programming path (section 5a).
+- a simulation of the NOR programming path (section 5).
+
+## Fixes for the next revision
+
+Must:
+
+1. **Isolate the FT2232H's channel B from the machine** (section 1): SCK,
+   MOSI, MISO, the flash chip select and `a21_set` (R1 onto MISO) through a
+   bus switch or tri-state buffer enabled only in programming mode; PROG and
+   MR on channel B pins with no serial-mode function (BCBUS5/6); PWRSAV#
+   (BCBUS7) tied high. Keep the `a21_set` path itself: the NORs' unlock
+   cycles need it (section 5).
+2. **Regenerate the placement file (CPL)** with U3, U4, U11, U19 and U20 at
+   the layout's rotation (section 2).
+3. **Fix CN1's footprint** to the current MD-60SM layout: outer signal pins
+   6.8 mm apart, not 6.50 (section 4).
+4. **Put the checked replacement parts in the design** (section 3), or source
+   the originals.
+
+Should:
+
+5. **Decoupling:** two 100 nF capacitors beside U6, one at U5 pin 18 (section 4).
+6. **Keep 555H and 2AAH common to both NORs** in any change to the address
+   bus's permutation; `sim/prog/gen_prog_test.py` checks it (section 5).
+7. **USB D+/D-:** confirm the pair's routing for about 90 Ω differential.
+
+Could:
+
+8. **UART tCSS** (70 against 100 ns): for example, delay the UART's chip
+   select by half a clock with a flip-flop (section 6).
+9. **The AP2112K's heat** (+63 to +72 °C): if the board will be closed in a
+   case, a SOT-89 or SOT-223 regulator, or copper under it.
+10. **SW1 do-not-place** (the out-of-spec fast clock): saves $11.88.
 
 ## 1. Blocking: the FT2232H's channel B pins are outputs by default
 
@@ -194,7 +226,7 @@ pin 18).
 | 23LC1024: tCSS / tCSH / tCSD / tHI, tLO / tSU | 25 / 50 / 25 / 25 / 10 ns | 70 / 70 / 140 / 70 / about 65 ns | ok |
 | 23LC1024: tV (output valid after SCK low), then the register samples | 25 ns | about 110 ns left | ok |
 | W25Q128JV: tSLCH / tCLQV / tSHSL (read, write) / fR (03h) | 3 / 6 / 10, 50 ns / 50 MHz | 70 / 140 / 140 ns / 7.16 MHz | ok |
-| SC16IS762: tCSS | 100 ns | about 70 ns | **short** (section 5) |
+| SC16IS762: tCSS | 100 ns | about 70 ns | **short** (section 6) |
 | SC16IS762: tCSW (CS high) | 200 ns | 2 clocks if software keeps it | software |
 | '16374 hold (1.9 ns) against the NOR's tOH (0 ns min) | | | formally unmet at the fastest corner; in practice the NOR's outputs don't move for many ns after an address change |
 
@@ -215,29 +247,7 @@ pin 18).
 - **The design-rule "body overhangs"** are the four connectors, matched by
   position: AV1 10.8 mm, J1 7.6 mm, CN1 1.5 mm, USBC1 1.3 mm. Intended.
 
-## 5. Other findings
-
-- **SC16IS762 CS-to-SCLK setup (tCSS) is 100 ns minimum** (NXP Table 39);
-  wee2 gives about 70 ns (CS changes with the register clock, and SCK rises
-  half a 140 ns cycle later). It's in the hardware; it may work in practice.
-  Also tCSW (CS high) is ≥ 200 ns: software must deselect the UART for 2
-  clocks between transactions.
-- **Luma is MISO, ungated:** any read during sync spoils the sync tip (about
-  0.7 V through the DAC). The 08:32 VT program does this (1124 clocks while
-  drawing 45 characters); wee2sim now counts it. Software, not hardware.
-- **Fast clock mode** (SW1 on, 14.318 MHz): the NOR path is about 78 ns
-  against a 69.8 ns cycle. Out of spec; unused.
-- **Design-rule check:** 1 unresolved (4 body overhangs of 1.3-10.8 mm,
-  presumably the connectors; one IPC clearance note); 120 silkscreen flags.
-- **Outputs vs design:** the outputs are from 06:47; the 07:11 change adds
-  only SPICE models and a power-up simulation. The outputs cite an atopile
-  workspace commit (59ecdff) that isn't in this repository.
-- **USB D+/D- impedance:** no target recorded (High Speed wants about 90 Ω
-  differential).
-- **No programming tool exists yet:** the boards arrive with blank NORs and a
-  blank SPI flash.
-
-## 5a. The programming path, simulated
+## 5. The programming path, simulated
 
 `sim/verilog/tb_prog.sv` (`make test`) drives the nets the FT2232H's channel
 B will drive in programming mode, forced (the FT2232H model is a stub), and
@@ -269,7 +279,32 @@ Found on the way:
   One of the shared lines (bus line 16) is the one loaded from MISO through
   R1, so the unlock depends on the `a21_set` path. Keep it, switched (section 1).
 
-## 6. JLCPCB order settings (as worked through)
+## 6. Other findings
+
+- **SC16IS762 CS-to-SCLK setup (tCSS) is 100 ns minimum** (NXP Table 39);
+  wee2 gives about 70 ns (CS changes with the register clock, and SCK rises
+  half a 140 ns cycle later). It's in the hardware; it may work in practice.
+  Also tCSW (CS high) is ≥ 200 ns: software must deselect the UART for 2
+  clocks between transactions.
+- **Luma is MISO, ungated:** any read during sync spoils the sync tip (about
+  0.7 V through the DAC). The 08:32 VT program does this (1124 clocks while
+  drawing 45 characters); wee2sim now counts it. Software, not hardware.
+- **Fast clock mode** (SW1 on, 14.318 MHz): the NOR path is about 78 ns
+  against a 69.8 ns cycle. Out of spec; unused.
+- **Design-rule check:** "1 unresolved": the 4 body overhangs, all
+  connectors and intended (section 4), and an IPC clearance note (no
+  voltages are given between nets, so their spacing isn't checked). 120
+  silkscreen flags, cosmetic: JLC clips silk off pads.
+- **Outputs vs design:** the outputs are from 06:47; the 07:11 change adds
+  only SPICE models and a power-up simulation. The outputs cite an atopile
+  workspace commit (59ecdff) that isn't in this repository.
+- **USB D+/D- impedance:** no target recorded (High Speed wants about 90 Ω
+  differential).
+- **No programming tool exists yet:** the boards arrive with blank NORs and a
+  blank SPI flash. The NOR path it will drive is simulated (section 5); the
+  tool itself is software to write, and depends on the section 1 fix.
+
+## 7. JLCPCB order settings (as worked through)
 
 - Base material FR-4, 4 layers, 68.4 × 67 mm, single board
 - Thickness 1.6 mm; mask green; silkscreen white; FR-4 TG135
@@ -283,4 +318,5 @@ Found on the way:
 - PCB remark: the layer order and stackup above
 - PCBA: Standard, top side, 2 boards, tooling holes by JLC, edge rails if asked, confirm placement: yes
 - Solder paste: high temperature (SAC305); no baking, cleaning, coating, special stencil, flying probe, nitrogen or function test; depanel and remove rails
-- Assembly remark: connectors overhang the edge on purpose; check pin 1 of U3/U4, U5/U6 and U19
+- Assembly remark: connectors overhang the edge on purpose; check pin 1 of U3/U4, U5/U6, U11, U19 and U20
+- BOM: the replacements in section 3; CN1 global-sourced (no hand soldering); SW1 do-not-place if wanted
