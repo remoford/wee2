@@ -50,10 +50,11 @@ Netlist conventions:
 | U18 | LVC2G34 | Dual buffer. |
 | U1 | LVC2G80 | Dual D flip-flop, inverted outputs. |
 | U2 | LVC1G157 | 2:1 mux, `Y = S ? I1 : I0`. |
+| U12 | 23LC1024 128 KB SPI SRAM | SPI mode 0/3: READ/WRITE/RDMR/WRMR; byte, page and sequential modes (sequential default, wraps at 128 KB). Streams one bit per SCK while CS# stays low, which is the composite video path. `bits_out` counts bits served since CS# fell. Dual/quad I/O and HOLD# not modelled. `INIT_FILE` loads a byte image. |
 | U9 | APX811-29 | Reset held low `T_RESET_NS` (default 240 ms) after start and after MR# release. |
 | OSC1 | 14.31818 MHz oscillator | Free-running clock; Hi-Z when its enable pin is low. |
 
-**Stubs (no behaviour):** FT2232H (U19), W25Q128 SPI flash, 23LC1024 SRAM,
+**Stubs (no behaviour):** FT2232H (U19), W25Q128 SPI flash,
 SC16IS762 UART, MAX3232, AP2112K regulator, crystal and connectors. These are the
 board's edges: drive and observe their nets from the testbench (SPI/UART
 transactions), or write models in their stub files.

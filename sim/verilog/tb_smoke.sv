@@ -22,6 +22,13 @@ module tb_smoke;
   logic ds, sh=0, stc=0; wire [7:0] q; wire q7s;
   n_74HC595D_118 s(.DS(ds),.SHCP(sh),.STCP(stc),.nMR(1'b1),.nOE(1'b0),
     .Q0(q[0]),.Q1(q[1]),.Q2(q[2]),.Q3(q[3]),.Q4(q[4]),.Q5(q[5]),.Q6(q[6]),.Q7(q[7]),.Q7S(q7s),.GND(),.VCC());
+  // 23LC1024
+  logic scs=1, sck=0, ssi=0; wire sso; logic [7:0] rb;
+  n_23LC1024_I_SN sram(.nCS(scs),.SCK(sck),.SI_SIO0(ssi),.SO_SIO1(sso),
+    .SIO2(1'b1),.HOLDh_SIO3(1'b1),.VCC(1'b1),.VSS(1'b0));
+  task automatic sx(input [7:0] o, output [7:0] i);
+    for (int b = 7; b >= 0; b--) begin ssi = o[b]; #5 sck=1; i[b] = sso; #5 sck=0; end
+  endtask
   initial begin
     de=0;
     rd(22'h123, v);            if (v !== 16'hFFFF) begin fails++; $display("erased read %h", v); end
@@ -32,6 +39,18 @@ module tb_smoke;
     rd(22'h123, v);            if (v !== 16'hFFFF) begin fails++; $display("sector erase %h", v); end
     for (int i = 7; i >= 0; i--) begin ds = 1'((8'hA5 >> i) & 1); #5 sh=1; #5 sh=0; end
     #5 stc=1; #5 stc=0; #1;    if (q !== 8'hA5) begin fails++; $display("595 %h", q); end
+    // SRAM: write 4 bytes at 1FFFE (wraps to 0 in sequential mode), stream them back
+    scs=0; sx(8'h02,rb); sx(8'h01,rb); sx(8'hFF,rb); sx(8'hFE,rb);
+    sx(8'h11,rb); sx(8'h22,rb); sx(8'h33,rb); sx(8'h44,rb); scs=1; #10;
+    scs=0; sx(8'h03,rb); sx(8'h01,rb); sx(8'hFF,rb); sx(8'hFE,rb);
+    for (int k = 0; k < 4; k++) begin
+      sx(8'h00,rb);
+      if (rb !== 8'h11 * (k+1)) begin fails++; $display("sram seq read %0d = %h", k, rb); end
+    end
+    if (sram.bits_out != 32) begin fails++; $display("sram bits_out %0d", sram.bits_out); end
+    scs=1; #10;
+    scs=0; sx(8'h05,rb); sx(8'h00,rb); scs=1; #10;
+    if (rb !== 8'h40) begin fails++; $display("sram mode %h", rb); end
     if (fails) $display("FAIL (%0d)", fails); else $display("PASS"); $finish;
   end
 endmodule
