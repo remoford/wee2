@@ -1,34 +1,178 @@
 `timescale 1ns/1ps
-// SC16IS762IPW,128 (.ato/cache/0d8d3134-1ffe-41c0-9fd7-c86844feef44@650af71bdd8ae08ddd8d9e8f97051b1c641d51b4/NXP_Semicon_SC16IS762IPW_128.ato)
-// TODO: set port directions and add behaviour.
+// SC16IS762: dual UART with SPI interface and 8 GPIOs. Behavioural model.
+// Written from memory of the NXP SC16IS752/762 datasheet (no PDF in the
+// library): verify register details before relying on them.
+//
+// SPI (mode 0): first byte  = R/nW(7) | A[3:0](6:3) | CH[1:0](2:1) | x(0);
+//   R/nW = 1 reads. Following bytes are data; SO changes on SCLK falling
+//   (~15 ns, like the 23LC1024). Further bytes keep accessing the same
+//   register, so RHR/THR burst through the FIFOs.
+// Registers (LCR[7]=0): 0 RHR/THR  1 IER  2 IIR/FCR  3 LCR  4 MCR  5 LSR
+//   6 MSR  7 SPR  8 TXLVL  9 RXLVL  A IODir  B IOState  C IOIntEna  E IOControl
+//   F EFCR. LCR[7]=1: 0 DLL, 1 DLH.
+// UART: baud = XTAL1 / (16 * divisor) (MCR[7] prescale /4 modelled), 5..8
+//   data bits from LCR[1:0], no parity, 1 stop bit. 64-byte FIFOs. LSR bits:
+//   0 data ready, 5 THR empty, 6 transmitter empty. TXLVL = free TX spaces.
+// GPIO: IODir bit = 1 drives IOState bit; 0 leaves the pin high-Z (inputs read
+//   the pin). Modem-pin functions (IOControl) are not modelled.
+// Not modelled: interrupts (nIRQ stays high-Z), RTS/CTS, parity, I2C mode.
+/* verilator lint_off UNUSEDSIGNAL */
+/* verilator lint_off MULTIDRIVEN */
 module SC16IS762IPW_128 (
-  inout wire A1_SI,
-  inout wire RXA,
-  inout wire RXB,
-  inout wire SCL_SCLK,
-  inout wire SDA_VSS,
-  inout wire TXA,
-  inout wire TXB,
-  inout wire VDD,
-  inout wire VSS,
-  inout wire XTAL1,
-  inout wire XTAL2,
-  inout wire nA0_CS,
-  inout wire nCTSA,
-  inout wire nCTSB,
-  inout wire nGPIO0_DSRB,
-  inout wire nGPIO1_DTRB,
-  inout wire nGPIO2_CDB,
-  inout wire nGPIO3_RIB,
-  inout wire nGPIO4_DSRA,
-  inout wire nGPIO5_DTRA,
-  inout wire nGPIO6_CDA,
-  inout wire nGPIO7_RIA,
-  inout wire nI2C_SPI,
-  inout wire nIRQ,
-  inout wire nRESET,
-  inout wire nRTSA,
-  inout wire nRTSB,
-  inout wire n_c_SO
+  inout wire A1_SI, RXA, RXB, SCL_SCLK, SDA_VSS, TXA, TXB, VDD, VSS,
+  inout wire XTAL1, XTAL2, nA0_CS, nCTSA, nCTSB,
+  inout wire nGPIO0_DSRB, nGPIO1_DTRB, nGPIO2_CDB, nGPIO3_RIB,
+  inout wire nGPIO4_DSRA, nGPIO5_DTRA, nGPIO6_CDA, nGPIO7_RIA,
+  inout wire nI2C_SPI, nIRQ, nRESET, nRTSA, nRTSB, n_c_SO
 );
+  // ------------------------------------------------------------- registers
+  logic [7:0] lcr[2], mcr[2], ier[2], spr[2], dll[2], dlh[2];
+  logic [7:0] iodir, iostate_out, ioctl;
+  logic [7:0] rxf[2][$], txf[2][$];
+
+  wire [7:0] gpio_in = {nGPIO7_RIA, nGPIO6_CDA, nGPIO5_DTRA, nGPIO4_DSRA,
+                        nGPIO3_RIB, nGPIO2_CDB, nGPIO1_DTRB, nGPIO0_DSRB};
+  assign nGPIO0_DSRB = iodir[0] ? iostate_out[0] : 1'bz;
+  assign nGPIO1_DTRB = iodir[1] ? iostate_out[1] : 1'bz;
+  assign nGPIO2_CDB  = iodir[2] ? iostate_out[2] : 1'bz;
+  assign nGPIO3_RIB  = iodir[3] ? iostate_out[3] : 1'bz;
+  assign nGPIO4_DSRA = iodir[4] ? iostate_out[4] : 1'bz;
+  assign nGPIO5_DTRA = iodir[5] ? iostate_out[5] : 1'bz;
+  assign nGPIO6_CDA  = iodir[6] ? iostate_out[6] : 1'bz;
+  assign nGPIO7_RIA  = iodir[7] ? iostate_out[7] : 1'bz;
+
+  logic tx_busy[2];
+  logic [7:0] lsr0, lsr1;
+
+  function automatic logic [7:0] lsr(int ch);
+    return {1'b0, (txf[ch].size() == 0 && !tx_busy[ch]), (txf[ch].size() == 0),
+            4'b0, (rxf[ch].size() != 0)};
+  endfunction
+
+  task automatic do_reset();
+    for (int c = 0; c < 2; c++) begin
+      lcr[c] = 8'h1D; mcr[c] = 0; ier[c] = 0; spr[c] = 0; dll[c] = 0; dlh[c] = 0;
+      rxf[c].delete(); txf[c].delete();
+    end
+    iodir = 0; iostate_out = 0; ioctl = 0;
+  endtask
+  initial do_reset();
+  always @(negedge nRESET) do_reset();
+
+  function automatic logic [7:0] rd(int ch, int a);
+    if (lcr[ch][7] && a == 0) return dll[ch];
+    if (lcr[ch][7] && a == 1) return dlh[ch];
+    case (a)
+      0: return rxf[ch].size() ? rxf[ch].pop_front() : 8'h00;
+      1: return ier[ch];
+      2: return 8'hC1;                       // FIFOs on, no interrupt pending
+      3: return lcr[ch];
+      4: return mcr[ch];
+      5: return lsr(ch);
+      6: return 8'h00;
+      7: return spr[ch];
+      8: return 8'(64 - txf[ch].size());
+      9: return 8'(rxf[ch].size());
+      10: return iodir;
+      11: return gpio_in;
+      14: return ioctl;
+      default: return 8'h00;
+    endcase
+  endfunction
+
+  task automatic wr(int ch, int a, logic [7:0] d);
+    if (lcr[ch][7] && a == 0) begin dll[ch] = d; return; end
+    if (lcr[ch][7] && a == 1) begin dlh[ch] = d; return; end
+    case (a)
+      0: if (txf[ch].size() < 64) txf[ch].push_back(d);
+      1: ier[ch] = d;
+      2: begin if (d[1]) rxf[ch].delete(); if (d[2]) txf[ch].delete(); end
+      3: lcr[ch] = d;
+      4: mcr[ch] = d;
+      7: spr[ch] = d;
+      10: iodir = d;
+      11: iostate_out = d;
+      14: begin ioctl = d; if (d[3]) do_reset(); end
+      default: ;
+    endcase
+  endtask
+
+  // ------------------------------------------------------------------ SPI
+  logic [7:0] sh, cmd, dout;
+  int nbit;
+  logic so_bit, so_en;
+  wire so_on, so_d;
+  assign #15 so_on = so_en && !nA0_CS;
+  assign #15 so_d = so_bit;
+  assign n_c_SO = so_on ? so_d : 1'bz;
+
+  always @(negedge nA0_CS) begin nbit = 0; so_en = 0; end
+  always @(posedge nA0_CS) so_en = 0;
+
+  always @(posedge SCL_SCLK) if (!nA0_CS) begin
+    sh = {sh[6:0], A1_SI};
+    nbit++;
+    if (nbit % 8 == 0) begin
+      if (nbit == 8) begin
+        cmd = sh;
+        if (cmd[7]) begin dout = rd(cmd[2:1], cmd[6:3]); so_en = 1; end
+      end else if (cmd[7]) begin
+        dout = rd(cmd[2:1], cmd[6:3]);
+      end else begin
+        wr(cmd[2:1], cmd[6:3], sh);
+      end
+    end
+  end
+  // Shift the read byte out MSB first, one bit per falling edge after the
+  // command byte (bit 7 appears on the falling edge ending the command).
+  always @(negedge SCL_SCLK) if (!nA0_CS && so_en) begin
+    so_bit = dout[7 - (nbit % 8)];
+  end
+
+  // ----------------------------------------------------------------- UART
+  // One bit time = 16 * divisor * prescale XTAL1 cycles.
+  function automatic int bit_clocks(int ch);
+    int div = {dlh[ch], dll[ch]};
+    return 16 * div * (mcr[ch][7] ? 4 : 1);
+  endfunction
+  function automatic int nbits(int ch); return 5 + lcr[ch][1:0]; endfunction
+
+  logic txa_q = 1, txb_q = 1;
+  assign TXA = txa_q;
+  assign TXB = txb_q;
+
+  task automatic xtal(int n); repeat (n) @(posedge XTAL1); endtask
+
+  task automatic tx_loop(int ch);
+    logic [7:0] b;
+    forever begin
+      wait (txf[ch].size() != 0 && bit_clocks(ch) != 0);
+      tx_busy[ch] = 1;
+      b = txf[ch].pop_front();
+      for (int i = -1; i <= nbits(ch); i++) begin       // start, data, stop
+        logic v = i < 0 ? 0 : (i == nbits(ch) ? 1 : b[i]);
+        if (ch == 0) txa_q = v; else txb_q = v;
+        xtal(bit_clocks(ch));
+      end
+      tx_busy[ch] = 0;
+    end
+  endtask
+
+  task automatic rx_loop(int ch);
+    logic [7:0] b;
+    forever begin
+      if (ch == 0) @(negedge RXA); else @(negedge RXB);
+      if (bit_clocks(ch) == 0) continue;
+      xtal(bit_clocks(ch) / 2);                         // middle of start bit
+      b = 0;
+      for (int i = 0; i < nbits(ch); i++) begin
+        xtal(bit_clocks(ch));
+        b[i] = ch == 0 ? RXA : RXB;
+      end
+      xtal(bit_clocks(ch));                             // stop bit
+      if (rxf[ch].size() < 64) rxf[ch].push_back(b);
+    end
+  endtask
+
+  initial fork tx_loop(0); tx_loop(1); rx_loop(0); rx_loop(1); join_none
 endmodule
