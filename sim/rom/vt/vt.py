@@ -29,10 +29,11 @@ import pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[3] / "scripts"))
 import wasm
 from font import glyphs
+import parser
 
 TOP, BYTES, PITCH, FB = 22, 47, 64, 0x4000
 COLS, TROWS = 47, 30
-REC, SCRATCH = 0x000200, 0x000300
+REC, SCRATCH, PR = 0x000200, 0x000300, 0x000600
 DIVISOR = 93                       # 14.31818 MHz / 16 / 93 = 9622 baud
 UART_RXLVL, UART_RHR = 0xC8, 0x80  # R | A<<3 | CH<<1, channel A
 WR, RD = 0x02, 0x03
@@ -59,6 +60,12 @@ def entry_bytes(cell, ch, half, font):
             row = (row + 1) % TROWS
         elif ch == 0x08:
             col = max(col - 1, 0)
+        elif ch == 0x01:
+            row = max(row - 1, 0)
+        elif ch == 0x02:
+            row = min(row + 1, TROWS - 1)
+        elif ch == 0x03:
+            col = min(col + 1, COLS - 1)
         n = row * COLS + col
         out += bytes([WR, REC >> 16, REC >> 8 & 0xFF, REC & 0xFF, n >> 3, 0, (n & 7) << 5])
     assert len(out) <= 32
@@ -68,6 +75,7 @@ def entry_bytes(cell, ch, half, font):
 def flash_image():
     font = glyphs()
     mem = bytearray(b"\xff" * (1 << 24))
+    parser.fill(mem)
     for cell in range(COLS * TROWS):
         for ch in range(128):
             for half in range(2):
@@ -122,7 +130,7 @@ class Sched:
 def rx_to_record(s):
     """SRAM WRITE REC+1 whose address bits 22..29 double as the RHR read
     command; the UART's byte is relayed in as the data."""
-    cmd = WR << 24 | (REC + 1)
+    cmd = WR << 24 | (PR + 1)
     assert (cmd >> 2) & 0xFF == UART_RHR
     s.send(0, "cs_sram_n", cmd, 32)
     s.select(22, 38, "cs_uart_n")      # command 22..29, drives 30..37
@@ -131,36 +139,38 @@ def rx_to_record(s):
     return 41
 
 
-def draw_half(s, x0, half):
-    """SRAM READ REC streams R0 R1 R2 into the flash READ address; the
-    flash entry is relayed to the SRAM as write commands."""
-    s.send(x0, "cs_sram_n", RD << 24 | REC, 32)
-    assert REC & 0x3F == 0             # bits 26..31 are 0, as flash cmd 03h needs
-    s.select(x0 + 32, x0 + 56, "cs_sram_n")   # drives R0 R1 R2
+def lookup(s, x0, rec, cmds, half=None):
+    """SRAM READ rec streams 3 record bytes into a flash READ address; the
+    flash entry's commands (byte offset, length) are relayed to the SRAM."""
+    s.send(x0, "cs_sram_n", RD << 24 | rec, 32)
+    assert rec & 0x3F == 0             # bits 26..31 are 0, as flash cmd 03h needs
+    s.select(x0 + 32, x0 + 56, "cs_sram_n")
     f = x0 + 26
-    used = CMD_GAP * 4 + (7 if half else 0)
+    used = max(o + n for o, n in cmds)
     s.select(f, f + 32 + 8 * used, "cs_flash_n")
-    for i in range(8):                 # 03h, its first 6 bits overlap the SRAM cmd
+    for i in range(8):
         x = f + i
         if x >= x0 + 32:
             s.put(s.at(x), (RD >> (7 - i)) & 1, x)
-    for i in range(24):                # address bit A(23-i) on mosi at f+8+i
-        a = 23 - i
-        x = f + 8 + i
-        if a == 15:
+    for i in range(24):
+        a, x = 23 - i, f + 8 + i
+        if a == 15 and half is not None:
             s.put(s.at(x), half, x)
         elif a < 5:
             s.put(s.at(x), 0, x)
         else:
             s.relay(x - 2, 1)
-    d0 = f + 32                        # flash drives entry byte 0 from here
-    n = 4 + half
-    for k in range(n):
-        nbytes = 7 if k == 4 else 5
-        b0 = d0 + 8 * CMD_GAP * k
-        s.relay(b0, 8 * nbytes)
-        s.select(b0 + 2, b0 + 2 + 8 * nbytes, "cs_sram_n")
+    d0 = f + 32
+    for o, n in cmds:
+        b0 = d0 + 8 * o
+        s.relay(b0, 8 * n)
+        s.select(b0 + 2, b0 + 2 + 8 * n, "cs_sram_n")
     return d0 + 8 * used + 3
+
+
+DRAW0 = [(CMD_GAP * k, 5) for k in range(4)]
+DRAW1 = DRAW0 + [(CMD_GAP * 4, 7)]
+PARSE = [(0, 7), (8, 7), (16, 5)]
 
 
 def slot(c, k):
@@ -171,8 +181,9 @@ def slot(c, k):
     start = len(c.ins)
     s = Sched()
     x = rx_to_record(s)
-    x = draw_half(s, x, 0)
-    x = draw_half(s, x + 1, 1)
+    x = lookup(s, x, PR, PARSE)
+    x = lookup(s, x + 1, REC, DRAW0, 0)
+    x = lookup(s, x + 1, REC, DRAW1, 1)
     s.emit(c, f"slot{k}")
     c.op({}, jump=f"after{k}")
     n = len(c.ins) - start
@@ -198,6 +209,9 @@ def build():
     uart_write(c, 3, 0x03)             # 8N1
     uart_write(c, 2, 0x07)             # FIFOs on, reset
     c.spi_const("cs_sram_n", (WR << 24 | REC) << 24, 56)   # record = cell 0
+    c.op({})
+    g = parser.enc(parser.GROUND)
+    c.spi_const("cs_sram_n", (WR << 24 | PR) << 24 | g[0] << 16 | g[1], 56)
     c.op({}, jump="frame")
     c.label("frame")
     blank = TOP * wasm.LINE
