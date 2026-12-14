@@ -6,22 +6,7 @@
 //   vvp tb_rom +U3=../rom/test/build/count_lo.hex +U4=../rom/test/build/count_hi.hex +T_RESET_NS=500
 module tb_rom;
   wee2_top dut();
-  // Rails and the board's pull resistors (wee2_top leaves them undriven).
-  assign dut.gnd = 1'b0;
-  assign dut.vcc = 1'b1;
-  assign (pull0, pull1) dut.prog_n = 1'b1;        // R34: run mode
-  assign (pull0, pull1) dut.clk_fast_sel = 1'b0;  // R24: 7.16 MHz
-  assign (pull0, pull1) dut.mr_n = 1'b1;
-  assign (pull0, pull1) dut.miso = 1'b0;          // R29
-  assign (pull0, pull1) dut.cs_flash_n = 1'b1;
-  assign (pull0, pull1) dut.cs_sram_n = 1'b1;
-  assign (pull0, pull1) dut.cs_uart_n = 1'b1;
-  assign (pull0, pull1) dut.sync = 1'b1;
-  assign (pull0, pull1) dut.nor_oe_n = 1'b0;      // R31: NOR always reading
-  assign (pull0, pull1) dut.nor_we_n = 1'b1;
-  assign (pull0, pull1) dut.nWP = 1'b1;
-  assign (pull0, pull1) dut.nOE = 1'b1;           // 595 outputs off
-  assign (pull0, pull1) dut.addr = '0;            // addr_pulldown[22]
+  // Rails and pull resistors are driven inside wee2_top.
 
   int fails = 0, n = 0;
   logic [2:0] expect_sp;
