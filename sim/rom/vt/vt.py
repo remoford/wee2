@@ -1,189 +1,224 @@
-"""VT terminal, step 2: receive and draw.
+"""VT terminal: receive and draw through flash lookup tables.
 
-Frame = 22 blank lines (vertical blanking, 0..21) + 240 scanout lines.
-In blanking, once per frame: if the UART channel A RX FIFO has a byte, draw
-its 8x8 glyph at the cursor and advance the cursor (wrapping; no control
-characters or scrolling yet). 47 x 30 character cells.
+Frame = TOP blank lines (vertical blanking) + 240 scanout lines. In blanking
+the program runs K identical character slots. A slot polls UART channel A's
+RX level; with a byte waiting it
 
-Memory map
-  SRAM 0x4000 + line*64 + byte   framebuffer, 240 lines x 47 bytes (1 bpp)
-  SRAM 0x000300                  scratch: the received character
-  SRAM 0x000310..311             cursor: col(6) row(5) pad(5), MSB first
-  flash c*64 + 3 + 6*r           glyph row r of character c
+  1. reads RHR and streams it straight into SRAM byte REC+1 (the character
+     field of the cursor record), and
+  2. draws it in two halves. Each half reads the 3-byte record from SRAM and
+     relays its bits onto mosi as the address of a flash READ. The flash entry
+     there is a ready-made stream of SRAM WRITE commands (glyph rows already
+     placed at that cell; the second half also rewrites the record with the
+     next cursor), which is relayed back onto mosi with the SRAM selected.
 
-No registers: the character never sits in the state. It goes UART -> SRAM
-scratch, then is streamed SRAM -> mosi straight into the address bits of a
-flash READ, and the flash's glyph bytes are streamed onto mosi as the data of
-eight SRAM WRITEs, whose address bits come from the cursor (the only vars).
-The overlapping commands are laid out so every mosi bit serves whichever
-devices are selected at the time (see glyph()).
+The state machine holds no cursor or character: every slot is the same fixed
+sequence, so the slots unroll cheaply. CR, LF and BS are just entries whose
+writes go to scratch and whose next cursor differs. No scrolling yet.
 
-Relay: an instruction cannot put the miso bit it sees on mosi in the same
-cycle (outputs are per state), so a bit the device drives in cycle x reaches
-mosi in cycle x+2 through the 1-bit var `d`.
+Record (SRAM REC..REC+2) and the flash address it becomes:
+  R0 = cell[10:3]          -> A23..A16
+  R1 = character           -> A15 is replaced by the half bit, A14..A8 = ch[6:0]
+  R2 = cell[2:0] << 5      -> A7..A5; A4..A0 = 0 (entry offset)
+cell = row * COLS + col. Entry = 32 bytes.
+
+Relay: a bit the device drives in cycle x is captured at x+1 and is on mosi
+at x+2 (an instruction cannot echo miso in its own cycle).
 """
 import pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[3] / "scripts"))
 import wasm
 from font import glyphs
 
-TOP, ROWS, BYTES, PITCH, FB = 22, 240, 47, 64, 0x4000
+TOP, BYTES, PITCH, FB = 22, 47, 64, 0x4000
 COLS, TROWS = 47, 30
-SCRATCH, CURSOR = 0x000300, 0x000310
+REC, SCRATCH = 0x000200, 0x000300
 DIVISOR = 93                       # 14.31818 MHz / 16 / 93 = 9622 baud
-GLYPH_OFS, GLYPH_STRIDE = 3, 6     # flash c*64 + 3 + 6r
+UART_RXLVL, UART_RHR = 0xC8, 0x80  # R | A<<3 | CH<<1, channel A
+WR, RD = 0x02, 0x03
+CMD_GAP = 6                        # bytes per SRAM write in an entry (5 + pad)
 
 
-def uart_cmd(reg, read, ch=0):
-    return (read << 7) | (reg << 3) | (ch << 1)
+def entry_bytes(cell, ch, half, font):
+    """The 32-byte flash entry: SRAM write commands, each 5 bytes + 1 pad."""
+    row, col = divmod(cell, COLS)
+    printable = 0x20 <= ch < 0x7F
+    out = bytearray()
+    for r in range(4 * half, 4 * half + 4):
+        a = FB + (row * 8 + r) * PITCH + col if printable else SCRATCH
+        g = font.get(ch, [0] * 8)[r] if printable else 0
+        out += bytes([WR, a >> 16 & 0xFF, a >> 8 & 0xFF, a & 0xFF, g, 0])
+    if half:
+        if printable:
+            col += 1
+            if col == COLS:
+                col, row = 0, (row + 1) % TROWS
+        elif ch == 0x0D:
+            col = 0
+        elif ch == 0x0A:
+            row = (row + 1) % TROWS
+        elif ch == 0x08:
+            col = max(col - 1, 0)
+        n = row * COLS + col
+        out += bytes([WR, REC >> 16, REC >> 8 & 0xFF, REC & 0xFF, n >> 3, 0, (n & 7) << 5])
+    assert len(out) <= 32
+    return out + b"\xff" * (32 - len(out))
+
+
+def flash_image():
+    font = glyphs()
+    mem = bytearray(b"\xff" * (1 << 24))
+    for cell in range(COLS * TROWS):
+        for ch in range(128):
+            for half in range(2):
+                a = (cell >> 3) << 16 | half << 15 | ch << 8 | (cell & 7) << 5
+                mem[a:a + 32] = entry_bytes(cell, ch, half, font)
+    return mem
+
+
+class Sched:
+    """Cycle-by-cycle plan: selects, mosi (bit or 'd' relay), capture."""
+
+    def __init__(self):
+        self.c = {}
+
+    def at(self, x):
+        return self.c.setdefault(x, {"cs": set(), "mosi": None, "cap": False})
+
+    def send(self, x0, cs, value, nbits):
+        for i in range(nbits):
+            s = self.at(x0 + i)
+            s["cs"].add(cs)
+            self.put(s, (value >> (nbits - 1 - i)) & 1, x0 + i)
+
+    def put(self, s, bit, x):
+        assert s["mosi"] in (None, bit), f"mosi conflict at {x}"
+        s["mosi"] = bit
+
+    def select(self, x0, x1, cs):
+        for x in range(x0, x1):
+            self.at(x)["cs"].add(cs)
+
+    def relay(self, x0, n):
+        """Device drives x0..x0+n-1; those bits are on mosi at x0+2..."""
+        for x in range(x0, x0 + n):
+            self.at(x + 1)["cap"] = True
+            self.put(self.at(x + 2), "d", x + 2)
+
+    def emit(self, code, note):
+        for x in range(max(self.c) + 1):
+            s = self.at(x)
+            mo = s["mosi"]
+            if mo == "d":
+                out = lambda v, s=s: {**{c: 0 for c in s["cs"]}, "mosi": v["d"]}
+            else:
+                out = {c: 0 for c in s["cs"]}
+                if mo is not None:
+                    out["mosi"] = mo
+            step = (lambda v, m: {"d": m}) if s["cap"] else (lambda v, m: {})
+            code.op(out, step=step, note=f"{note} {x}")
+
+
+def rx_to_record(s):
+    """SRAM WRITE REC+1 whose address bits 22..29 double as the RHR read
+    command; the UART's byte is relayed in as the data."""
+    cmd = WR << 24 | (REC + 1)
+    assert (cmd >> 2) & 0xFF == UART_RHR
+    s.send(0, "cs_sram_n", cmd, 32)
+    s.select(22, 38, "cs_uart_n")      # command 22..29, drives 30..37
+    s.relay(30, 8)                     # -> mosi 32..39
+    s.select(32, 40, "cs_sram_n")
+    return 41
+
+
+def draw_half(s, x0, half):
+    """SRAM READ REC streams R0 R1 R2 into the flash READ address; the
+    flash entry is relayed to the SRAM as write commands."""
+    s.send(x0, "cs_sram_n", RD << 24 | REC, 32)
+    assert REC & 0x3F == 0             # bits 26..31 are 0, as flash cmd 03h needs
+    s.select(x0 + 32, x0 + 56, "cs_sram_n")   # drives R0 R1 R2
+    f = x0 + 26
+    s.select(f, f + 32 + 8 * 32, "cs_flash_n")
+    for i in range(8):                 # 03h, its first 6 bits overlap the SRAM cmd
+        x = f + i
+        if x >= x0 + 32:
+            s.put(s.at(x), (RD >> (7 - i)) & 1, x)
+    for i in range(24):                # address bit A(23-i) on mosi at f+8+i
+        a = 23 - i
+        x = f + 8 + i
+        if a == 15:
+            s.put(s.at(x), half, x)
+        elif a < 5:
+            s.put(s.at(x), 0, x)
+        else:
+            s.relay(x - 2, 1)
+    d0 = f + 32                        # flash drives entry byte 0 from here
+    n = 4 + half
+    for k in range(n):
+        nbytes = 7 if k == 4 else 5
+        b0 = d0 + 8 * CMD_GAP * k
+        s.relay(b0, 8 * nbytes)
+        s.select(b0 + 2, b0 + 2 + 8 * nbytes, "cs_sram_n")
+    return d0 + 8 * (CMD_GAP * 4 + (7 if half else 0)) + 3
+
+
+def slot(c, k):
+    c.spi_const("cs_uart_n", UART_RXLVL, 8)
+    for i in range(8):                 # level bits; op i sees bit i-1
+        c.op({"cs_uart_n": 0}, step=(lambda v, m, i=i: {} if i == 0 else {"any": v.get("any", 0) | m}))
+    c.op({}, step=lambda v, m: ({}, f"none{k}") if not (v.get("any", 0) | m) else {}, note="any?")
+    start = len(c.ins)
+    s = Sched()
+    x = rx_to_record(s)
+    x = draw_half(s, x, 0)
+    x = draw_half(s, x + 1, 1)
+    s.emit(c, f"slot{k}")
+    c.op({}, jump=f"after{k}")
+    n = len(c.ins) - start
+    c.label(f"none{k}")
+    c.idle(n - 1)
+    c.op({}, jump=f"after{k}")
+    c.label(f"after{k}")
+    return 17 + n
 
 
 def uart_write(c, reg, val):
-    c.spi_const("cs_uart_n", uart_cmd(reg, 0) << 8 | val, 16)
+    c.spi_const("cs_uart_n", (reg << 3) << 8 | val, 16)
     c.op({})
-
-
-def glyph(c):
-    """Stream the glyph of the scratch character to the cursor cell.
-    Cycle 0 of this block is f-16 (f = first flash command cycle)."""
-    S = SCRATCH
-    sram_rd = (0x03 << 24) | S                     # bits 16..31 double as flash 03h, addr[23:16]=0
-    assert (sram_rd >> 8) & 0xFF == 0x03
-    sched = {}                                     # cycle -> dict(cs, mosi, cap)
-
-    def at(x):
-        return sched.setdefault(x, {"cs": set(), "mosi": 0, "cap": False})
-
-    f = 16
-    for i in range(32):                            # SRAM READ scratch, f-16..f+15
-        at(i)["cs"].add("cs_sram_n"); at(i)["mosi"] = (sram_rd >> (31 - i)) & 1
-    for x in range(f + 16, f + 24):                # SRAM drives c[7:0]
-        at(x)["cs"].add("cs_sram_n")
-    for x in range(f + 17, f + 25):                # relay c onto mosi f+18..f+25
-        at(x)["cap"] = True
-    for x in range(f + 18, f + 26):
-        at(x)["mosi"] = "d"
-    w_last = f + 26 + 48 * 7 + 39
-    for x in range(f, w_last):                     # flash READ: cmd + data stream
-        at(x)["cs"].add("cs_flash_n")
-    for r in range(8):
-        w = f + 26 + 48 * r
-        j = (w + 32 - (f + 34)) // 8
-        assert j == GLYPH_OFS + GLYPH_STRIDE * r
-        for i in range(32):
-            x = w + i
-            at(x)["cs"].add("cs_sram_n")
-            at(x)["mosi"] = ("addr", r, 31 - i)
-        for i in range(8):
-            at(w + 32 + i)["cs"].add("cs_sram_n"); at(w + 32 + i)["mosi"] = "d"
-            at(w + 31 + i)["cap"] = True
-    n = max(sched) + 1
-    for x in range(n):
-        s = at(x)
-        mo = s["mosi"]
-
-        def out(v, s=s, mo=mo):
-            o = {cs: 0 for cs in s["cs"]}
-            if mo == "d":
-                o["mosi"] = v["d"]
-            elif isinstance(mo, tuple):
-                _, r, b = mo
-                a = (0x02 << 24) | FB | v["row"] << 9 | r << 6 | v["col"]
-                o["mosi"] = (a >> b) & 1
-            else:
-                o["mosi"] = mo
-            return o
-
-        def step(v, m, cap=s["cap"]):
-            v = {k: x for k, x in v.items() if k != "d"}
-            if cap:
-                v["d"] = m
-            return v
-
-        c.op(out, step=step, note=f"glyph {x}")
-    return n
-
-
-def vblank(c):
-    """Once-per-frame receive-and-draw. Both paths take the same cycles."""
-    c.spi_const("cs_uart_n", uart_cmd(9, 1), 8)            # RXLVL
-    c.spi_read("cs_uart_n", "n", 8)
-    c.op({}, step=lambda v, m: ({}, "nochar") if v["n"] == 0 else {}, note="any?")
-    start = len(c.ins)
-    c.spi_const("cs_uart_n", uart_cmd(0, 1), 8)            # RHR -> c
-    c.spi_read("cs_uart_n", "c", 8)
-    c.spi_const("cs_sram_n", (0x02 << 24) | SCRATCH, 32)   # c -> scratch
-    c.spi_var("cs_sram_n", "c", 8, keep=False)
-    c.op({})
-    c.spi_const("cs_sram_n", (0x03 << 24) | CURSOR, 32)    # cursor -> vars
-    c.op({"cs_sram_n": 0})                                 # latency
-    for i in range(11):
-        last = i == 10
-
-        def step(v, m, i=i):
-            if i < 6:
-                v = {"col": (0 if i == 0 else v["col"]) << 1 | m}
-                if i == 5 and v["col"] >= COLS:
-                    v["col"] = 0
-            else:
-                v = {**v, "row": (0 if i == 6 else v["row"]) << 1 | m}
-                if i == 10 and v["row"] >= TROWS:
-                    v["row"] = 0
-            return v
-        c.op({} if last else {"cs_sram_n": 0}, step=step, note=f"cursor bit {i}")
-    glyph(c)
-
-    def adv(v, m):
-        col, row = v["col"] + 1, v["row"]
-        if col == COLS:
-            col, row = 0, (row + 1) % TROWS
-        return {"cur": col << 10 | row << 5}
-    c.op({}, step=adv, note="advance")
-    c.spi_const("cs_sram_n", (0x02 << 24) | CURSOR, 32)
-    c.spi_var("cs_sram_n", "cur", 16, keep=False)
-    c.op({}, jump="after")
-    n = len(c.ins) - start
-    c.label("nochar")
-    c.idle(n - 1)
-    c.op({}, jump="after")
-    c.label("after")
 
 
 def build():
     c = wasm.Code()
     c.op({}, note="reset")
     c.idle(4)
-    uart_write(c, 3, 0x80)                 # LCR: divisor latch
+    uart_write(c, 3, 0x80)             # LCR: divisor latch
     uart_write(c, 0, DIVISOR & 0xFF)
     uart_write(c, 1, DIVISOR >> 8)
-    uart_write(c, 3, 0x03)                 # 8N1
-    uart_write(c, 2, 0x07)                 # FIFOs on, reset
-    c.spi_const("cs_sram_n", ((0x02 << 24) | CURSOR) << 16, 48)   # cursor = 0,0
+    uart_write(c, 3, 0x03)             # 8N1
+    uart_write(c, 2, 0x07)             # FIFOs on, reset
+    c.spi_const("cs_sram_n", (WR << 24 | REC) << 24, 56)   # record = cell 0
     c.op({}, jump="frame")
     c.label("frame")
-    f0 = len(c.ins)
-    vblank(c)
-    used = len(c.ins) - f0 - (c.labels["after"] - c.labels["nochar"])
     blank = TOP * wasm.LINE
-    assert used < blank, used
+    used, k = 0, 0
+    while True:
+        f0 = len(c.ins)
+        cost = slot(c, k)
+        if used + 2 * cost > blank:
+            used += cost
+            break
+        used += cost
+        k += 1
     c.idle(blank - used)
     for line in range(TOP, wasm.LINES):
         c.idle(wasm.HSYNC)
         addr = FB + (line - TOP) * PITCH
-        c.spi_const("cs_sram_n", (0x03 << 24) | addr, 32)
+        c.spi_const("cs_sram_n", (RD << 24) | addr, 32)
         c.idle(BYTES * 8, cs_sram_n=0)
         c.idle(wasm.LINE - wasm.HSYNC - 32 - BYTES * 8 - 1)
         c.op({}, jump="frame" if line == wasm.LINES - 1 else None)
+    print(k + 1, "slots of", cost, "cycles")
     return c
-
-
-def font_hex(path):
-    g = glyphs()
-    mem = bytearray(b"\xff" * (256 * 64))
-    for ch in range(256):
-        for r in range(8):
-            mem[ch * 64 + GLYPH_OFS + GLYPH_STRIDE * r] = g.get(ch, [0] * 8)[r]
-    pathlib.Path(path).write_text("".join(f"{b:02x}\n" for b in mem))
 
 
 if __name__ == "__main__":
@@ -191,5 +226,8 @@ if __name__ == "__main__":
     out.mkdir(exist_ok=True)
     a = build().assemble()
     a.write(out / "vt")
-    font_hex(out / "font.hex")
+    mem = flash_image()
+    (out / "flash.bin").write_bytes(mem)
+    h = mem.hex()
+    (out / "flash.hex").write_text("\n".join(h[i:i + 2] for i in range(0, len(h), 2)) + "\n")
     print(len(a), "states")
