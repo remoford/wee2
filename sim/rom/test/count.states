@@ -1,0 +1,10 @@
+# ROM compiler end-to-end test: spare[2:0] counts 0..7, led0 toggles each state.
+reset:                                   -> c0
+c0:                     led0=1           -> c1
+c1: spare0=1                             -> c2
+c2:          spare1=1   led0=1           -> c3
+c3: spare0=1 spare1=1                    -> c4
+c4:                   spare2=1 led0=1    -> c5
+c5: spare0=1          spare2=1           -> c6
+c6:          spare1=1 spare2=1 led0=1    -> c7
+c7: spare0=1 spare1=1 spare2=1           -> c0
