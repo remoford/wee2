@@ -15,7 +15,12 @@
 //   0 data ready, 5 THR empty, 6 transmitter empty. TXLVL = free TX spaces.
 // GPIO: IODir bit = 1 drives IOState bit; 0 leaves the pin high-Z (inputs read
 //   the pin). Modem-pin functions (IOControl) are not modelled.
-// Not modelled: interrupts (nIRQ stays high-Z), RTS/CTS, parity, I2C mode.
+// Flow control: LCR=BFh exposes EFR at 2 (bit 4 enhanced, 6 auto-RTS,
+//   7 auto-CTS). With EFR[4] and MCR[2], 6 is TCR (halt [3:0], resume [7:4],
+//   in units of 4 characters) and 7 is TLR (stored only). Auto-RTS raises nRTS
+//   when the RX FIFO reaches the halt level and lowers it at or below resume;
+//   auto-CTS starts no new character while nCTS is high.
+// Not modelled: interrupts (nIRQ stays high-Z), parity, Xon/Xoff, I2C mode.
 /* verilator lint_off UNUSEDSIGNAL */
 /* verilator lint_off MULTIDRIVEN */
 module SC16IS762IPW_128 (
@@ -26,7 +31,7 @@ module SC16IS762IPW_128 (
   inout wire nI2C_SPI, nIRQ, nRESET, nRTSA, nRTSB, n_c_SO
 );
   // ------------------------------------------------------------- registers
-  logic [7:0] lcr[2], mcr[2], ier[2], spr[2], dll[2], dlh[2];
+  logic [7:0] lcr[2], mcr[2], ier[2], spr[2], dll[2], dlh[2], efr[2], tcr[2], tlr[2];
   logic [7:0] iodir, iostate_out, ioctl;
   // 64-byte FIFOs as ring buffers (Icarus has no arrays of queues).
   logic [7:0] rxm[2][64], txm[2][64];
@@ -54,6 +59,15 @@ module SC16IS762IPW_128 (
   assign nGPIO7_RIA  = iodir[7] ? iostate_out[7] : 1'bz;
 
   logic tx_busy[2];
+  logic rts_q[2];                    // nRTS level (0 = ready to receive)
+  assign nRTSA = rts_q[0];
+  assign nRTSB = rts_q[1];
+  function automatic bit tcr_on(int ch); return efr[ch][4] && mcr[ch][2]; endfunction
+  function automatic void flow(int ch);
+    if (!efr[ch][6]) rts_q[ch] = 0;
+    else if (rxn[ch] >= 4 * tcr[ch][3:0]) rts_q[ch] = 1;
+    else if (rxn[ch] <= 4 * tcr[ch][7:4]) rts_q[ch] = 0;
+  endfunction
   logic [7:0] lsr0, lsr1;
 
   function automatic logic [7:0] lsr(int ch);
@@ -63,7 +77,7 @@ module SC16IS762IPW_128 (
 
   task automatic do_reset();
     for (int c = 0; c < 2; c++) begin
-      lcr[c] = 8'h1D; mcr[c] = 0; ier[c] = 0; spr[c] = 0; dll[c] = 0; dlh[c] = 0;
+      lcr[c] = 8'h1D; efr[c] = 0; tcr[c] = 0; tlr[c] = 0; rts_q[c] = 0; mcr[c] = 0; ier[c] = 0; spr[c] = 0; dll[c] = 0; dlh[c] = 0;
       rxh[c] = 0; rxn[c] = 0; txh[c] = 0; txn[c] = 0;
     end
     iodir = 0; iostate_out = 0; ioctl = 0;
@@ -74,6 +88,9 @@ module SC16IS762IPW_128 (
   function automatic logic [7:0] rd(int ch, int a);
     if (lcr[ch][7] && a == 0) return dll[ch];
     if (lcr[ch][7] && a == 1) return dlh[ch];
+    if (lcr[ch] == 8'hBF && a == 2) return efr[ch];
+    if (tcr_on(ch) && a == 6) return tcr[ch];
+    if (tcr_on(ch) && a == 7) return tlr[ch];
     case (a)
       0: return rxn[ch] ? rxm[ch][rxh[ch]] : 8'h00;   // peek; popped once sent
       1: return ier[ch];
@@ -96,10 +113,14 @@ module SC16IS762IPW_128 (
     if ($test$plusargs("UARTDBG")) $display("%t uart wr ch%0d a%0d %h", $realtime, ch, a, d);
     if (lcr[ch][7] && a == 0) dll[ch] = d;
     else if (lcr[ch][7] && a == 1) dlh[ch] = d;
+    else if (lcr[ch] == 8'hBF && a == 2) begin efr[ch] = d; void'(flow(ch)); end
+    else if (lcr[ch] == 8'hBF) ;
+    else if (tcr_on(ch) && a == 6) tcr[ch] = d;
+    else if (tcr_on(ch) && a == 7) tlr[ch] = d;
     else case (a)
       0: push(1, ch, d);
       1: ier[ch] = d;
-      2: begin if (d[1]) rxn[ch] = 0; if (d[2]) txn[ch] = 0; end
+      2: begin if (d[1]) rxn[ch] = 0; if (d[2]) txn[ch] = 0; void'(flow(ch)); end
       3: lcr[ch] = d;
       4: mcr[ch] = d;
       7: spr[ch] = d;
@@ -132,7 +153,7 @@ module SC16IS762IPW_128 (
       end else if (cmd[7]) begin
         // a whole byte went out: consume it if it came from the RX FIFO
         if (cmd[6:3] == 0 && !lcr[cmd[2:1]][7] && rxn[cmd[2:1]] != 0)
-          void'(pop(0, cmd[2:1]));
+          begin void'(pop(0, cmd[2:1])); void'(flow(cmd[2:1])); end
         dout = rd(cmd[2:1], cmd[6:3]);
       end else begin
         wr(cmd[2:1], cmd[6:3], sh);
@@ -163,6 +184,7 @@ module SC16IS762IPW_128 (
     logic [7:0] b;
     forever begin
       wait (txn[ch] != 0 && bit_clocks(ch) != 0);
+      if (efr[ch][7]) wait ((ch == 0 ? nCTSA : nCTSB) !== 1'b1);
       tx_busy[ch] = 1;
       b = pop(1, ch);
       for (int i = -1; i <= nbits(ch); i++) begin       // start, data, stop
@@ -188,6 +210,7 @@ module SC16IS762IPW_128 (
         end
         xtal(bit_clocks(ch));                           // stop bit
         push(0, ch, b);
+        void'(flow(ch));
         if ($test$plusargs("UARTDBG")) $display("%t uart rx ch%0d %h", $realtime, ch, b);
       end
     end
