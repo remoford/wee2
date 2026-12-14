@@ -30,8 +30,8 @@ module tb_smoke;
     wr(22'h5555,16'hAA); wr(22'h2AAA,16'h55); wr(22'h5555,16'h80);
     wr(22'h5555,16'hAA); wr(22'h2AAA,16'h55); wr(22'h000,16'h30);
     rd(22'h123, v);            if (v !== 16'hFFFF) begin fails++; $display("sector erase %h", v); end
-    for (int i = 7; i >= 0; i--) begin ds = 8'hA5 >> i; #5 sh=1; #5 sh=0; end
+    for (int i = 7; i >= 0; i--) begin ds = 1'((8'hA5 >> i) & 1); #5 sh=1; #5 sh=0; end
     #5 stc=1; #5 stc=0; #1;    if (q !== 8'hA5) begin fails++; $display("595 %h", q); end
-    $display(fails ? "FAIL (%0d)" : "PASS", fails); $finish;
+    if (fails) $display("FAIL (%0d)", fails); else $display("PASS"); $finish;
   end
 endmodule

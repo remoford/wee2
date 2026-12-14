@@ -38,7 +38,8 @@ module SST39VF6401B_70_4I_EKE #(parameter string INIT_FILE = "") (
   // 4 got 80, 5 got 80+AA, 6 got 80+AA+55 (erase select)
   int st = 0;
   wire [15:0] lo = a[15:0];
-  always @(posedge nWE) if (!nCE && nRST) begin
+  always @(posedge nWE or negedge nRST) if (!nRST) st <= 0;
+  else if (!nCE) begin
     if (din[7:0] == 8'hF0) st <= 0;
     else case (st)
       0: st <= (lo == 16'h5555 && din[7:0] == 8'hAA) ? 1 : 0;
@@ -60,5 +61,4 @@ module SST39VF6401B_70_4I_EKE #(parameter string INIT_FILE = "") (
       default: st <= 0;
     endcase
   end
-  always @(negedge nRST) st <= 0;
 endmodule

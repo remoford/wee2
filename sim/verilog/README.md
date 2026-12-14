@@ -68,7 +68,16 @@ Limitations:
 
 ## Running
 
-Not installed in the IDE workspace; install Verilator ≥ 5 (for `--timing`) or Icarus.
+Needs Verilator ≥ 5 (for `--timing`) or Icarus. In the atopile IDE workspace
+(Debian, no root), install both into `~/.local/eda` and load them:
+
+```sh
+bash scripts/install_eda.sh
+source ~/.local/eda/env.sh
+```
+
+Verified there: the smoke test prints `PASS` in Verilator 5.032 and Icarus 12.0,
+and `wee2_top` elaborates in both (`verilator --lint-only --timing --top wee2_top …`).
 
 Smoke test:
 

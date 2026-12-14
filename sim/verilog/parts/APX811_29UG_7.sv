@@ -11,7 +11,7 @@ module APX811_29UG_7 #(parameter longint T_RESET_NS = 240_000_000) (
   initial begin
     forever begin
       r = 1'b0;
-      wait (nMR === 1'b1 || nMR === 1'bz);
+      wait (nMR !== 1'b0);  // released (high, or floating: MR# has an internal pull-up)
       #(T_RESET_NS * 1ns);
       r = 1'b1;
       @(negedge nMR);
