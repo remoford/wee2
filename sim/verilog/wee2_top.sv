@@ -115,6 +115,65 @@ module wee2_top;
   wire xtal_load_i_power_power;
   wire xtal_load_o_power_power;
 
+  // Rails and pull resistors.
+  assign gnd = 1'b0;
+  assign vcc = 1'b1;
+  assign (weak0, weak1) n_19 = 1'b0;  // pull-down R62
+  assign (weak0, weak1) n_3 = 1'b1;  // pull-up R44
+  assign (weak0, weak1) n_7 = 1'b1;  // pull-up R43
+  assign (weak0, weak1) A5 = 1'b0;  // pull-down R60
+  assign (weak0, weak1) B5 = 1'b0;  // pull-down R61
+  assign (weak0, weak1) REF = 1'b0;  // pull-down R63
+  assign (weak0, weak1) STCP = 1'b0;  // pull-down R57
+  assign (weak0, weak1) addr[0] = 1'b0;  // pull-down R2
+  assign (weak0, weak1) addr[1] = 1'b0;  // pull-down R3
+  assign (weak0, weak1) addr[2] = 1'b0;  // pull-down R4
+  assign (weak0, weak1) addr[3] = 1'b0;  // pull-down R5
+  assign (weak0, weak1) addr[4] = 1'b0;  // pull-down R6
+  assign (weak0, weak1) addr[5] = 1'b0;  // pull-down R7
+  assign (weak0, weak1) addr[6] = 1'b0;  // pull-down R8
+  assign (weak0, weak1) addr[7] = 1'b0;  // pull-down R9
+  assign (weak0, weak1) addr[8] = 1'b0;  // pull-down R10
+  assign (weak0, weak1) addr[9] = 1'b0;  // pull-down R11
+  assign (weak0, weak1) addr[10] = 1'b0;  // pull-down R12
+  assign (weak0, weak1) addr[11] = 1'b0;  // pull-down R13
+  assign (weak0, weak1) addr[12] = 1'b0;  // pull-down R14
+  assign (weak0, weak1) addr[13] = 1'b0;  // pull-down R15
+  assign (weak0, weak1) addr[14] = 1'b0;  // pull-down R16
+  assign (weak0, weak1) addr[15] = 1'b0;  // pull-down R17
+  assign (weak0, weak1) addr[16] = 1'b0;  // pull-down R18
+  assign (weak0, weak1) addr[17] = 1'b0;  // pull-down R19
+  assign (weak0, weak1) addr[18] = 1'b0;  // pull-down R20
+  assign (weak0, weak1) addr[19] = 1'b0;  // pull-down R21
+  assign (weak0, weak1) addr[20] = 1'b0;  // pull-down R22
+  assign (weak0, weak1) addr[21] = 1'b0;  // pull-down R23
+  assign (weak0, weak1) clk_fast_sel = 1'b0;  // pull-down R24
+  assign (weak0, weak1) cs_flash_n = 1'b1;  // pull-up R26
+  assign (weak0, weak1) cs_sram_n = 1'b1;  // pull-up R27
+  assign (weak0, weak1) cs_uart_n = 1'b1;  // pull-up R28
+  assign (weak0, weak1) miso = 1'b0;  // pull-down R29
+  assign (weak0, weak1) mr_n = 1'b1;  // pull-up R30
+  assign (weak0, weak1) nGPIO2_CDB = 1'b1;  // pull-up R47
+  assign (weak0, weak1) nGPIO3_RIB = 1'b1;  // pull-up R48
+  assign (weak0, weak1) nGPIO4_DSRA = 1'b1;  // pull-up R49
+  assign (weak0, weak1) nGPIO5_DTRA = 1'b1;  // pull-up R50
+  assign (weak0, weak1) nGPIO6_CDA = 1'b1;  // pull-up R51
+  assign (weak0, weak1) nGPIO7_RIA = 1'b1;  // pull-up R52
+  assign (weak0, weak1) nIRQ = 1'b1;  // pull-up R55
+  assign (weak0, weak1) nOE = 1'b1;  // pull-up R56
+  assign (weak0, weak1) nRESET = 1'b1;  // pull-up R64
+  assign (weak0, weak1) nWP = 1'b1;  // pull-up R42
+  assign (weak0, weak1) nor_oe_n = 1'b0;  // pull-down R31
+  assign (weak0, weak1) nor_ry_by_n = 1'b1;  // pull-up R32
+  assign (weak0, weak1) nor_we_n = 1'b1;  // pull-up R33
+  assign (weak0, weak1) peripherals_3 = 1'b1;  // pull-up R54
+  assign (weak0, weak1) peripherals_7_1 = 1'b1;  // pull-up R53
+  assign (weak0, weak1) prog_n = 1'b1;  // pull-up R34
+  assign (weak0, weak1) ps2_clk = 1'b1;  // pull-up R45
+  assign (weak0, weak1) ps2_data = 1'b1;  // pull-up R46
+  assign (weak0, weak1) sck = 1'b0;  // pull-down R35
+  assign (weak0, weak1) sync = 1'b1;  // pull-up R41
+
   // AV1: ps2_video.video_jack
   AV_5 AV1 (
     .pad_1     (gnd),  // pad 1
