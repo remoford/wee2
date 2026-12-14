@@ -93,9 +93,9 @@ module SC16IS762IPW_128 (
   endfunction
 
   task automatic wr(int ch, int a, logic [7:0] d);
-    if (lcr[ch][7] && a == 0) begin dll[ch] = d; return; end
-    if (lcr[ch][7] && a == 1) begin dlh[ch] = d; return; end
-    case (a)
+    if (lcr[ch][7] && a == 0) dll[ch] = d;
+    else if (lcr[ch][7] && a == 1) dlh[ch] = d;
+    else case (a)
       0: push(1, ch, d);
       1: ier[ch] = d;
       2: begin if (d[1]) rxn[ch] = 0; if (d[2]) txn[ch] = 0; end
