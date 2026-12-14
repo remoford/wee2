@@ -19,6 +19,7 @@
   section p { margin: 0 0 8px; color: var(--dim); font-size: 13px; }
   pre { margin: 0; background: #111316; border: 1px solid var(--edge); border-radius: 4px; padding: 6px 8px; height: 110px; overflow: auto; font: 12px/1.35 ui-monospace, monospace; white-space: pre-wrap; word-break: break-all; }
   .row { display: flex; gap: 6px; margin-top: 8px; }
+  select { background: #111316; color: var(--text); border: 1px solid var(--edge); border-radius: 4px; padding: 3px 4px; font: inherit; font-size: 13px; }
   input[type=text] { flex: 1; background: #111316; color: var(--text); border: 1px solid var(--edge); border-radius: 4px; padding: 5px 8px; font: 13px ui-monospace, monospace; }
   button { background: #2a2e36; color: var(--text); border: 1px solid var(--edge); border-radius: 4px; padding: 5px 10px; font: inherit; font-size: 13px; cursor: pointer; }
   button:hover { border-color: var(--accent); }
@@ -39,6 +40,10 @@
       <span id="status">loading…</span>
       <span>speed <b id="speed">–</b></span>
       <span>machine time <b id="mtime">–</b></span>
+      <label>keys go to <select id="keysto">
+        <option value="ps2">the PS/2 keyboard</option>
+        <option value="0">the DE-9 line (as if typed on the host)</option>
+        <option value="1">the USB console line</option></select></label>
       <label><input type="checkbox" id="sharp"> sharp pixels</label>
       <button id="reset">Power cycle</button>
     </div>
@@ -70,7 +75,7 @@ canvas.style.width = (W * 2) + 'px';
 canvas.style.height = Math.round(H * 2 / ASPECT) + 'px';
 document.getElementById('sharp').onchange = e => canvas.style.imageRendering = e.target.checked ? 'pixelated' : 'auto';
 
-let M, frameP, running = false, last = 0, carry = 0, done = 0, t0 = 0;
+let M, frameP, running = false, last = 0, carry = 0, done = 0, t0 = 0, textPort = 0;
 
 async function fetchImage(name) {
   const r = await fetch(name + '.gz');
@@ -92,6 +97,9 @@ async function boot() {
     const p = M._malloc(b.length); M.HEAPU8.set(b, p);
     const k = M.stringToNewUTF8(key); M._w2_image(k, p, b.length); M._free(k);
   }
+  textPort = manifest.port || 0;
+  if (manifest.keys !== undefined) document.getElementById('keysto').value = String(manifest.keys);
+  if (manifest.note) document.querySelector('.sub').insertAdjacentHTML('beforeend', ' ' + manifest.note);
   M._w2_start(1000, manifest.baud || 9622);
   frameP = M._w2_frame();
   status(manifest.title || 'running');
@@ -155,7 +163,7 @@ document.getElementById('hostsend').onclick = () => { const i = document.getElem
 document.getElementById('hostin').onkeydown = e => { if (e.key === 'Enter') document.getElementById('hostsend').click(); };
 document.getElementById('consend').onclick = () => { const i = document.getElementById('conin'); send(1, i.value + '\r\n'); i.value = ''; };
 document.getElementById('conin').onkeydown = e => { if (e.key === 'Enter') document.getElementById('consend').click(); };
-document.getElementById('demo').onclick = () => send(0,
+document.getElementById('demo').onclick = () => send(textPort,
   'wee2: a computer with no processor.\r\n' +
   'Its CPU is a lookup table in two NOR flashes,\r\nand this terminal is the table\'s program.\r\n\r\n' +
   'The quick brown fox jumps over the lazy dog.\r\n0123456789 !"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~\r\n');
@@ -175,6 +183,16 @@ const SC_E0 = { ArrowUp:0x75,ArrowDown:0x72,ArrowLeft:0x6B,ArrowRight:0x74,Home:
   Insert:0x70,Delete:0x71,ControlRight:0x14,AltRight:0x11 };
 function key(e, up) {
   if (!running) return;
+  const to = document.getElementById('keysto').value;
+  if (to !== 'ps2') {                 // typing straight down a serial line
+    if (up || e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = e.key === 'Enter' ? '\r' : e.key === 'Backspace' ? '\b' : e.key === 'Tab' ? '\t' :
+              e.key === 'Escape' ? '\x1b' : e.key.length === 1 ? e.key : null;
+    if (k === null) return;
+    e.preventDefault();
+    send(+to, k);
+    return;
+  }
   const c = SC[e.code], x = SC_E0[e.code];
   if (c === undefined && x === undefined) return;
   e.preventDefault();

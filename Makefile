@@ -5,8 +5,8 @@
 #   make sim             wee2sim, the standard simulation (cycle mode: the
 #                        board's Verilog without --timing, clocked from C++,
 #                        faster than real time; sim/cycle, sim/verilog/wee2_sim.sv)
-#   make sim-vt          the VT program on wee2sim; TEXT from the host on the
-#                        DE-9, FRAMES frames; the last frame to build/vt.pgm
+#   make sim-vt          the VT program on wee2sim; TEXT on the USB console
+#                        line (for now), FRAMES frames; the last frame to build/vt.pgm
 #   make sim-echo        the serial echo test (sim/rom/test/echo.py) on wee2sim
 #   make test            the part tests, and wee2sim against the reference
 #   make ref-vt          the VT program on the reference model (--timing)
@@ -63,7 +63,7 @@ sim: $(WEE2SIM)
 
 sim-vt: $(WEE2SIM) $(VT_OUT)/vt_lo.bin
 	$(WEE2SIM) +U3=$(VT_OUT)/vt_lo.bin +U4=$(VT_OUT)/vt_hi.bin +U10=$(VT_OUT)/flash.bin \
-	  +T_RESET_NS=1000 --text '$(TEXT)' --frames $(FRAMES) --pgm $(B)/vt.pgm
+	  +T_RESET_NS=1000 --console '$(TEXT)' --frames $(FRAMES) --pgm $(B)/vt.pgm
 
 sim-echo: $(WEE2SIM) $(T_OUT)/echo_lo.bin
 	$(WEE2SIM) +U3=$(T_OUT)/echo_lo.bin +U4=$(T_OUT)/echo_hi.bin +T_RESET_NS=1000 \
@@ -122,7 +122,9 @@ $(WEB)/index.html: sim/web/index.html
 $(WEB)/roms.json: $(VT_OUT)/vt_lo.bin
 	mkdir -p $(WEB)
 	for f in vt_lo vt_hi flash; do gzip -9 -c $(VT_OUT)/$$f.bin > $(WEB)/$$f.bin.gz; done
-	printf '{"title": "the VT program", "baud": 9622,\n "images": {"U3": "vt_lo.bin", "U4": "vt_hi.bin", "U10": "flash.bin"}}\n' > $@
+	printf '%s\n' '{"title": "the terminal (an early version)", "baud": 9622, "port": 1, "keys": 1,' \
+	  ' "note": "This early terminal reads text from the USB console line; it has no keyboard support yet, so your typing goes down that line.",' \
+	  ' "images": {"U3": "vt_lo.bin", "U4": "vt_hi.bin", "U10": "flash.bin"}}' > $@
 web: $(WEB)/wee2.js $(WEB)/index.html $(WEB)/roms.json
 serve: web
 	cd $(WEB) && $(PYTHON) -m http.server 8000

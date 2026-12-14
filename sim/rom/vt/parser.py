@@ -3,25 +3,24 @@
 Each entry (32 bytes at enc(state) | byte << 8) holds three SRAM write
 commands: the next state into the parser record PR, an absolute cursor into
 REC (or scratch), and the action byte into REC+1 for the draw lookup.
-States use the R0 values a cursor never takes (vt.FREE_R0). An absolute
-move writes the logical (row, col) with action ABS; vt's fix lookup maps it.
+States live where draw-table cells would exceed the screen (A23..A16 >= 0xB1).
 
 Handled: printable, CR, LF, BS; ESC [ row ; col H|f (1-based, clamped);
 ESC [ A/B/C/D (one step, count ignored); other CSI finals ignored.
 """
-from vt import COLS, TROWS, REC, SCRATCH, PR, WR, FREE_R0, ABS
+from vt import COLS, TROWS, REC, SCRATCH, PR, WR
 
 GROUND, ESC, IGN = "G", "E", "I"
 NOP, CUU, CUD, CUF, CUB, CR, LF = 0x00, 0x01, 0x02, 0x03, 0x08, 0x0D, 0x0A
 STATES = [GROUND, ESC, IGN] + [("R", v) for v in range(31)] + \
          [("C", r, v) for r in range(TROWS) for v in range(10)]
 INDEX = {s: i for i, s in enumerate(STATES)}
-assert len(STATES) <= len(FREE_R0) * 8
+assert len(STATES) <= 79 * 8
 
 
 def enc(s):
     i = INDEX[s]
-    return FREE_R0[i // 8], (i % 8) << 5
+    return 0xB1 + i // 8, (i % 8) << 5
 
 
 def step(s, b):
@@ -43,7 +42,7 @@ def step(s, b):
         if b == 0x3B:
             return ("C", row, 0), NOP, None
         if b in (0x48, 0x66):
-            return GROUND, ABS, (row, 0)
+            return GROUND, NOP, row * COLS
         act = {0x41: CUU, 0x42: CUD, 0x43: CUF, 0x44: CUB}.get(b)
         if act is not None:
             return GROUND, act, None
@@ -54,9 +53,9 @@ def step(s, b):
         if v == 0:
             return ("C", row, d), NOP, None
         col = min(10 * v + d, COLS)
-        return IGN, ABS, (row, col - 1)     # written now; final ignored
+        return IGN, NOP, row * COLS + col - 1     # written now; final ignored
     if b in (0x48, 0x66):
-        return GROUND, ABS, (row, max(v, 1) - 1)
+        return GROUND, NOP, row * COLS + max(v, 1) - 1
     return (GROUND if final else IGN), NOP, None
 
 
@@ -72,6 +71,6 @@ def fill(mem):
             if cell is None:
                 e[8:15] = bytes([WR, SCRATCH >> 16, SCRATCH >> 8 & 0xFF, SCRATCH & 0xFF, 0, 0, 0])
             else:
-                e[8:15] = bytes([WR, REC >> 16, REC >> 8 & 0xFF, REC & 0xFF, cell[0] << 3 | cell[1] >> 3, act, (cell[1] & 7) << 5])
+                e[8:15] = bytes([WR, REC >> 16, REC >> 8 & 0xFF, REC & 0xFF, cell >> 3, act, (cell & 7) << 5])
             e[16:21] = bytes([WR, REC >> 16, REC >> 8 & 0xFF, (REC + 1) & 0xFF, act])
             mem[a:a + 32] = e
