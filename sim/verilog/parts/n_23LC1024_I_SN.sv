@@ -32,7 +32,10 @@ module n_23LC1024_I_SN #(parameter string INIT_FILE = "") (
   // SO valid ~15 ns after SCK falls (datasheet tV <= 25 ns). The registers
   // latch miso on the clock edge just before SCK falls, so they capture the
   // bit driven during the previous cycle, as on the board.
-  assign #15 SO_SIO1 = (so_en && !nCS) ? so_bit : 1'bz;
+  wire so_on, so_d;
+  assign #15 so_on = so_en && !nCS;
+  assign #15 so_d = so_bit;
+  assign SO_SIO1 = so_on ? so_d : 1'bz;
 
   initial begin
     for (int i = 0; i < 131072; i++) mem[i] = 8'h00;
