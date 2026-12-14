@@ -57,7 +57,7 @@
     .outline:       GEOM::RectangularBoardShape {
         .x                 &= 82mm
         .y                 &= 67mm
-        .corner_radius     &= 3mm
+        .corner_radius     &= 0mm
         .dimension_markers &= true
     }
     .mounting_hole: [4]ELEC::MountingHole
