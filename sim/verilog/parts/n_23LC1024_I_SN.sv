@@ -48,9 +48,13 @@ module n_23LC1024_I_SN #(parameter string INIT_FILE = "") (
     begin : load
       // Cycle mode: a binary image (little-endian words for the NORs),
       // handed over by the C++ harness under this instance's name.
-      static string path = $sformatf("%m");
-      static string key = "";
-      static int cut = 0, h, n;
+      // (Set here, not by static initializers: those run once per program,
+      // and the browser powers on a new machine in the same program.)
+      string path, key;
+      int cut, h, n;
+      path = $sformatf("%m");
+      key = "";
+      cut = 0;
       for (int i = 0; i < path.len() - 5; i++) if (path[i] == ".") cut = i + 1;
       key = path.substr(cut, path.len() - 6);
       h = wee2_image_open(key);

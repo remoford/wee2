@@ -19,12 +19,14 @@ EMSCRIPTEN_KEEPALIVE void w2_image(const char *key, uint8_t *p, int n) {
 EMSCRIPTEN_KEEPALIVE void w2_start(int t_reset_ns, int baud) {
   t_reset = "+T_RESET_NS=" + std::to_string(t_reset_ns);
   static char prog[] = "wee2";
-  static char *argv[] = {prog, (char *)t_reset.c_str(), nullptr};
+  char *argv[] = {prog, (char *)t_reset.c_str(), nullptr};   // built each power-on
   w = new Wee2(2, argv);
   w->set_baud(baud, baud);
   w->clock();                     // the models load their images now
   Wee2::free_images();
 }
+// Power off: the machine and its memories are gone (w2_image and w2_start again).
+EMSCRIPTEN_KEEPALIVE void w2_stop() { delete w; w = nullptr; }
 // Run n machine clocks; returns the number of complete frames so far.
 EMSCRIPTEN_KEEPALIVE int w2_run(int n) { w->run(n); return (int)w->frames; }
 EMSCRIPTEN_KEEPALIVE const uint8_t *w2_frame() { return w->frame.data(); }

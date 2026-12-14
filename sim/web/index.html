@@ -42,7 +42,7 @@
         <option value="1">the USB console line</option></select></label>
       <label><input type="checkbox" id="realtime" checked> real time</label>
       <label><input type="checkbox" id="sharp"> sharp pixels</label>
-      <button id="reset">Power cycle</button>
+      <button id="power">Power off</button>
     </div>
   </div>
   <div>
@@ -72,7 +72,7 @@ canvas.style.width = (W * 2) + 'px';
 canvas.style.height = Math.round(H * 2 / ASPECT) + 'px';
 document.getElementById('sharp').onchange = e => canvas.style.imageRendering = e.target.checked ? 'pixelated' : 'auto';
 
-let M, frameP, running = false, last = 0, carry = 0, done = 0, t0 = 0, textPort = 0;
+let M, frameP, images = {}, manifest, running = false, last = 0, carry = 0, done = 0, t0 = 0, textPort = 0;
 
 async function fetchImage(name) {
   const r = await fetch(name + '.gz');
@@ -87,20 +87,34 @@ async function fetchImage(name) {
 }
 async function boot() {
   status('loading the ROM images…');
-  const manifest = await (await fetch('roms.json')).json();
+  manifest = await (await fetch('roms.json')).json();
   M = await Wee2Module();
-  for (const [key, file] of Object.entries(manifest.images)) {
-    const b = await fetchImage(file);
+  for (const [key, file] of Object.entries(manifest.images)) images[key] = await fetchImage(file);
+  textPort = manifest.port || 0;
+  if (manifest.keys !== undefined) document.getElementById('keysto').value = String(manifest.keys);
+  powerOn();
+}
+// Power on: a new machine, its memories loaded afresh, the reset supervisor's
+// hold, then the program from its first state.
+function powerOn() {
+  for (const [key, b] of Object.entries(images)) {
     const p = M._malloc(b.length); M.HEAPU8.set(b, p);
     const k = M.stringToNewUTF8(key); M._w2_image(k, p, b.length); M._free(k);
   }
-  textPort = manifest.port || 0;
-  if (manifest.keys !== undefined) document.getElementById('keysto').value = String(manifest.keys);
   M._w2_start(1000, manifest.baud || 9622);
   frameP = M._w2_frame();
   status(manifest.title || 'running');
-  running = true; last = performance.now(); t0 = last; done = 0;
+  document.getElementById('power').textContent = 'Power off';
+  running = true; last = performance.now(); carry = 0; done = 0;
   requestAnimationFrame(tick);
+}
+function powerOff() {
+  running = false;
+  M._w2_stop();
+  g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
+  status('off');
+  document.getElementById('speed').textContent = '–';
+  document.getElementById('power').textContent = 'Power on';
 }
 function status(s) { document.getElementById('status').textContent = s; }
 
@@ -161,7 +175,7 @@ function pump() {
   }
   while ((b = M._w2_recv(1)) >= 0) show(conlog, printable(b));
 }
-function send(port, s) { for (const c of new TextEncoder().encode(s)) M._w2_send(port, c); }
+function send(port, s) { if (!running) return; for (const c of new TextEncoder().encode(s)) M._w2_send(port, c); }
 document.getElementById('hostsend').onclick = () => { const i = document.getElementById('hostin'); send(0, i.value + '\r\n'); i.value = ''; };
 document.getElementById('hostin').onkeydown = e => { if (e.key === 'Enter') document.getElementById('hostsend').click(); };
 document.getElementById('consend').onclick = () => { const i = document.getElementById('conin'); send(1, i.value + '\r\n'); i.value = ''; };
@@ -170,7 +184,7 @@ document.getElementById('demo').onclick = () => send(textPort,
   'wee2: a computer with no processor.\r\n' +
   'Its CPU is a lookup table in two NOR flashes,\r\nand this terminal is the table\'s program.\r\n\r\n' +
   'The quick brown fox jumps over the lazy dog.\r\n0123456789 !"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~\r\n');
-document.getElementById('reset').onclick = () => location.reload();
+document.getElementById('power').onclick = () => { if (!M) return; running ? powerOff() : powerOn(); };
 
 // --- the PS/2 keyboard: browser key codes to scan code set 2 ---
 const SC = {
