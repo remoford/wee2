@@ -42,14 +42,17 @@ Should:
 6. **Keep 555H and 2AAH common to both NORs** in any change to the address
    bus's permutation; `sim/prog/gen_prog_test.py` checks it (section 5).
 7. **USB D+/D-:** confirm the pair's routing for about 90 Ω differential.
+8. **Signal integrity** (section 4): when re-routing for item 1, keep inner 1
+   a solid ground plane under the top layer's clocks and buses; route
+   `clk_fast_sel` and `reset_n` away from `clk_2x`.
 
 Could:
 
-8. **UART tCSS** (70 against 100 ns): for example, delay the UART's chip
+9. **UART tCSS** (70 against 100 ns): for example, delay the UART's chip
    select by half a clock with a flip-flop (section 6).
-9. **The AP2112K's heat** (+63 to +72 °C): if the board will be closed in a
+10. **The AP2112K's heat** (+63 to +72 °C): if the board will be closed in a
    case, a SOT-89 or SOT-223 regulator, or copper under it.
-10. **SW1 do-not-place** (the out-of-spec fast clock): saves $11.88.
+11. **SW1 do-not-place** (the out-of-spec fast clock): saves $11.88.
 
 ## 1. Blocking: the FT2232H's channel B pins are outputs by default
 
@@ -229,6 +232,43 @@ pin 18).
 | SC16IS762: tCSS | 100 ns | about 70 ns | **short** (section 6) |
 | SC16IS762: tCSW (CS high) | 200 ns | 2 clocks if software keeps it | software |
 | '16374 hold (1.9 ns) against the NOR's tOH (0 ns min) | | | formally unmet at the fastest corner; in practice the NOR's outputs don't move for many ns after an address change |
+
+### Signal integrity (from the gerbers' tracks, by net)
+
+All four layers carry signals: 3209 mm on top, 1425 mm on inner 1 (with
+ground pours), 1158 mm on inner 2 (3.3 V pours), 2847 mm on bottom. In
+JLC04161H-3313, top and inner 1 (and inner 2 and bottom) are 0.1 mm apart,
+tightly coupled; the inner layers are 1.27 mm apart. Measured, for clock
+and control nets: the length beside another net on the same layer (edge gap
+≤ 0.25 mm), and directly over or under one on the tightly coupled layer
+(≤ 0.25 mm), both parallel.
+
+| net | length | beside | over/under | main neighbours |
+|---|---|---|---|---|
+| P2CLK (register clock) | 105 mm | 3.6 mm | 11.1 mm | data[12] 4.6, sync 2.7, data[31] 2.7 |
+| clk_2x (14.318 MHz) | 123 mm | 32 mm | 12.7 mm | reset_n 18.5 beside; clk_fast_sel 10.2 over/under |
+| SCK | 196 mm | 6.7 mm | 22.7 mm | MISO 7.4-7.9 over/under |
+| STCP, the CS lines, PROG, MR, WE# | 46-129 mm | 0-19 mm | 1-16 mm | assorted |
+
+With LVC edges of about 1 ns, crosstalk reaches its full value only over
+about 75 mm of coupling; these stretches are 4-20 mm, so the estimates are
+tens of mV against LVC noise margins of about 0.8 V. The data and address
+buses matter least: they're sampled only at the register clock edge, about
+63 ns after they settle.
+
+The weak spots are high-impedance nets beside a busy one:
+
+- **`clk_fast_sel`**, held only by 10 kΩ, runs 10 mm over/under `clk_2x`:
+  about 0.5 pF against about 7 pF gives spikes of about 0.25 V at each
+  oscillator edge, a third of the threshold. The closest margin found.
+- **`reset_n`** beside `clk_2x` for 18.5 mm: driven hard by the APX811, so
+  under 0.1 V.
+- **MISO under SCK:** sampled as SCK falls; held only by 47 kΩ when no device
+  drives it. About 0.05 V.
+
+More likely than crosstalk: **ground bounce**. Signals on every layer
+leave the returns partial pours, and each '16374 can switch 16 outputs at
+once; U6 has no nearby decoupling.
 
 ### Video, power, mechanical
 
