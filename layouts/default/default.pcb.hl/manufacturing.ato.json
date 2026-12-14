@@ -3,7 +3,7 @@
   "schema_version": 0,
   "layer": "manufacturing",
   "created_at": "2026-12-13T11:56:46Z",
-  "high_water_mark": "2026-12-14T05:17:56Z",
+  "high_water_mark": "2026-12-14T05:20:29Z",
   "dirty": false,
   "record_count_total": 5245,
   "record_count_live": 5245
@@ -42793,23 +42793,6 @@
   "__type__": "Type:ll.Op",
   "op": "create",
   "timestamp": "1970-01-01T00:00:00Z",
-  "id": "5gn7yux8xG5VNvR0xV6LxA",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 36500000000,
-    "y_pm": 10250000000,
-    "rotation_deg": 0,
-    "manufacturer": "YXC Crystal Oscillators",
-    "mpn": "X322512MSB4SI",
-    "distributor": "lcsc",
-    "distributor_id": "C9002",
-    "id": "5gn7yux8xG5VNvR0xV6LxA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
   "id": "4JTRrx0IqM-YmMhSHxgiuw",
   "object": {
     "__type__": "Type:pcb.manufacturing.PatternOperation",
@@ -43047,36 +43030,6 @@
     "layer": "@manufacturing:3yMLSWFdF1MH1YDDPW_aYQ",
     "shape": "@shape:-6O9CZw0wc8LnnDi08PBwA",
     "id": "AAmpHFT_MVQwj-3nfSYtUg"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "_eDu3apyjHu5sxMb2gnMGg",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 37500000000,
-    "y_pm": -30000000000,
-    "rotation_deg": 0,
-    "id": "_eDu3apyjHu5sxMb2gnMGg"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "7OVwOiCM5Sv7KsHeWPLEig",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 100000000,
-    "y_pm": 20800000000,
-    "rotation_deg": 0,
-    "manufacturer": "Murata Electronics",
-    "mpn": "GRM155R71A104KA01D",
-    "distributor": "lcsc",
-    "distributor_id": "C71687",
-    "id": "7OVwOiCM5Sv7KsHeWPLEig"
   }
 }{
   "__type__": "Type:ll.Op",
@@ -55371,2752 +55324,6 @@
   "__type__": "Type:ll.Op",
   "op": "create",
   "timestamp": "1970-01-01T00:00:00Z",
-  "id": "FbaMOiY7qzJSu1LFCM3Nyw",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 33150000000,
-    "y_pm": 8700000000,
-    "rotation_deg": 0,
-    "manufacturer": "Samsung Electro-Mechanics",
-    "mpn": "CL10A475KP8NNNC",
-    "distributor": "lcsc",
-    "distributor_id": "C1705",
-    "id": "FbaMOiY7qzJSu1LFCM3Nyw"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "PmGWghlD_MZkL1aQKwXBzA",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 30400000000,
-    "y_pm": 8700000000,
-    "rotation_deg": 0,
-    "manufacturer": "Samsung Electro-Mechanics",
-    "mpn": "CL10A475KP8NNNC",
-    "distributor": "lcsc",
-    "distributor_id": "C1705",
-    "id": "PmGWghlD_MZkL1aQKwXBzA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "lER7hOYggVw3wL5iFwgHwg",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 32900000000,
-    "y_pm": -5650000000,
-    "rotation_deg": 0,
-    "manufacturer": "Murata Electronics",
-    "mpn": "GRM155R71A104KA01D",
-    "distributor": "lcsc",
-    "distributor_id": "C71687",
-    "id": "lER7hOYggVw3wL5iFwgHwg"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "TuB-5Cw7vqjHTMCPpp_l8A",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 28650000000,
-    "y_pm": 8950000000,
-    "rotation_deg": 90,
-    "manufacturer": "Murata Electronics",
-    "mpn": "GRM155R71A104KA01D",
-    "distributor": "lcsc",
-    "distributor_id": "C71687",
-    "id": "TuB-5Cw7vqjHTMCPpp_l8A"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "LPSGfl0JtWp3UctWoRbt9A",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 30400000000,
-    "y_pm": -5650000000,
-    "rotation_deg": 0,
-    "manufacturer": "Murata Electronics",
-    "mpn": "GRM155R71A104KA01D",
-    "distributor": "lcsc",
-    "distributor_id": "C71687",
-    "id": "LPSGfl0JtWp3UctWoRbt9A"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "nMDBETCzKjM-53QjclKfSg",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 33650000000,
-    "y_pm": 9950000000,
-    "rotation_deg": 0,
-    "manufacturer": "Murata Electronics",
-    "mpn": "GRM155R71A104KA01D",
-    "distributor": "lcsc",
-    "distributor_id": "C71687",
-    "id": "nMDBETCzKjM-53QjclKfSg"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "xQMRZF1L3HrsuH-gG_3MjQ",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 31900000000,
-    "y_pm": 9950000000,
-    "rotation_deg": 0,
-    "manufacturer": "Murata Electronics",
-    "mpn": "GRM155R71A104KA01D",
-    "distributor": "lcsc",
-    "distributor_id": "C71687",
-    "id": "xQMRZF1L3HrsuH-gG_3MjQ"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "24T9jpP82_Qmiu0aAz16Kw",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 38900000000,
-    "y_pm": 8950000000,
-    "rotation_deg": 90,
-    "manufacturer": "Samsung Electro-Mechanics",
-    "mpn": "CL05C300JB5NNNC",
-    "distributor": "lcsc",
-    "distributor_id": "C159804",
-    "id": "24T9jpP82_Qmiu0aAz16Kw"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "LVfEB-OK-OpAWUSd9u0tGg",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 33650000000,
-    "y_pm": 10950000000,
-    "rotation_deg": 0,
-    "manufacturer": "Samsung Electro-Mechanics",
-    "mpn": "CL05C300JB5NNNC",
-    "distributor": "lcsc",
-    "distributor_id": "C159804",
-    "id": "LVfEB-OK-OpAWUSd9u0tGg"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "URXdYsBiFqFe4mdDM5EYDA",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 33150000000,
-    "y_pm": 11950000000,
-    "rotation_deg": 0,
-    "manufacturer": "Murata Electronics",
-    "mpn": "BLM18PG221SN1D",
-    "distributor": "lcsc",
-    "distributor_id": "C80165",
-    "id": "URXdYsBiFqFe4mdDM5EYDA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "BBoi608LieUoDOQuo133hw",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 30400000000,
-    "y_pm": 10700000000,
-    "rotation_deg": 90,
-    "manufacturer": "Murata Electronics",
-    "mpn": "BLM18PG221SN1D",
-    "distributor": "lcsc",
-    "distributor_id": "C80165",
-    "id": "BBoi608LieUoDOQuo133hw"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "PB2qwQ4QaehI5WbYnFIabw",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 31900000000,
-    "y_pm": 10950000000,
-    "rotation_deg": 0,
-    "manufacturer": "YAGEO",
-    "mpn": "AC0402FR-0712KL",
-    "distributor": "lcsc",
-    "distributor_id": "C144798",
-    "id": "PB2qwQ4QaehI5WbYnFIabw"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "EHFzUNCnIYlA9ZqsmIi9KA",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": -38300000000,
-    "y_pm": 20020000000,
-    "rotation_deg": 0,
-    "manufacturer": "Abracon LLC",
-    "mpn": "ASE-14.31818MHZ-LR-T",
-    "distributor": "lcsc",
-    "distributor_id": "C1995362",
-    "id": "EHFzUNCnIYlA9ZqsmIi9KA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "YPDY_xHqHsS78I2Xf_gTiQ",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": -34600000000,
-    "y_pm": 20020000000,
-    "rotation_deg": 0,
-    "manufacturer": "Murata Electronics",
-    "mpn": "GRM155R71A104KA01D",
-    "distributor": "lcsc",
-    "distributor_id": "C71687",
-    "id": "YPDY_xHqHsS78I2Xf_gTiQ"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "9BtBLYLdqye465rqrR4OJA",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": -38300000000,
-    "y_pm": 13970000000,
-    "rotation_deg": 0,
-    "manufacturer": "Nexperia",
-    "mpn": "74LVC1G157GV,125",
-    "distributor": "lcsc",
-    "distributor_id": "C503437",
-    "id": "9BtBLYLdqye465rqrR4OJA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "ii0FQO0BO_GbZX1sNUe_Jw",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": -34600000000,
-    "y_pm": 13970000000,
-    "rotation_deg": 0,
-    "manufacturer": "Murata Electronics",
-    "mpn": "GRM155R71A104KA01D",
-    "distributor": "lcsc",
-    "distributor_id": "C71687",
-    "id": "ii0FQO0BO_GbZX1sNUe_Jw"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "eK3HkxrMzl8PxMvzAY-7kA",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": -38300000000,
-    "y_pm": 6990000000,
-    "rotation_deg": 0,
-    "manufacturer": "Texas Instruments",
-    "mpn": "SN74LVC2G80DCTR",
-    "distributor": "lcsc",
-    "distributor_id": "C2677743",
-    "id": "eK3HkxrMzl8PxMvzAY-7kA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "x4EDJ6LgWyxdJQcIHNWAsA",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": -34600000000,
-    "y_pm": 6990000000,
-    "rotation_deg": 0,
-    "manufacturer": "Murata Electronics",
-    "mpn": "GRM155R71A104KA01D",
-    "distributor": "lcsc",
-    "distributor_id": "C71687",
-    "id": "x4EDJ6LgWyxdJQcIHNWAsA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "j5y7D0D1IOOijDB9NmfY0Q",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": -38300000000,
-    "y_pm": 50000000,
-    "rotation_deg": 0,
-    "manufacturer": "Texas Instruments",
-    "mpn": "SN74LVC1G00DBVR",
-    "distributor": "lcsc",
-    "distributor_id": "C7826",
-    "id": "j5y7D0D1IOOijDB9NmfY0Q"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "W5xCZUfpBbFJIrg9Zr0fJQ",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": -34600000000,
-    "y_pm": 50000000,
-    "rotation_deg": 0,
-    "manufacturer": "Murata Electronics",
-    "mpn": "GRM155R71A104KA01D",
-    "distributor": "lcsc",
-    "distributor_id": "C71687",
-    "id": "W5xCZUfpBbFJIrg9Zr0fJQ"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "2k9nYmWqF7Z5zcx5GE0JYg",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": -38300000000,
-    "y_pm": -5720000000,
-    "rotation_deg": 0,
-    "manufacturer": "Texas Instruments",
-    "mpn": "SN74LVC1G240DBVR",
-    "distributor": "lcsc",
-    "distributor_id": "C7837",
-    "id": "2k9nYmWqF7Z5zcx5GE0JYg"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "bRCAI5fTJZRXMbCAZx8lbg",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": -34600000000,
-    "y_pm": -5270000000,
-    "rotation_deg": 0,
-    "manufacturer": "Murata Electronics",
-    "mpn": "GRM155R71A104KA01D",
-    "distributor": "lcsc",
-    "distributor_id": "C71687",
-    "id": "bRCAI5fTJZRXMbCAZx8lbg"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "kx43xrhQyhE8XHDj65BYmg",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": -34600000000,
-    "y_pm": -6170000000,
-    "rotation_deg": 0,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "kx43xrhQyhE8XHDj65BYmg"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "HV0zPI7ck8arb8hjAiYheA",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": -38300000000,
-    "y_pm": -11780000000,
-    "rotation_deg": 0,
-    "manufacturer": "Diodes Incorporated",
-    "mpn": "APX811-29UG-7",
-    "distributor": "lcsc",
-    "distributor_id": "C110471",
-    "id": "HV0zPI7ck8arb8hjAiYheA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "tc1S0JyQbejTCTsbUnlYGA",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": -34600000000,
-    "y_pm": -10880000000,
-    "rotation_deg": 0,
-    "manufacturer": "Murata Electronics",
-    "mpn": "GRM155R71A104KA01D",
-    "distributor": "lcsc",
-    "distributor_id": "C71687",
-    "id": "tc1S0JyQbejTCTsbUnlYGA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "EPuH9fAnfaca5-wLhToVTw",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": -34600000000,
-    "y_pm": -11780000000,
-    "rotation_deg": 0,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "EPuH9fAnfaca5-wLhToVTw"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "zjaf6q61ZiV1I9OLcfMSag",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": -34600000000,
-    "y_pm": -12680000000,
-    "rotation_deg": 0,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "zjaf6q61ZiV1I9OLcfMSag"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "Q4dPd-ZfBWMLIv4tPLdrIQ",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": -38300000000,
-    "y_pm": -21800000000,
-    "rotation_deg": 90,
-    "manufacturer": "C&K",
-    "mpn": "SDA01H0SBR",
-    "distributor": "lcsc",
-    "distributor_id": "C221943",
-    "id": "Q4dPd-ZfBWMLIv4tPLdrIQ"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "GXhrBx4r6oSjkme1FUrtsw",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": -34600000000,
-    "y_pm": -21350000000,
-    "rotation_deg": 0,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "GXhrBx4r6oSjkme1FUrtsw"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "2bsGknBdMSTS4vyj4l_OTA",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": -34600000000,
-    "y_pm": -22250000000,
-    "rotation_deg": 0,
-    "manufacturer": "FH",
-    "mpn": "RC-02K102JT",
-    "distributor": "lcsc",
-    "distributor_id": "C140196",
-    "id": "2bsGknBdMSTS4vyj4l_OTA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "9IfvKr5IQ4dlsI1P6O14eA",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 38000000000,
-    "y_pm": 23600000000,
-    "rotation_deg": 0,
-    "id": "9IfvKr5IQ4dlsI1P6O14eA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "WWvmBZXfNj_t3tPrvCwZiA",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.RoutingOperation",
-    "layer": "@manufacturing:heJ8bsjkyH25oSGtHASmdw",
-    "shape": "@shape:gnFDYjFqba1pEThWeTwi-g",
-    "id": "WWvmBZXfNj_t3tPrvCwZiA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "FPeJknBqVxUL9bRLL-h-jQ",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PatternOperation",
-    "layer": "@manufacturing:5p2BOy9a50EI0D-eaMGg2Q",
-    "shape": "@shape:auAUHoUSw5zsPEuaxgwMqw",
-    "id": "FPeJknBqVxUL9bRLL-h-jQ"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "TuFGCV5pd7Vmd52wKr1-Qw",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PatternOperation",
-    "layer": "@manufacturing:5p2BOy9a50EI0D-eaMGg2Q",
-    "shape": "@shape:9OgBPydjhjM0tS9XUkh_JA",
-    "id": "TuFGCV5pd7Vmd52wKr1-Qw"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "Kfp8RpRLgu3WQv9GQrgzuQ",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PatternOperation",
-    "layer": "@manufacturing:5p2BOy9a50EI0D-eaMGg2Q",
-    "shape": "@shape:dIJItOku_E-Ebc-O4mpuuQ",
-    "id": "Kfp8RpRLgu3WQv9GQrgzuQ"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "-DdqisMSJhH330VNacAxyA",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PatternOperation",
-    "layer": "@manufacturing:5p2BOy9a50EI0D-eaMGg2Q",
-    "shape": "@shape:sft6-80kUbvi2EcURNH3hg",
-    "id": "-DdqisMSJhH330VNacAxyA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "Q1VySmknu92Ig2G48A0y7A",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PatternOperation",
-    "layer": "@manufacturing:5p2BOy9a50EI0D-eaMGg2Q",
-    "shape": "@shape:YCxJ8S02nSXPjAwxbzB6tg",
-    "id": "Q1VySmknu92Ig2G48A0y7A"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "hj-VaevK0sdF4Qa0ZmqpJA",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PatternOperation",
-    "layer": "@manufacturing:5p2BOy9a50EI0D-eaMGg2Q",
-    "shape": "@shape:K_05DpZPGWQ7fVj8Cb_EAg",
-    "id": "hj-VaevK0sdF4Qa0ZmqpJA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "JiEjj5YbD5-CaLG5PE0QPg",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PatternOperation",
-    "layer": "@manufacturing:5p2BOy9a50EI0D-eaMGg2Q",
-    "shape": "@shape:JyLQ0H-Ou24jaGwFfnhdfA",
-    "id": "JiEjj5YbD5-CaLG5PE0QPg"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "Itsu9I3vPdje8pdHoYxQlQ",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PatternOperation",
-    "layer": "@manufacturing:5p2BOy9a50EI0D-eaMGg2Q",
-    "shape": "@shape:C_wVpKECUWXqTgWIELBb6w",
-    "id": "Itsu9I3vPdje8pdHoYxQlQ"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "jYw5JPbZogNQm3wDlkwvGA",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PatternOperation",
-    "layer": "@manufacturing:5p2BOy9a50EI0D-eaMGg2Q",
-    "shape": "@shape:6gr4Me_RmWbNPxrMRdcRUg",
-    "id": "jYw5JPbZogNQm3wDlkwvGA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "8cI6aB3XrHG7IvRpPXD97g",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PatternOperation",
-    "layer": "@manufacturing:5p2BOy9a50EI0D-eaMGg2Q",
-    "shape": "@shape:BGG_aX8DDZqochPNn1NuAw",
-    "id": "8cI6aB3XrHG7IvRpPXD97g"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "75GZC6NrkvgBSd5MgTNLTQ",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PatternOperation",
-    "layer": "@manufacturing:5p2BOy9a50EI0D-eaMGg2Q",
-    "shape": "@shape:-VMiFDV6DFM9Hp3_6SCP0g",
-    "id": "75GZC6NrkvgBSd5MgTNLTQ"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "JTM661V6vkSack5_J1ZfFA",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PatternOperation",
-    "layer": "@manufacturing:5p2BOy9a50EI0D-eaMGg2Q",
-    "shape": "@shape:iUsnK4wU1vjfVWVsEh6a0Q",
-    "id": "JTM661V6vkSack5_J1ZfFA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "E7ilVGMK6MR4w8KZDssuhw",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PatternOperation",
-    "layer": "@manufacturing:5p2BOy9a50EI0D-eaMGg2Q",
-    "shape": "@shape:llw8d7UzpTLqPjl4Imwz4w",
-    "id": "E7ilVGMK6MR4w8KZDssuhw"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "sIQUjziVSrC71AHIL3MAvQ",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PatternOperation",
-    "layer": "@manufacturing:5p2BOy9a50EI0D-eaMGg2Q",
-    "shape": "@shape:gYXrpCzPXq84jOaEzP3Ylw",
-    "id": "sIQUjziVSrC71AHIL3MAvQ"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "RSrPqAg4i23TXm_UexUcSQ",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PatternOperation",
-    "layer": "@manufacturing:5p2BOy9a50EI0D-eaMGg2Q",
-    "shape": "@shape:3NWHxpMwmrJJ2KDaULw3ug",
-    "id": "RSrPqAg4i23TXm_UexUcSQ"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "Pm4uOVzahPmgKJyz5hgViQ",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PatternOperation",
-    "layer": "@manufacturing:5p2BOy9a50EI0D-eaMGg2Q",
-    "shape": "@shape:WYQoK4koP3Rj3XVs-igeEQ",
-    "id": "Pm4uOVzahPmgKJyz5hgViQ"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "SU7jhwsunZeFEfeh0xHy2g",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 25370000000,
-    "y_pm": 28740000000,
-    "rotation_deg": 180,
-    "manufacturer": "BOOMELE",
-    "mpn": "AV-5",
-    "distributor": "lcsc",
-    "distributor_id": "C18080",
-    "id": "SU7jhwsunZeFEfeh0xHy2g"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "vMDyTw8HwEfMFvVqT9hkjg",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 12420000000,
-    "y_pm": 27100000000,
-    "rotation_deg": 180,
-    "manufacturer": "CUI",
-    "mpn": "MD-60SM",
-    "distributor": "lcsc",
-    "distributor_id": "C22359735",
-    "id": "vMDyTw8HwEfMFvVqT9hkjg"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "ldOVNHIWtQQq_WDoqaTZ4A",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": -10950000000,
-    "y_pm": 25600000000,
-    "rotation_deg": 180,
-    "manufacturer": "CONNFLY Elec",
-    "mpn": "DS1037-09MNAKT74-0CC",
-    "distributor": "lcsc",
-    "distributor_id": "C75750",
-    "id": "ldOVNHIWtQQq_WDoqaTZ4A"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "2nwBP6LgdxemIw-KaMhDgQ",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 25370000000,
-    "y_pm": 22000000000,
-    "rotation_deg": 0,
-    "manufacturer": "Texas Instruments",
-    "mpn": "SN74LVC2G34DBVR",
-    "distributor": "lcsc",
-    "distributor_id": "C347589",
-    "id": "2nwBP6LgdxemIw-KaMhDgQ"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "F92bYmoRPoVD-iS_uk-AhA",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 23120000000,
-    "y_pm": 22000000000,
-    "rotation_deg": 90,
-    "manufacturer": "LIZ Elec",
-    "mpn": "CR0402FF2400G",
-    "distributor": "lcsc",
-    "distributor_id": "C100326",
-    "id": "F92bYmoRPoVD-iS_uk-AhA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "0OHXLPlV3vkvcfqSifwTMg",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 27620000000,
-    "y_pm": 22000000000,
-    "rotation_deg": 90,
-    "manufacturer": "LIZ Elec",
-    "mpn": "CR0402FF5600G",
-    "distributor": "lcsc",
-    "distributor_id": "C100477",
-    "id": "0OHXLPlV3vkvcfqSifwTMg"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "SIUF1-8Jtbhl4DCx5SDo0w",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 25370000000,
-    "y_pm": 19500000000,
-    "rotation_deg": 0,
-    "manufacturer": "Murata Electronics",
-    "mpn": "GRM155R71A104KA01D",
-    "distributor": "lcsc",
-    "distributor_id": "C71687",
-    "id": "SIUF1-8Jtbhl4DCx5SDo0w"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "Vv6L24VoIBYmtdN-KBoCTA",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 34050000000,
-    "y_pm": 1400000000,
-    "rotation_deg": 90,
-    "manufacturer": "FTDI",
-    "mpn": "FT2232HL-REEL",
-    "distributor": "lcsc",
-    "distributor_id": "C27882",
-    "id": "Vv6L24VoIBYmtdN-KBoCTA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "eIu0xK5hsvaKq3Cz2i-u5w",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 39950000000,
-    "y_pm": 9400000000,
-    "rotation_deg": 90,
-    "manufacturer": "Samsung Electro-Mechanics",
-    "mpn": "CL10A475KP8NNNC",
-    "distributor": "lcsc",
-    "distributor_id": "C1705",
-    "id": "eIu0xK5hsvaKq3Cz2i-u5w"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "jFPECaLhXygZcJmZq7Uhdw",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 39599900000,
-    "y_pm": -5849936000,
-    "rotation_deg": 0,
-    "manufacturer": "Murata Electronics",
-    "mpn": "GRM155R71A104KA01D",
-    "distributor": "lcsc",
-    "distributor_id": "C71687",
-    "id": "jFPECaLhXygZcJmZq7Uhdw"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "dlN7aKUHDsQ4-wyq4tpGRg",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 39600000000,
-    "y_pm": 12300000000,
-    "rotation_deg": 0,
-    "manufacturer": "Murata Electronics",
-    "mpn": "GRM155R71A104KA01D",
-    "distributor": "lcsc",
-    "distributor_id": "C71687",
-    "id": "dlN7aKUHDsQ4-wyq4tpGRg"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "U0MqRgZhBmNLLNUrfGLN3g",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 35300000000,
-    "y_pm": 25600000000,
-    "rotation_deg": 90,
-    "manufacturer": "UNI-ROYAL",
-    "mpn": "0402WGF5101TCE",
-    "distributor": "lcsc",
-    "distributor_id": "C25905",
-    "id": "U0MqRgZhBmNLLNUrfGLN3g"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "tEepTqoZSchDNN6rfLzEgg",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 34300000000,
-    "y_pm": 25600000000,
-    "rotation_deg": 90,
-    "manufacturer": "UNI-ROYAL",
-    "mpn": "0402WGF5101TCE",
-    "distributor": "lcsc",
-    "distributor_id": "C25905",
-    "id": "tEepTqoZSchDNN6rfLzEgg"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "Ynrn2twyGFNppuQ-6nr46Q",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 34050000000,
-    "y_pm": 22700000000,
-    "rotation_deg": 0,
-    "manufacturer": "STMicroelectronics",
-    "mpn": "USBLC6-2SC6",
-    "distributor": "lcsc",
-    "distributor_id": "C7519",
-    "id": "Ynrn2twyGFNppuQ-6nr46Q"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "AE9dx9uVJ2SVrqmrNUDFKQ",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 36800000000,
-    "y_pm": 18750000000,
-    "rotation_deg": 0,
-    "manufacturer": "Jinrui Electronic Materials Co.",
-    "mpn": "JK-MSMD050",
-    "distributor": "lcsc",
-    "distributor_id": "C369167",
-    "id": "AE9dx9uVJ2SVrqmrNUDFKQ"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "VWptu2iJwmY55rM0_VhntA",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 36800000000,
-    "y_pm": 15300000000,
-    "rotation_deg": 90,
-    "manufacturer": "Diodes Incorporated",
-    "mpn": "AP2112K-3.3TRG1",
-    "distributor": "lcsc",
-    "distributor_id": "C51118",
-    "id": "VWptu2iJwmY55rM0_VhntA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "nQ7V2cvVl0oeAv_TK_UvjA",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 39750000000,
-    "y_pm": 14800000000,
-    "rotation_deg": 90,
-    "manufacturer": "Murata Electronics",
-    "mpn": "GRM21BR61H106KE43L",
-    "distributor": "lcsc",
-    "distributor_id": "C440198",
-    "id": "nQ7V2cvVl0oeAv_TK_UvjA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "yUdBiak9g68d8KcuVwGlOA",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 33100000000,
-    "y_pm": 16800000000,
-    "rotation_deg": 90,
-    "manufacturer": "Murata Electronics",
-    "mpn": "GRM21BR61H106KE43L",
-    "distributor": "lcsc",
-    "distributor_id": "C440198",
-    "id": "yUdBiak9g68d8KcuVwGlOA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "s1mD9qeQE3dJMsu624eLaQ",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 37650000000,
-    "y_pm": 13250000000,
-    "rotation_deg": 0,
-    "manufacturer": "Murata Electronics",
-    "mpn": "GRM155R71A104KA01D",
-    "distributor": "lcsc",
-    "distributor_id": "C71687",
-    "id": "s1mD9qeQE3dJMsu624eLaQ"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "XqP7Wyi99cJIRy9C20lZPA",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 39500000000,
-    "y_pm": 11250000000,
-    "rotation_deg": 0,
-    "manufacturer": "Murata Electronics",
-    "mpn": "GRM155R71A104KA01D",
-    "distributor": "lcsc",
-    "distributor_id": "C71687",
-    "id": "XqP7Wyi99cJIRy9C20lZPA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "Nn7OPv-40-fOn6osCtUKYA",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 33300000000,
-    "y_pm": 14000000000,
-    "rotation_deg": 0,
-    "manufacturer": "Samsung Electro-Mechanics",
-    "mpn": "CL10A475KP8NNNC",
-    "distributor": "lcsc",
-    "distributor_id": "C1705",
-    "id": "Nn7OPv-40-fOn6osCtUKYA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "SmesptIwTPi5xK37nFSxIQ",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 38050000000,
-    "y_pm": -18800000000,
-    "rotation_deg": 0,
-    "manufacturer": "Microchip Tech",
-    "mpn": "23LC1024-I/SN",
-    "distributor": "lcsc",
-    "distributor_id": "C48388",
-    "id": "SmesptIwTPi5xK37nFSxIQ"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "4Jmr5FcDCN2c_buC62CqHA",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 35850000000,
-    "y_pm": -10950000000,
-    "rotation_deg": 0,
-    "manufacturer": "NXP Semicon",
-    "mpn": "SC16IS762IPW,128",
-    "distributor": "lcsc",
-    "distributor_id": "C729142",
-    "id": "4Jmr5FcDCN2c_buC62CqHA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "AZJPBotaeEBZ4B3Gcg3kJQ",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 31150000000,
-    "y_pm": -24600000000,
-    "rotation_deg": 90,
-    "manufacturer": "Analog Devices Inc./Maxim Integrated",
-    "mpn": "MAX3232CSE+T",
-    "distributor": "lcsc",
-    "distributor_id": "C7258",
-    "id": "AZJPBotaeEBZ4B3Gcg3kJQ"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "0FnbvsX0oIZJ5i-vzUShGw",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 27900000000,
-    "y_pm": -14500000000,
-    "rotation_deg": 0,
-    "manufacturer": "Winbond Elec",
-    "mpn": "W25Q128JVSIQ",
-    "distributor": "lcsc",
-    "distributor_id": "C97521",
-    "id": "0FnbvsX0oIZJ5i-vzUShGw"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "m4AYeTq_6hJ-Hjk3a2fuTQ",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 34900000000,
-    "y_pm": -15750000000,
-    "rotation_deg": 90,
-    "manufacturer": "Murata Electronics",
-    "mpn": "GRM155R71A104KA01D",
-    "distributor": "lcsc",
-    "distributor_id": "C71687",
-    "id": "m4AYeTq_6hJ-Hjk3a2fuTQ"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "9JF_luB-JBMvX0i7gF1_Pw",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 37580000000,
-    "y_pm": -5850000000,
-    "rotation_deg": 0,
-    "manufacturer": "YAGEO",
-    "mpn": "RC0402FR-071KL",
-    "distributor": "lcsc",
-    "distributor_id": "C106235",
-    "id": "9JF_luB-JBMvX0i7gF1_Pw"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "lF1TqaN0PZM5nBLlB5-Qhg",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 30130000000,
-    "y_pm": -7250000000,
-    "rotation_deg": 90,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "lF1TqaN0PZM5nBLlB5-Qhg"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "5JTg2JUW5e4cDFjl9y2Gpg",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 29730000000,
-    "y_pm": -8850000000,
-    "rotation_deg": 0,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "5JTg2JUW5e4cDFjl9y2Gpg"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "e6do2B7rFKlOJsHjz97oKw",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 28830000000,
-    "y_pm": -6250000000,
-    "rotation_deg": 90,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "e6do2B7rFKlOJsHjz97oKw"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "ikXaf4W_kd4Y5CykJLjeqQ",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 28680000000,
-    "y_pm": -7850000000,
-    "rotation_deg": 0,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "ikXaf4W_kd4Y5CykJLjeqQ"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "kYRsLZsCiGxb9aEZuIiBUw",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 27820000000,
-    "y_pm": -6250000000,
-    "rotation_deg": 90,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "kYRsLZsCiGxb9aEZuIiBUw"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "jqsGCsMGFFULJEqg-AxsQA",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 26920000000,
-    "y_pm": -4350000000,
-    "rotation_deg": 90,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "jqsGCsMGFFULJEqg-AxsQA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "7fRuH9N8VGBkQqTocI8TVw",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 26770000000,
-    "y_pm": -2500000000,
-    "rotation_deg": 90,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "7fRuH9N8VGBkQqTocI8TVw"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "NoG60f-EoEAq9ght90lJHA",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 26870000000,
-    "y_pm": -6350000000,
-    "rotation_deg": 90,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "NoG60f-EoEAq9ght90lJHA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "m170pOKcJEgzNg35sRTnNg",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 33750000000,
-    "y_pm": -16000000000,
-    "rotation_deg": 90,
-    "manufacturer": "Murata Electronics",
-    "mpn": "GRM155R71A104KA01D",
-    "distributor": "lcsc",
-    "distributor_id": "C71687",
-    "id": "m170pOKcJEgzNg35sRTnNg"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "71N_ukO2MokRTB9CIpEVmQ",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 34750000000,
-    "y_pm": -17750000000,
-    "rotation_deg": 90,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "71N_ukO2MokRTB9CIpEVmQ"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "Spj8JNjjy8oErJVVUZw0ww",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 36850000000,
-    "y_pm": -23750000000,
-    "rotation_deg": 90,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "Spj8JNjjy8oErJVVUZw0ww"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "O1RIzxxTgZzYQZrVnjRsEA",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 27350000000,
-    "y_pm": -31000000000,
-    "rotation_deg": 0,
-    "manufacturer": "Samsung Electro-Mechanics",
-    "mpn": "CL05B104KB5NNNC",
-    "distributor": "lcsc",
-    "distributor_id": "C960916",
-    "id": "O1RIzxxTgZzYQZrVnjRsEA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "LmZfj_BvCuGeHwDyfOkUmw",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 29350000000,
-    "y_pm": -31000000000,
-    "rotation_deg": 0,
-    "manufacturer": "Samsung Electro-Mechanics",
-    "mpn": "CL05B104KB5NNNC",
-    "distributor": "lcsc",
-    "distributor_id": "C960916",
-    "id": "LmZfj_BvCuGeHwDyfOkUmw"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "uvTZCJIYvznlONrglwfmoQ",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 27350000000,
-    "y_pm": -32300000000,
-    "rotation_deg": 0,
-    "manufacturer": "Samsung Electro-Mechanics",
-    "mpn": "CL05B104KB5NNNC",
-    "distributor": "lcsc",
-    "distributor_id": "C960916",
-    "id": "uvTZCJIYvznlONrglwfmoQ"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "v1duTBuh9UbKRXhgfqF0Hw",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 29350000000,
-    "y_pm": -32300000000,
-    "rotation_deg": 0,
-    "manufacturer": "Samsung Electro-Mechanics",
-    "mpn": "CL05B104KB5NNNC",
-    "distributor": "lcsc",
-    "distributor_id": "C960916",
-    "id": "v1duTBuh9UbKRXhgfqF0Hw"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "HF5PESVTX-koOgO8E6fn6A",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 33800000000,
-    "y_pm": -18500000000,
-    "rotation_deg": 90,
-    "manufacturer": "Murata Electronics",
-    "mpn": "GRM155R71A104KA01D",
-    "distributor": "lcsc",
-    "distributor_id": "C71687",
-    "id": "HF5PESVTX-koOgO8E6fn6A"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "O6emvhPZNyGgcyUIGqLZxg",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 26000000000,
-    "y_pm": -9100000000,
-    "rotation_deg": 0,
-    "manufacturer": "Murata Electronics",
-    "mpn": "GRM155R71A104KA01D",
-    "distributor": "lcsc",
-    "distributor_id": "C71687",
-    "id": "O6emvhPZNyGgcyUIGqLZxg"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "J0VNCH43eTQi7QurlmOM3Q",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 26650000000,
-    "y_pm": -8100000000,
-    "rotation_deg": 0,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "J0VNCH43eTQi7QurlmOM3Q"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "OhlUQ7HRgMaJ5W5gPwhpYQ",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 26750000000,
-    "y_pm": -20350000000,
-    "rotation_deg": 90,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "OhlUQ7HRgMaJ5W5gPwhpYQ"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "w7XPXcKeJd7N8yeMXkU2Vg",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 32250000000,
-    "y_pm": -17000000000,
-    "rotation_deg": 90,
-    "manufacturer": "Murata Electronics",
-    "mpn": "GRM21BR61H106KE43L",
-    "distributor": "lcsc",
-    "distributor_id": "C440198",
-    "id": "w7XPXcKeJd7N8yeMXkU2Vg"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "yNfjwlNI0vsO0nBUoDOX8Q",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 28500000000,
-    "y_pm": 13400000000,
-    "rotation_deg": 90,
-    "manufacturer": "Murata Electronics",
-    "mpn": "GRM155R71A104KA01D",
-    "distributor": "lcsc",
-    "distributor_id": "C71687",
-    "id": "yNfjwlNI0vsO0nBUoDOX8Q"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "C-fOanF-bq5gMfh9J9LzGA",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 33250000000,
-    "y_pm": -6600000000,
-    "rotation_deg": 0,
-    "manufacturer": "Murata Electronics",
-    "mpn": "GRM155R71A104KA01D",
-    "distributor": "lcsc",
-    "distributor_id": "C71687",
-    "id": "C-fOanF-bq5gMfh9J9LzGA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "jZ41xLYsGFA9ifQHhE4nWw",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 29750000000,
-    "y_pm": 13400000000,
-    "rotation_deg": 90,
-    "manufacturer": "Samsung Electro-Mechanics",
-    "mpn": "CL10A475KP8NNNC",
-    "distributor": "lcsc",
-    "distributor_id": "C1705",
-    "id": "jZ41xLYsGFA9ifQHhE4nWw"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "fqVCkF_Cdl7l2UP65yOzKg",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 30000000000,
-    "y_pm": 15150000000,
-    "rotation_deg": 0,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "fqVCkF_Cdl7l2UP65yOzKg"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "w3GJ4z_uromn6BePumBQAw",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 31500000000,
-    "y_pm": -6600000000,
-    "rotation_deg": 0,
-    "manufacturer": "Murata Electronics",
-    "mpn": "GRM155R71A104KA01D",
-    "distributor": "lcsc",
-    "distributor_id": "C71687",
-    "id": "w3GJ4z_uromn6BePumBQAw"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "zCU4whhvepmYdSUHjLxUow",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 28500000000,
-    "y_pm": 11150000000,
-    "rotation_deg": 90,
-    "manufacturer": "Samsung Electro-Mechanics",
-    "mpn": "CL10A475KP8NNNC",
-    "distributor": "lcsc",
-    "distributor_id": "C1705",
-    "id": "zCU4whhvepmYdSUHjLxUow"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "sfcROr67WU7IDxj8EzgDbA",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 35750000000,
-    "y_pm": 29820000000,
-    "rotation_deg": 180,
-    "manufacturer": "Korean Hroparts Elec",
-    "mpn": "TYPE-C-31-M-12",
-    "distributor": "lcsc",
-    "distributor_id": "C165948",
-    "id": "sfcROr67WU7IDxj8EzgDbA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "cZQeJZBjaxxWtPonJsJhCA",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 28500000000,
-    "y_pm": 15150000000,
-    "rotation_deg": 90,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "cZQeJZBjaxxWtPonJsJhCA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "mRd8x3i0mK71nl5XPPKbiQ",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 23200000000,
-    "y_pm": -11500000000,
-    "rotation_deg": 0,
-    "manufacturer": "Murata Electronics",
-    "mpn": "GRM21BR61H106KE43L",
-    "distributor": "lcsc",
-    "distributor_id": "C440198",
-    "id": "mRd8x3i0mK71nl5XPPKbiQ"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "XY5S5BUwA7Hdq92oLVws0A",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 19000000000,
-    "y_pm": -23800000000,
-    "rotation_deg": 0,
-    "manufacturer": "Murata Electronics",
-    "mpn": "GRM155R71A104KA01D",
-    "distributor": "lcsc",
-    "distributor_id": "C71687",
-    "id": "XY5S5BUwA7Hdq92oLVws0A"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "elkE_Xm010HmAllLeWvEKg",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": -19700000000,
-    "y_pm": -11400000000,
-    "rotation_deg": 0,
-    "manufacturer": "Murata Electronics",
-    "mpn": "GRM155R71A104KA01D",
-    "distributor": "lcsc",
-    "distributor_id": "C71687",
-    "id": "elkE_Xm010HmAllLeWvEKg"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "hxleMQDqjb5izF0Pgy65vw",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": -900000000,
-    "y_pm": 3100000000,
-    "rotation_deg": 90,
-    "manufacturer": "Murata Electronics",
-    "mpn": "GRM155R71A104KA01D",
-    "distributor": "lcsc",
-    "distributor_id": "C71687",
-    "id": "hxleMQDqjb5izF0Pgy65vw"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "7ZJc6OgiYYIP7UZyfNv5zQ",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": -16900000000,
-    "y_pm": -21400000000,
-    "rotation_deg": 0,
-    "manufacturer": "Murata Electronics",
-    "mpn": "GRM155R71A104KA01D",
-    "distributor": "lcsc",
-    "distributor_id": "C71687",
-    "id": "7ZJc6OgiYYIP7UZyfNv5zQ"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "EK-e-53EHGqkr58M2-p5tg",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": -20690000000,
-    "y_pm": 18390000000,
-    "rotation_deg": 90,
-    "manufacturer": "Murata Electronics",
-    "mpn": "GRM155R71A104KA01D",
-    "distributor": "lcsc",
-    "distributor_id": "C71687",
-    "id": "EK-e-53EHGqkr58M2-p5tg"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "MTyAkC3O2RY0bGymDs1PcQ",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": -20690000000,
-    "y_pm": 7550000000,
-    "rotation_deg": 90,
-    "manufacturer": "Murata Electronics",
-    "mpn": "GRM155R71A104KA01D",
-    "distributor": "lcsc",
-    "distributor_id": "C71687",
-    "id": "MTyAkC3O2RY0bGymDs1PcQ"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "1W-CjQOlQ9I5uYnGscMYOw",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": -900000000,
-    "y_pm": 5150000000,
-    "rotation_deg": 90,
-    "manufacturer": "Murata Electronics",
-    "mpn": "GRM155R71A104KA01D",
-    "distributor": "lcsc",
-    "distributor_id": "C71687",
-    "id": "1W-CjQOlQ9I5uYnGscMYOw"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "f64Uyg5Q8fvHB7tx9_sTRA",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": -11820000000,
-    "y_pm": 20140000000,
-    "rotation_deg": 0,
-    "manufacturer": "Murata Electronics",
-    "mpn": "GRM155R71A104KA01D",
-    "distributor": "lcsc",
-    "distributor_id": "C71687",
-    "id": "f64Uyg5Q8fvHB7tx9_sTRA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "3Yw7jaOwYA-Yl08fUh9Yyw",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": -19950000000,
-    "y_pm": -22450000000,
-    "rotation_deg": 0,
-    "manufacturer": "Murata Electronics",
-    "mpn": "GRM155R71A104KA01D",
-    "distributor": "lcsc",
-    "distributor_id": "C71687",
-    "id": "3Yw7jaOwYA-Yl08fUh9Yyw"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "0RsdsvqPVSLqLKhSGZUEuw",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": -1900000000,
-    "y_pm": 20600000000,
-    "rotation_deg": 0,
-    "manufacturer": "Murata Electronics",
-    "mpn": "GRM155R71A104KA01D",
-    "distributor": "lcsc",
-    "distributor_id": "C71687",
-    "id": "0RsdsvqPVSLqLKhSGZUEuw"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "CkgGYDv0eyN-Glbys51hLQ",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 20120000000,
-    "y_pm": 11880000000,
-    "rotation_deg": 90,
-    "manufacturer": "Murata Electronics",
-    "mpn": "GRM155R71A104KA01D",
-    "distributor": "lcsc",
-    "distributor_id": "C71687",
-    "id": "CkgGYDv0eyN-Glbys51hLQ"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "4mhuHb8Ye41aBNFn4YG8Tw",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 11400000000,
-    "y_pm": -29680000000,
-    "rotation_deg": 0,
-    "manufacturer": "Murata Electronics",
-    "mpn": "GRM155R71A104KA01D",
-    "distributor": "lcsc",
-    "distributor_id": "C71687",
-    "id": "4mhuHb8Ye41aBNFn4YG8Tw"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "ls7iOamo1wkLBtJDSk9B2w",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 22620000000,
-    "y_pm": -4120000000,
-    "rotation_deg": 0,
-    "manufacturer": "Murata Electronics",
-    "mpn": "GRM155R71A104KA01D",
-    "distributor": "lcsc",
-    "distributor_id": "C71687",
-    "id": "ls7iOamo1wkLBtJDSk9B2w"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "aK8cq4JRatucp8hOSUg64A",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 18900000000,
-    "y_pm": -29150000000,
-    "rotation_deg": 0,
-    "manufacturer": "Murata Electronics",
-    "mpn": "GRM155R71A104KA01D",
-    "distributor": "lcsc",
-    "distributor_id": "C71687",
-    "id": "aK8cq4JRatucp8hOSUg64A"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "McT0QZ1M1Ng4eYP-MPVc5w",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 20200000000,
-    "y_pm": -14000000000,
-    "rotation_deg": 0,
-    "manufacturer": "Kingbright",
-    "mpn": "APT1608SURCK",
-    "distributor": "lcsc",
-    "distributor_id": "C5875723",
-    "id": "McT0QZ1M1Ng4eYP-MPVc5w"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "UCNr7Ec5KgS70k_U84nMrA",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 20200000000,
-    "y_pm": -15800000000,
-    "rotation_deg": 0,
-    "manufacturer": "Kingbright",
-    "mpn": "APT1608SURCK",
-    "distributor": "lcsc",
-    "distributor_id": "C5875723",
-    "id": "UCNr7Ec5KgS70k_U84nMrA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "7WhZRMpc3sGpzjCvMlbRUA",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 20200000000,
-    "y_pm": -17600000000,
-    "rotation_deg": 0,
-    "manufacturer": "Kingbright",
-    "mpn": "APT1608SURCK",
-    "distributor": "lcsc",
-    "distributor_id": "C5875723",
-    "id": "7WhZRMpc3sGpzjCvMlbRUA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "LGMGwg5zNeX8dLgq0BCaWg",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 20200000000,
-    "y_pm": -19400000000,
-    "rotation_deg": 0,
-    "manufacturer": "Kingbright",
-    "mpn": "APT1608SURCK",
-    "distributor": "lcsc",
-    "distributor_id": "C5875723",
-    "id": "LGMGwg5zNeX8dLgq0BCaWg"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "Yn3w7EoDjCQ4ispJ_zNCUw",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 20200000000,
-    "y_pm": -21200000000,
-    "rotation_deg": 0,
-    "manufacturer": "Kingbright",
-    "mpn": "APT1608SURCK",
-    "distributor": "lcsc",
-    "distributor_id": "C5875723",
-    "id": "Yn3w7EoDjCQ4ispJ_zNCUw"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "-pZ6LtWf6VLw_-rq7lV-fA",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 22300000000,
-    "y_pm": 14800000000,
-    "rotation_deg": 90,
-    "manufacturer": "XFCN",
-    "mpn": "PZ254V-11-04P",
-    "distributor": "lcsc",
-    "distributor_id": "C492403",
-    "id": "-pZ6LtWf6VLw_-rq7lV-fA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "2r2xKkKUHO5Vt1WvF_3OSg",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 18500000000,
-    "y_pm": -27930000000,
-    "rotation_deg": 0,
-    "manufacturer": "FH",
-    "mpn": "RC-02K102JT",
-    "distributor": "lcsc",
-    "distributor_id": "C140196",
-    "id": "2r2xKkKUHO5Vt1WvF_3OSg"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "Yr-hxAGrPAfTd6CZrUq42A",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 20700000000,
-    "y_pm": -8625000000,
-    "rotation_deg": 0,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "Yr-hxAGrPAfTd6CZrUq42A"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "sx5BWjsbCQRyyprnbbsL3A",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 22500000000,
-    "y_pm": -125000000,
-    "rotation_deg": 0,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "sx5BWjsbCQRyyprnbbsL3A"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "pmEdZxgCV798WCG57tGo4A",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 22500000000,
-    "y_pm": 8875000000,
-    "rotation_deg": 0,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "pmEdZxgCV798WCG57tGo4A"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "eJchlqOHusdwueCro3ZTUQ",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 20700000000,
-    "y_pm": -3625000000,
-    "rotation_deg": 0,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "eJchlqOHusdwueCro3ZTUQ"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "nmjMaSyKCCuWQWoUpISGQA",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 20700000000,
-    "y_pm": -9625000000,
-    "rotation_deg": 0,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "nmjMaSyKCCuWQWoUpISGQA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "PTl-jETWpJ_TLA_7wVP1QQ",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 22500000000,
-    "y_pm": -1125000000,
-    "rotation_deg": 0,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "PTl-jETWpJ_TLA_7wVP1QQ"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "ACXUYaPe9BXJmb2E97P_UQ",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 20700000000,
-    "y_pm": 1375000000,
-    "rotation_deg": 0,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "ACXUYaPe9BXJmb2E97P_UQ"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "Ik_GJFOvxr16Xx6fWF-wag",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 20700000000,
-    "y_pm": -5625000000,
-    "rotation_deg": 0,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "Ik_GJFOvxr16Xx6fWF-wag"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "zwUb2VYjbaKgLDmQXw7Vkg",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 22500000000,
-    "y_pm": -7125000000,
-    "rotation_deg": 0,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "zwUb2VYjbaKgLDmQXw7Vkg"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "9dr8-Vpa_P6vAALdmbc6gg",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 20700000000,
-    "y_pm": -625000000,
-    "rotation_deg": 0,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "9dr8-Vpa_P6vAALdmbc6gg"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "PsqPhg2hVcwAqoE-4uIxdw",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 20700000000,
-    "y_pm": -6625000000,
-    "rotation_deg": 0,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "PsqPhg2hVcwAqoE-4uIxdw"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "27YMvKcPmLmaG-IF8CcKVA",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 20700000000,
-    "y_pm": -7625000000,
-    "rotation_deg": 0,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "27YMvKcPmLmaG-IF8CcKVA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "y4adbgLQeMGSUy0tic6B2w",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 20700000000,
-    "y_pm": -1625000000,
-    "rotation_deg": 0,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "y4adbgLQeMGSUy0tic6B2w"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "O_BZSbejVKDxkpCHPNSVuA",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 22500000000,
-    "y_pm": -6125000000,
-    "rotation_deg": 0,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "O_BZSbejVKDxkpCHPNSVuA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "-PFTl6oPZtYoOU_2_J_nuw",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 22500000000,
-    "y_pm": 875000000,
-    "rotation_deg": 0,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "-PFTl6oPZtYoOU_2_J_nuw"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "ATt-cTH0qB7sSfURwAvPjA",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 9350000000,
-    "y_pm": -31430000000,
-    "rotation_deg": 0,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "ATt-cTH0qB7sSfURwAvPjA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "dGmGCosEdoRodewYv8lRpg",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 22800000000,
-    "y_pm": -24000000000,
-    "rotation_deg": 0,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "dGmGCosEdoRodewYv8lRpg"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "NvdDfiXdjQEGORBzfL4mKA",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 21300000000,
-    "y_pm": -23000000000,
-    "rotation_deg": 90,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "NvdDfiXdjQEGORBzfL4mKA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "O8LeROfDbnMogPaveeLuTw",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 24300000000,
-    "y_pm": -23000000000,
-    "rotation_deg": 90,
-    "manufacturer": "YAGEO",
-    "mpn": "RC0402FR-0747KL",
-    "distributor": "lcsc",
-    "distributor_id": "C93943",
-    "id": "O8LeROfDbnMogPaveeLuTw"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "Dnf-vhEmKOgAHYjlGp7x4A",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 22500000000,
-    "y_pm": -8125000000,
-    "rotation_deg": 0,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "Dnf-vhEmKOgAHYjlGp7x4A"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "a0A8uxB_OpBfw2Wy8OEvWA",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": -4250000000,
-    "y_pm": 375000000,
-    "rotation_deg": 180,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "a0A8uxB_OpBfw2Wy8OEvWA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "khtzS4oTjdAySEaSYAtm_g",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 20700000000,
-    "y_pm": -2625000000,
-    "rotation_deg": 0,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "khtzS4oTjdAySEaSYAtm_g"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "7khpSeKipl9681MhbSU25A",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 20700000000,
-    "y_pm": -4625000000,
-    "rotation_deg": 0,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "7khpSeKipl9681MhbSU25A"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "ZIjVIjEOocmEriPbu4Nw1g",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 22800000000,
-    "y_pm": -14000000000,
-    "rotation_deg": 0,
-    "manufacturer": "FH",
-    "mpn": "RC-02K102JT",
-    "distributor": "lcsc",
-    "distributor_id": "C140196",
-    "id": "ZIjVIjEOocmEriPbu4Nw1g"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "Dm3fOX-7wDzkeRBbVhpnnQ",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 22800000000,
-    "y_pm": -15800000000,
-    "rotation_deg": 0,
-    "manufacturer": "FH",
-    "mpn": "RC-02K102JT",
-    "distributor": "lcsc",
-    "distributor_id": "C140196",
-    "id": "Dm3fOX-7wDzkeRBbVhpnnQ"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "SyVBhFOVjplkUNaCZVTUUQ",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 22800000000,
-    "y_pm": -17600000000,
-    "rotation_deg": 0,
-    "manufacturer": "FH",
-    "mpn": "RC-02K102JT",
-    "distributor": "lcsc",
-    "distributor_id": "C140196",
-    "id": "SyVBhFOVjplkUNaCZVTUUQ"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "qkDWK_T7KCsyJESW3G6w3g",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 22800000000,
-    "y_pm": -19400000000,
-    "rotation_deg": 0,
-    "manufacturer": "FH",
-    "mpn": "RC-02K102JT",
-    "distributor": "lcsc",
-    "distributor_id": "C140196",
-    "id": "qkDWK_T7KCsyJESW3G6w3g"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "9pSIsq7gjmZqmopFukJoTA",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 20700000000,
-    "y_pm": 8375000000,
-    "rotation_deg": 0,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "9pSIsq7gjmZqmopFukJoTA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "VQSvTM-v3L6odrN0LthRQg",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 22800000000,
-    "y_pm": -21200000000,
-    "rotation_deg": 0,
-    "manufacturer": "FH",
-    "mpn": "RC-02K102JT",
-    "distributor": "lcsc",
-    "distributor_id": "C140196",
-    "id": "VQSvTM-v3L6odrN0LthRQg"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "IfaWJlq2ySdGGdL1_55QPg",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 22800000000,
-    "y_pm": -23000000000,
-    "rotation_deg": 0,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "IfaWJlq2ySdGGdL1_55QPg"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "pS_xRlaDNfRNWZb8BYIaew",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 22500000000,
-    "y_pm": -3125000000,
-    "rotation_deg": 0,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "pS_xRlaDNfRNWZb8BYIaew"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "ilrE1OhJCXZ8rBN9Sosl6Q",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 22500000000,
-    "y_pm": -2125000000,
-    "rotation_deg": 0,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "ilrE1OhJCXZ8rBN9Sosl6Q"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "51g-VK9lRUTKxo5J8cYgjQ",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 12300000000,
-    "y_pm": -31600000000,
-    "rotation_deg": 0,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "51g-VK9lRUTKxo5J8cYgjQ"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "T75GbvUzpFgbpQfLDqcdgg",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 18700000000,
-    "y_pm": -30930000000,
-    "rotation_deg": 0,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "T75GbvUzpFgbpQfLDqcdgg"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "zhVaBESK3g3R7vtBajRIug",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 20700000000,
-    "y_pm": 375000000,
-    "rotation_deg": 0,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "zhVaBESK3g3R7vtBajRIug"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "l3513Ak9h9J2XAX_9DwpAA",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 22500000000,
-    "y_pm": -9125000000,
-    "rotation_deg": 0,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "l3513Ak9h9J2XAX_9DwpAA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "buXGZ9-fwCdmoaocysABmw",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 22500000000,
-    "y_pm": 1875000000,
-    "rotation_deg": 0,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "buXGZ9-fwCdmoaocysABmw"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "15d41e6H1gCu6VbUPbA_Xg",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 22500000000,
-    "y_pm": -5125000000,
-    "rotation_deg": 0,
-    "manufacturer": "YAGEO",
-    "mpn": "RT0402DRE0710KL",
-    "distributor": "lcsc",
-    "distributor_id": "C326912",
-    "id": "15d41e6H1gCu6VbUPbA_Xg"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "xGcO29iBMHnVlYf0rMsdZg",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 8750000000,
-    "y_pm": -3875000000,
-    "rotation_deg": 270,
-    "manufacturer": "Microchip Tech",
-    "mpn": "SST39VF6401B-70-4I-EKE",
-    "distributor": "lcsc",
-    "distributor_id": "C36836",
-    "id": "xGcO29iBMHnVlYf0rMsdZg"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "qxmffwiXH6UaEaod8i0cIg",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 8750000000,
-    "y_pm": 12125000000,
-    "rotation_deg": 270,
-    "manufacturer": "Microchip Tech",
-    "mpn": "SST39VF6401B-70-4I-EKE",
-    "distributor": "lcsc",
-    "distributor_id": "C36836",
-    "id": "qxmffwiXH6UaEaod8i0cIg"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "hMHLEn9tH5xGY-JqgqqGow",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": 12250000000,
-    "y_pm": -17750000000,
-    "rotation_deg": 180,
-    "manufacturer": "Texas Instruments",
-    "mpn": "SN74LVC16374ADGGR",
-    "distributor": "lcsc",
-    "distributor_id": "C7665",
-    "id": "hMHLEn9tH5xGY-JqgqqGow"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "5XJbikdndE0vEOFyYIW1Pw",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": -460000000,
-    "y_pm": -17750000000,
-    "rotation_deg": 180,
-    "manufacturer": "Texas Instruments",
-    "mpn": "SN74LVC16374ADGGR",
-    "distributor": "lcsc",
-    "distributor_id": "C7665",
-    "id": "5XJbikdndE0vEOFyYIW1Pw"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
-  "id": "sLaYTCEQsYLo_f_PvIZedA",
-  "object": {
-    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
-    "side": "top",
-    "x_pm": -24270000000,
-    "y_pm": 20400000000,
-    "rotation_deg": 0,
-    "id": "sLaYTCEQsYLo_f_PvIZedA"
-  }
-}{
-  "__type__": "Type:ll.Op",
-  "op": "create",
-  "timestamp": "1970-01-01T00:00:00Z",
   "id": "13XwAKVo14BYCMsL56LJCQ",
   "object": {
     "__type__": "Type:pcb.manufacturing.PatternOperation",
@@ -59491,14 +56698,2399 @@
   "__type__": "Type:ll.Op",
   "op": "create",
   "timestamp": "1970-01-01T00:00:00Z",
+  "id": "SU7jhwsunZeFEfeh0xHy2g",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 18570000000,
+    "y_pm": 28740000000,
+    "rotation_deg": 180,
+    "manufacturer": "BOOMELE",
+    "mpn": "AV-5",
+    "distributor": "lcsc",
+    "distributor_id": "C18080",
+    "id": "SU7jhwsunZeFEfeh0xHy2g"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "mRd8x3i0mK71nl5XPPKbiQ",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 16400000000,
+    "y_pm": -11500000000,
+    "rotation_deg": 0,
+    "manufacturer": "Murata Electronics",
+    "mpn": "GRM21BR61H106KE43L",
+    "distributor": "lcsc",
+    "distributor_id": "C440198",
+    "id": "mRd8x3i0mK71nl5XPPKbiQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "XY5S5BUwA7Hdq92oLVws0A",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 12200000000,
+    "y_pm": -23800000000,
+    "rotation_deg": 0,
+    "manufacturer": "Murata Electronics",
+    "mpn": "GRM155R71A104KA01D",
+    "distributor": "lcsc",
+    "distributor_id": "C71687",
+    "id": "XY5S5BUwA7Hdq92oLVws0A"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "elkE_Xm010HmAllLeWvEKg",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": -26500000000,
+    "y_pm": -11400000000,
+    "rotation_deg": 0,
+    "manufacturer": "Murata Electronics",
+    "mpn": "GRM155R71A104KA01D",
+    "distributor": "lcsc",
+    "distributor_id": "C71687",
+    "id": "elkE_Xm010HmAllLeWvEKg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "bRCAI5fTJZRXMbCAZx8lbg",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": -31300000000,
+    "y_pm": -5510000000,
+    "rotation_deg": 0,
+    "manufacturer": "Murata Electronics",
+    "mpn": "GRM155R71A104KA01D",
+    "distributor": "lcsc",
+    "distributor_id": "C71687",
+    "id": "bRCAI5fTJZRXMbCAZx8lbg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "W5xCZUfpBbFJIrg9Zr0fJQ",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": -31300000000,
+    "y_pm": -1260000000,
+    "rotation_deg": 0,
+    "manufacturer": "Murata Electronics",
+    "mpn": "GRM155R71A104KA01D",
+    "distributor": "lcsc",
+    "distributor_id": "C71687",
+    "id": "W5xCZUfpBbFJIrg9Zr0fJQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "x4EDJ6LgWyxdJQcIHNWAsA",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": -31300000000,
+    "y_pm": 3000000000,
+    "rotation_deg": 0,
+    "manufacturer": "Murata Electronics",
+    "mpn": "GRM155R71A104KA01D",
+    "distributor": "lcsc",
+    "distributor_id": "C71687",
+    "id": "x4EDJ6LgWyxdJQcIHNWAsA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "ii0FQO0BO_GbZX1sNUe_Jw",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": -31300000000,
+    "y_pm": 9600000000,
+    "rotation_deg": 0,
+    "manufacturer": "Murata Electronics",
+    "mpn": "GRM155R71A104KA01D",
+    "distributor": "lcsc",
+    "distributor_id": "C71687",
+    "id": "ii0FQO0BO_GbZX1sNUe_Jw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "YPDY_xHqHsS78I2Xf_gTiQ",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": -31300000000,
+    "y_pm": 13960000000,
+    "rotation_deg": 0,
+    "manufacturer": "Murata Electronics",
+    "mpn": "GRM155R71A104KA01D",
+    "distributor": "lcsc",
+    "distributor_id": "C71687",
+    "id": "YPDY_xHqHsS78I2Xf_gTiQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "tc1S0JyQbejTCTsbUnlYGA",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": -31300000000,
+    "y_pm": -11520000000,
+    "rotation_deg": 0,
+    "manufacturer": "Murata Electronics",
+    "mpn": "GRM155R71A104KA01D",
+    "distributor": "lcsc",
+    "distributor_id": "C71687",
+    "id": "tc1S0JyQbejTCTsbUnlYGA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "w7XPXcKeJd7N8yeMXkU2Vg",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 25450000000,
+    "y_pm": -17000000000,
+    "rotation_deg": 90,
+    "manufacturer": "Murata Electronics",
+    "mpn": "GRM21BR61H106KE43L",
+    "distributor": "lcsc",
+    "distributor_id": "C440198",
+    "id": "w7XPXcKeJd7N8yeMXkU2Vg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "O6emvhPZNyGgcyUIGqLZxg",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 19200000000,
+    "y_pm": -9100000000,
+    "rotation_deg": 0,
+    "manufacturer": "Murata Electronics",
+    "mpn": "GRM155R71A104KA01D",
+    "distributor": "lcsc",
+    "distributor_id": "C71687",
+    "id": "O6emvhPZNyGgcyUIGqLZxg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "hxleMQDqjb5izF0Pgy65vw",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": -7700000000,
+    "y_pm": 3100000000,
+    "rotation_deg": 90,
+    "manufacturer": "Murata Electronics",
+    "mpn": "GRM155R71A104KA01D",
+    "distributor": "lcsc",
+    "distributor_id": "C71687",
+    "id": "hxleMQDqjb5izF0Pgy65vw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "O1RIzxxTgZzYQZrVnjRsEA",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 20550000000,
+    "y_pm": -31000000000,
+    "rotation_deg": 0,
+    "manufacturer": "Samsung Electro-Mechanics",
+    "mpn": "CL05B104KB5NNNC",
+    "distributor": "lcsc",
+    "distributor_id": "C960916",
+    "id": "O1RIzxxTgZzYQZrVnjRsEA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "LmZfj_BvCuGeHwDyfOkUmw",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 22550000000,
+    "y_pm": -31000000000,
+    "rotation_deg": 0,
+    "manufacturer": "Samsung Electro-Mechanics",
+    "mpn": "CL05B104KB5NNNC",
+    "distributor": "lcsc",
+    "distributor_id": "C960916",
+    "id": "LmZfj_BvCuGeHwDyfOkUmw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "uvTZCJIYvznlONrglwfmoQ",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 20550000000,
+    "y_pm": -32300000000,
+    "rotation_deg": 0,
+    "manufacturer": "Samsung Electro-Mechanics",
+    "mpn": "CL05B104KB5NNNC",
+    "distributor": "lcsc",
+    "distributor_id": "C960916",
+    "id": "uvTZCJIYvznlONrglwfmoQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "v1duTBuh9UbKRXhgfqF0Hw",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 22550000000,
+    "y_pm": -32300000000,
+    "rotation_deg": 0,
+    "manufacturer": "Samsung Electro-Mechanics",
+    "mpn": "CL05B104KB5NNNC",
+    "distributor": "lcsc",
+    "distributor_id": "C960916",
+    "id": "v1duTBuh9UbKRXhgfqF0Hw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "HF5PESVTX-koOgO8E6fn6A",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 27000000000,
+    "y_pm": -18500000000,
+    "rotation_deg": 90,
+    "manufacturer": "Murata Electronics",
+    "mpn": "GRM155R71A104KA01D",
+    "distributor": "lcsc",
+    "distributor_id": "C71687",
+    "id": "HF5PESVTX-koOgO8E6fn6A"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "m170pOKcJEgzNg35sRTnNg",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 26950000000,
+    "y_pm": -16000000000,
+    "rotation_deg": 90,
+    "manufacturer": "Murata Electronics",
+    "mpn": "GRM155R71A104KA01D",
+    "distributor": "lcsc",
+    "distributor_id": "C71687",
+    "id": "m170pOKcJEgzNg35sRTnNg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "m4AYeTq_6hJ-Hjk3a2fuTQ",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 28100000000,
+    "y_pm": -15750000000,
+    "rotation_deg": 90,
+    "manufacturer": "Murata Electronics",
+    "mpn": "GRM155R71A104KA01D",
+    "distributor": "lcsc",
+    "distributor_id": "C71687",
+    "id": "m4AYeTq_6hJ-Hjk3a2fuTQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "7ZJc6OgiYYIP7UZyfNv5zQ",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": -23700000000,
+    "y_pm": -21400000000,
+    "rotation_deg": 0,
+    "manufacturer": "Murata Electronics",
+    "mpn": "GRM155R71A104KA01D",
+    "distributor": "lcsc",
+    "distributor_id": "C71687",
+    "id": "7ZJc6OgiYYIP7UZyfNv5zQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "EK-e-53EHGqkr58M2-p5tg",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": -27490000000,
+    "y_pm": 18390000000,
+    "rotation_deg": 90,
+    "manufacturer": "Murata Electronics",
+    "mpn": "GRM155R71A104KA01D",
+    "distributor": "lcsc",
+    "distributor_id": "C71687",
+    "id": "EK-e-53EHGqkr58M2-p5tg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "MTyAkC3O2RY0bGymDs1PcQ",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": -27490000000,
+    "y_pm": 7550000000,
+    "rotation_deg": 90,
+    "manufacturer": "Murata Electronics",
+    "mpn": "GRM155R71A104KA01D",
+    "distributor": "lcsc",
+    "distributor_id": "C71687",
+    "id": "MTyAkC3O2RY0bGymDs1PcQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "1W-CjQOlQ9I5uYnGscMYOw",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": -7700000000,
+    "y_pm": 5150000000,
+    "rotation_deg": 90,
+    "manufacturer": "Murata Electronics",
+    "mpn": "GRM155R71A104KA01D",
+    "distributor": "lcsc",
+    "distributor_id": "C71687",
+    "id": "1W-CjQOlQ9I5uYnGscMYOw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "f64Uyg5Q8fvHB7tx9_sTRA",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": -18620000000,
+    "y_pm": 20140000000,
+    "rotation_deg": 0,
+    "manufacturer": "Murata Electronics",
+    "mpn": "GRM155R71A104KA01D",
+    "distributor": "lcsc",
+    "distributor_id": "C71687",
+    "id": "f64Uyg5Q8fvHB7tx9_sTRA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "SIUF1-8Jtbhl4DCx5SDo0w",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 18570000000,
+    "y_pm": 19500000000,
+    "rotation_deg": 0,
+    "manufacturer": "Murata Electronics",
+    "mpn": "GRM155R71A104KA01D",
+    "distributor": "lcsc",
+    "distributor_id": "C71687",
+    "id": "SIUF1-8Jtbhl4DCx5SDo0w"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "7OVwOiCM5Sv7KsHeWPLEig",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": -6700000000,
+    "y_pm": 20800000000,
+    "rotation_deg": 0,
+    "manufacturer": "Murata Electronics",
+    "mpn": "GRM155R71A104KA01D",
+    "distributor": "lcsc",
+    "distributor_id": "C71687",
+    "id": "7OVwOiCM5Sv7KsHeWPLEig"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "yUdBiak9g68d8KcuVwGlOA",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 26300000000,
+    "y_pm": 16800000000,
+    "rotation_deg": 90,
+    "manufacturer": "Murata Electronics",
+    "mpn": "GRM21BR61H106KE43L",
+    "distributor": "lcsc",
+    "distributor_id": "C440198",
+    "id": "yUdBiak9g68d8KcuVwGlOA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "nQ7V2cvVl0oeAv_TK_UvjA",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 32950000000,
+    "y_pm": 14800000000,
+    "rotation_deg": 90,
+    "manufacturer": "Murata Electronics",
+    "mpn": "GRM21BR61H106KE43L",
+    "distributor": "lcsc",
+    "distributor_id": "C440198",
+    "id": "nQ7V2cvVl0oeAv_TK_UvjA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "zCU4whhvepmYdSUHjLxUow",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 21700000000,
+    "y_pm": 11150000000,
+    "rotation_deg": 90,
+    "manufacturer": "Samsung Electro-Mechanics",
+    "mpn": "CL10A475KP8NNNC",
+    "distributor": "lcsc",
+    "distributor_id": "C1705",
+    "id": "zCU4whhvepmYdSUHjLxUow"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "eIu0xK5hsvaKq3Cz2i-u5w",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 33150000000,
+    "y_pm": 9400000000,
+    "rotation_deg": 90,
+    "manufacturer": "Samsung Electro-Mechanics",
+    "mpn": "CL10A475KP8NNNC",
+    "distributor": "lcsc",
+    "distributor_id": "C1705",
+    "id": "eIu0xK5hsvaKq3Cz2i-u5w"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "FbaMOiY7qzJSu1LFCM3Nyw",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 26350000000,
+    "y_pm": 8700000000,
+    "rotation_deg": 0,
+    "manufacturer": "Samsung Electro-Mechanics",
+    "mpn": "CL10A475KP8NNNC",
+    "distributor": "lcsc",
+    "distributor_id": "C1705",
+    "id": "FbaMOiY7qzJSu1LFCM3Nyw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "PmGWghlD_MZkL1aQKwXBzA",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 23600000000,
+    "y_pm": 8700000000,
+    "rotation_deg": 0,
+    "manufacturer": "Samsung Electro-Mechanics",
+    "mpn": "CL10A475KP8NNNC",
+    "distributor": "lcsc",
+    "distributor_id": "C1705",
+    "id": "PmGWghlD_MZkL1aQKwXBzA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "jZ41xLYsGFA9ifQHhE4nWw",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 22950000000,
+    "y_pm": 13400000000,
+    "rotation_deg": 90,
+    "manufacturer": "Samsung Electro-Mechanics",
+    "mpn": "CL10A475KP8NNNC",
+    "distributor": "lcsc",
+    "distributor_id": "C1705",
+    "id": "jZ41xLYsGFA9ifQHhE4nWw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "3Yw7jaOwYA-Yl08fUh9Yyw",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": -26750000000,
+    "y_pm": -22450000000,
+    "rotation_deg": 0,
+    "manufacturer": "Murata Electronics",
+    "mpn": "GRM155R71A104KA01D",
+    "distributor": "lcsc",
+    "distributor_id": "C71687",
+    "id": "3Yw7jaOwYA-Yl08fUh9Yyw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "s1mD9qeQE3dJMsu624eLaQ",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 30850000000,
+    "y_pm": 13250000000,
+    "rotation_deg": 0,
+    "manufacturer": "Murata Electronics",
+    "mpn": "GRM155R71A104KA01D",
+    "distributor": "lcsc",
+    "distributor_id": "C71687",
+    "id": "s1mD9qeQE3dJMsu624eLaQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "XqP7Wyi99cJIRy9C20lZPA",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 32700000000,
+    "y_pm": 11250000000,
+    "rotation_deg": 0,
+    "manufacturer": "Murata Electronics",
+    "mpn": "GRM155R71A104KA01D",
+    "distributor": "lcsc",
+    "distributor_id": "C71687",
+    "id": "XqP7Wyi99cJIRy9C20lZPA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "yNfjwlNI0vsO0nBUoDOX8Q",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 21700000000,
+    "y_pm": 13400000000,
+    "rotation_deg": 90,
+    "manufacturer": "Murata Electronics",
+    "mpn": "GRM155R71A104KA01D",
+    "distributor": "lcsc",
+    "distributor_id": "C71687",
+    "id": "yNfjwlNI0vsO0nBUoDOX8Q"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "w3GJ4z_uromn6BePumBQAw",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 24700000000,
+    "y_pm": -6600000000,
+    "rotation_deg": 0,
+    "manufacturer": "Murata Electronics",
+    "mpn": "GRM155R71A104KA01D",
+    "distributor": "lcsc",
+    "distributor_id": "C71687",
+    "id": "w3GJ4z_uromn6BePumBQAw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "lER7hOYggVw3wL5iFwgHwg",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 26100000000,
+    "y_pm": -5650000000,
+    "rotation_deg": 0,
+    "manufacturer": "Murata Electronics",
+    "mpn": "GRM155R71A104KA01D",
+    "distributor": "lcsc",
+    "distributor_id": "C71687",
+    "id": "lER7hOYggVw3wL5iFwgHwg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "jFPECaLhXygZcJmZq7Uhdw",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 32799900000,
+    "y_pm": -5849936000,
+    "rotation_deg": 0,
+    "manufacturer": "Murata Electronics",
+    "mpn": "GRM155R71A104KA01D",
+    "distributor": "lcsc",
+    "distributor_id": "C71687",
+    "id": "jFPECaLhXygZcJmZq7Uhdw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "TuB-5Cw7vqjHTMCPpp_l8A",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 21850000000,
+    "y_pm": 8950000000,
+    "rotation_deg": 90,
+    "manufacturer": "Murata Electronics",
+    "mpn": "GRM155R71A104KA01D",
+    "distributor": "lcsc",
+    "distributor_id": "C71687",
+    "id": "TuB-5Cw7vqjHTMCPpp_l8A"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "LPSGfl0JtWp3UctWoRbt9A",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 23600000000,
+    "y_pm": -5650000000,
+    "rotation_deg": 0,
+    "manufacturer": "Murata Electronics",
+    "mpn": "GRM155R71A104KA01D",
+    "distributor": "lcsc",
+    "distributor_id": "C71687",
+    "id": "LPSGfl0JtWp3UctWoRbt9A"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "dlN7aKUHDsQ4-wyq4tpGRg",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 32800000000,
+    "y_pm": 12300000000,
+    "rotation_deg": 0,
+    "manufacturer": "Murata Electronics",
+    "mpn": "GRM155R71A104KA01D",
+    "distributor": "lcsc",
+    "distributor_id": "C71687",
+    "id": "dlN7aKUHDsQ4-wyq4tpGRg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "nMDBETCzKjM-53QjclKfSg",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 26850000000,
+    "y_pm": 9950000000,
+    "rotation_deg": 0,
+    "manufacturer": "Murata Electronics",
+    "mpn": "GRM155R71A104KA01D",
+    "distributor": "lcsc",
+    "distributor_id": "C71687",
+    "id": "nMDBETCzKjM-53QjclKfSg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "0RsdsvqPVSLqLKhSGZUEuw",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": -8700000000,
+    "y_pm": 20600000000,
+    "rotation_deg": 0,
+    "manufacturer": "Murata Electronics",
+    "mpn": "GRM155R71A104KA01D",
+    "distributor": "lcsc",
+    "distributor_id": "C71687",
+    "id": "0RsdsvqPVSLqLKhSGZUEuw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "xQMRZF1L3HrsuH-gG_3MjQ",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 25100000000,
+    "y_pm": 9950000000,
+    "rotation_deg": 0,
+    "manufacturer": "Murata Electronics",
+    "mpn": "GRM155R71A104KA01D",
+    "distributor": "lcsc",
+    "distributor_id": "C71687",
+    "id": "xQMRZF1L3HrsuH-gG_3MjQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "C-fOanF-bq5gMfh9J9LzGA",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 26450000000,
+    "y_pm": -6600000000,
+    "rotation_deg": 0,
+    "manufacturer": "Murata Electronics",
+    "mpn": "GRM155R71A104KA01D",
+    "distributor": "lcsc",
+    "distributor_id": "C71687",
+    "id": "C-fOanF-bq5gMfh9J9LzGA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "Nn7OPv-40-fOn6osCtUKYA",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 26500000000,
+    "y_pm": 14000000000,
+    "rotation_deg": 0,
+    "manufacturer": "Samsung Electro-Mechanics",
+    "mpn": "CL10A475KP8NNNC",
+    "distributor": "lcsc",
+    "distributor_id": "C1705",
+    "id": "Nn7OPv-40-fOn6osCtUKYA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "24T9jpP82_Qmiu0aAz16Kw",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 32100000000,
+    "y_pm": 8950000000,
+    "rotation_deg": 90,
+    "manufacturer": "Samsung Electro-Mechanics",
+    "mpn": "CL05C300JB5NNNC",
+    "distributor": "lcsc",
+    "distributor_id": "C159804",
+    "id": "24T9jpP82_Qmiu0aAz16Kw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "LVfEB-OK-OpAWUSd9u0tGg",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 26850000000,
+    "y_pm": 10950000000,
+    "rotation_deg": 0,
+    "manufacturer": "Samsung Electro-Mechanics",
+    "mpn": "CL05C300JB5NNNC",
+    "distributor": "lcsc",
+    "distributor_id": "C159804",
+    "id": "LVfEB-OK-OpAWUSd9u0tGg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "CkgGYDv0eyN-Glbys51hLQ",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 13320000000,
+    "y_pm": 11880000000,
+    "rotation_deg": 90,
+    "manufacturer": "Murata Electronics",
+    "mpn": "GRM155R71A104KA01D",
+    "distributor": "lcsc",
+    "distributor_id": "C71687",
+    "id": "CkgGYDv0eyN-Glbys51hLQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "4mhuHb8Ye41aBNFn4YG8Tw",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 4600000000,
+    "y_pm": -29680000000,
+    "rotation_deg": 0,
+    "manufacturer": "Murata Electronics",
+    "mpn": "GRM155R71A104KA01D",
+    "distributor": "lcsc",
+    "distributor_id": "C71687",
+    "id": "4mhuHb8Ye41aBNFn4YG8Tw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "ls7iOamo1wkLBtJDSk9B2w",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 15820000000,
+    "y_pm": -4120000000,
+    "rotation_deg": 0,
+    "manufacturer": "Murata Electronics",
+    "mpn": "GRM155R71A104KA01D",
+    "distributor": "lcsc",
+    "distributor_id": "C71687",
+    "id": "ls7iOamo1wkLBtJDSk9B2w"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "aK8cq4JRatucp8hOSUg64A",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 12100000000,
+    "y_pm": -29150000000,
+    "rotation_deg": 0,
+    "manufacturer": "Murata Electronics",
+    "mpn": "GRM155R71A104KA01D",
+    "distributor": "lcsc",
+    "distributor_id": "C71687",
+    "id": "aK8cq4JRatucp8hOSUg64A"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "vMDyTw8HwEfMFvVqT9hkjg",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 5620000000,
+    "y_pm": 27100000000,
+    "rotation_deg": 180,
+    "manufacturer": "CUI",
+    "mpn": "MD-60SM",
+    "distributor": "lcsc",
+    "distributor_id": "C22359735",
+    "id": "vMDyTw8HwEfMFvVqT9hkjg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "McT0QZ1M1Ng4eYP-MPVc5w",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 13400000000,
+    "y_pm": -14000000000,
+    "rotation_deg": 0,
+    "manufacturer": "Kingbright",
+    "mpn": "APT1608SURCK",
+    "distributor": "lcsc",
+    "distributor_id": "C5875723",
+    "id": "McT0QZ1M1Ng4eYP-MPVc5w"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "Ynrn2twyGFNppuQ-6nr46Q",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 27250000000,
+    "y_pm": 22700000000,
+    "rotation_deg": 0,
+    "manufacturer": "STMicroelectronics",
+    "mpn": "USBLC6-2SC6",
+    "distributor": "lcsc",
+    "distributor_id": "C7519",
+    "id": "Ynrn2twyGFNppuQ-6nr46Q"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "UCNr7Ec5KgS70k_U84nMrA",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 13400000000,
+    "y_pm": -15800000000,
+    "rotation_deg": 0,
+    "manufacturer": "Kingbright",
+    "mpn": "APT1608SURCK",
+    "distributor": "lcsc",
+    "distributor_id": "C5875723",
+    "id": "UCNr7Ec5KgS70k_U84nMrA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "7WhZRMpc3sGpzjCvMlbRUA",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 13400000000,
+    "y_pm": -17600000000,
+    "rotation_deg": 0,
+    "manufacturer": "Kingbright",
+    "mpn": "APT1608SURCK",
+    "distributor": "lcsc",
+    "distributor_id": "C5875723",
+    "id": "7WhZRMpc3sGpzjCvMlbRUA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "LGMGwg5zNeX8dLgq0BCaWg",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 13400000000,
+    "y_pm": -19400000000,
+    "rotation_deg": 0,
+    "manufacturer": "Kingbright",
+    "mpn": "APT1608SURCK",
+    "distributor": "lcsc",
+    "distributor_id": "C5875723",
+    "id": "LGMGwg5zNeX8dLgq0BCaWg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "Yn3w7EoDjCQ4ispJ_zNCUw",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 13400000000,
+    "y_pm": -21200000000,
+    "rotation_deg": 0,
+    "manufacturer": "Kingbright",
+    "mpn": "APT1608SURCK",
+    "distributor": "lcsc",
+    "distributor_id": "C5875723",
+    "id": "Yn3w7EoDjCQ4ispJ_zNCUw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "AE9dx9uVJ2SVrqmrNUDFKQ",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 30000000000,
+    "y_pm": 18750000000,
+    "rotation_deg": 0,
+    "manufacturer": "Jinrui Electronic Materials Co.",
+    "mpn": "JK-MSMD050",
+    "distributor": "lcsc",
+    "distributor_id": "C369167",
+    "id": "AE9dx9uVJ2SVrqmrNUDFKQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "-pZ6LtWf6VLw_-rq7lV-fA",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 15500000000,
+    "y_pm": 14800000000,
+    "rotation_deg": 90,
+    "manufacturer": "XFCN",
+    "mpn": "PZ254V-11-04P",
+    "distributor": "lcsc",
+    "distributor_id": "C492403",
+    "id": "-pZ6LtWf6VLw_-rq7lV-fA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "sLaYTCEQsYLo_f_PvIZedA",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": -31070000000,
+    "y_pm": 20400000000,
+    "rotation_deg": 0,
+    "id": "sLaYTCEQsYLo_f_PvIZedA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "9IfvKr5IQ4dlsI1P6O14eA",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 31200000000,
+    "y_pm": 23600000000,
+    "rotation_deg": 0,
+    "id": "9IfvKr5IQ4dlsI1P6O14eA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
   "id": "R81MlreX6PO5CsvmizuXvw",
   "object": {
     "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
     "side": "top",
-    "x_pm": -24270000000,
+    "x_pm": -31070000000,
     "y_pm": -30000000000,
     "rotation_deg": 0,
     "id": "R81MlreX6PO5CsvmizuXvw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "_eDu3apyjHu5sxMb2gnMGg",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 30700000000,
+    "y_pm": -30000000000,
+    "rotation_deg": 0,
+    "id": "_eDu3apyjHu5sxMb2gnMGg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "ldOVNHIWtQQq_WDoqaTZ4A",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": -17750000000,
+    "y_pm": 25600000000,
+    "rotation_deg": 180,
+    "manufacturer": "CONNFLY Elec",
+    "mpn": "DS1037-09MNAKT74-0CC",
+    "distributor": "lcsc",
+    "distributor_id": "C75750",
+    "id": "ldOVNHIWtQQq_WDoqaTZ4A"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "URXdYsBiFqFe4mdDM5EYDA",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 26350000000,
+    "y_pm": 11950000000,
+    "rotation_deg": 0,
+    "manufacturer": "Murata Electronics",
+    "mpn": "BLM18PG221SN1D",
+    "distributor": "lcsc",
+    "distributor_id": "C80165",
+    "id": "URXdYsBiFqFe4mdDM5EYDA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "BBoi608LieUoDOQuo133hw",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 23600000000,
+    "y_pm": 10700000000,
+    "rotation_deg": 90,
+    "manufacturer": "Murata Electronics",
+    "mpn": "BLM18PG221SN1D",
+    "distributor": "lcsc",
+    "distributor_id": "C80165",
+    "id": "BBoi608LieUoDOQuo133hw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "EHFzUNCnIYlA9ZqsmIi9KA",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": -31300000000,
+    "y_pm": 16320000000,
+    "rotation_deg": 0,
+    "manufacturer": "Abracon LLC",
+    "mpn": "ASE-14.31818MHZ-LR-T",
+    "distributor": "lcsc",
+    "distributor_id": "C1995362",
+    "id": "EHFzUNCnIYlA9ZqsmIi9KA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "2r2xKkKUHO5Vt1WvF_3OSg",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 11700000000,
+    "y_pm": -27930000000,
+    "rotation_deg": 0,
+    "manufacturer": "FH",
+    "mpn": "RC-02K102JT",
+    "distributor": "lcsc",
+    "distributor_id": "C140196",
+    "id": "2r2xKkKUHO5Vt1WvF_3OSg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "Yr-hxAGrPAfTd6CZrUq42A",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 13900000000,
+    "y_pm": -8625000000,
+    "rotation_deg": 0,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "Yr-hxAGrPAfTd6CZrUq42A"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "sx5BWjsbCQRyyprnbbsL3A",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 15700000000,
+    "y_pm": -125000000,
+    "rotation_deg": 0,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "sx5BWjsbCQRyyprnbbsL3A"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "pmEdZxgCV798WCG57tGo4A",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 15700000000,
+    "y_pm": 8875000000,
+    "rotation_deg": 0,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "pmEdZxgCV798WCG57tGo4A"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "eJchlqOHusdwueCro3ZTUQ",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 13900000000,
+    "y_pm": -3625000000,
+    "rotation_deg": 0,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "eJchlqOHusdwueCro3ZTUQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "nmjMaSyKCCuWQWoUpISGQA",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 13900000000,
+    "y_pm": -9625000000,
+    "rotation_deg": 0,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "nmjMaSyKCCuWQWoUpISGQA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "PTl-jETWpJ_TLA_7wVP1QQ",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 15700000000,
+    "y_pm": -1125000000,
+    "rotation_deg": 0,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "PTl-jETWpJ_TLA_7wVP1QQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "ACXUYaPe9BXJmb2E97P_UQ",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 13900000000,
+    "y_pm": 1375000000,
+    "rotation_deg": 0,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "ACXUYaPe9BXJmb2E97P_UQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "Ik_GJFOvxr16Xx6fWF-wag",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 13900000000,
+    "y_pm": -5625000000,
+    "rotation_deg": 0,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "Ik_GJFOvxr16Xx6fWF-wag"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "zwUb2VYjbaKgLDmQXw7Vkg",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 15700000000,
+    "y_pm": -7125000000,
+    "rotation_deg": 0,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "zwUb2VYjbaKgLDmQXw7Vkg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "9dr8-Vpa_P6vAALdmbc6gg",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 13900000000,
+    "y_pm": -625000000,
+    "rotation_deg": 0,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "9dr8-Vpa_P6vAALdmbc6gg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "PsqPhg2hVcwAqoE-4uIxdw",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 13900000000,
+    "y_pm": -6625000000,
+    "rotation_deg": 0,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "PsqPhg2hVcwAqoE-4uIxdw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "27YMvKcPmLmaG-IF8CcKVA",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 13900000000,
+    "y_pm": -7625000000,
+    "rotation_deg": 0,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "27YMvKcPmLmaG-IF8CcKVA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "y4adbgLQeMGSUy0tic6B2w",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 13900000000,
+    "y_pm": -1625000000,
+    "rotation_deg": 0,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "y4adbgLQeMGSUy0tic6B2w"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "O_BZSbejVKDxkpCHPNSVuA",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 15700000000,
+    "y_pm": -6125000000,
+    "rotation_deg": 0,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "O_BZSbejVKDxkpCHPNSVuA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "-PFTl6oPZtYoOU_2_J_nuw",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 15700000000,
+    "y_pm": 875000000,
+    "rotation_deg": 0,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "-PFTl6oPZtYoOU_2_J_nuw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "GXhrBx4r6oSjkme1FUrtsw",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": -31300000000,
+    "y_pm": -25980000000,
+    "rotation_deg": 0,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "GXhrBx4r6oSjkme1FUrtsw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "2bsGknBdMSTS4vyj4l_OTA",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": -31300000000,
+    "y_pm": -27130000000,
+    "rotation_deg": 0,
+    "manufacturer": "FH",
+    "mpn": "RC-02K102JT",
+    "distributor": "lcsc",
+    "distributor_id": "C140196",
+    "id": "2bsGknBdMSTS4vyj4l_OTA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "ATt-cTH0qB7sSfURwAvPjA",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 2550000000,
+    "y_pm": -31430000000,
+    "rotation_deg": 0,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "ATt-cTH0qB7sSfURwAvPjA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "dGmGCosEdoRodewYv8lRpg",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 16000000000,
+    "y_pm": -24000000000,
+    "rotation_deg": 0,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "dGmGCosEdoRodewYv8lRpg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "NvdDfiXdjQEGORBzfL4mKA",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 14500000000,
+    "y_pm": -23000000000,
+    "rotation_deg": 90,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "NvdDfiXdjQEGORBzfL4mKA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "O8LeROfDbnMogPaveeLuTw",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 17500000000,
+    "y_pm": -23000000000,
+    "rotation_deg": 90,
+    "manufacturer": "YAGEO",
+    "mpn": "RC0402FR-0747KL",
+    "distributor": "lcsc",
+    "distributor_id": "C93943",
+    "id": "O8LeROfDbnMogPaveeLuTw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "Dnf-vhEmKOgAHYjlGp7x4A",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 15700000000,
+    "y_pm": -8125000000,
+    "rotation_deg": 0,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "Dnf-vhEmKOgAHYjlGp7x4A"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "EPuH9fAnfaca5-wLhToVTw",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": -31300000000,
+    "y_pm": -12670000000,
+    "rotation_deg": 0,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "EPuH9fAnfaca5-wLhToVTw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "a0A8uxB_OpBfw2Wy8OEvWA",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": -11050000000,
+    "y_pm": 375000000,
+    "rotation_deg": 180,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "a0A8uxB_OpBfw2Wy8OEvWA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "khtzS4oTjdAySEaSYAtm_g",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 13900000000,
+    "y_pm": -2625000000,
+    "rotation_deg": 0,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "khtzS4oTjdAySEaSYAtm_g"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "7khpSeKipl9681MhbSU25A",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 13900000000,
+    "y_pm": -4625000000,
+    "rotation_deg": 0,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "7khpSeKipl9681MhbSU25A"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "zjaf6q61ZiV1I9OLcfMSag",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": -31300000000,
+    "y_pm": -13820000000,
+    "rotation_deg": 0,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "zjaf6q61ZiV1I9OLcfMSag"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "kx43xrhQyhE8XHDj65BYmg",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": -31300000000,
+    "y_pm": -6660000000,
+    "rotation_deg": 0,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "kx43xrhQyhE8XHDj65BYmg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "ZIjVIjEOocmEriPbu4Nw1g",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 16000000000,
+    "y_pm": -14000000000,
+    "rotation_deg": 0,
+    "manufacturer": "FH",
+    "mpn": "RC-02K102JT",
+    "distributor": "lcsc",
+    "distributor_id": "C140196",
+    "id": "ZIjVIjEOocmEriPbu4Nw1g"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "Dm3fOX-7wDzkeRBbVhpnnQ",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 16000000000,
+    "y_pm": -15800000000,
+    "rotation_deg": 0,
+    "manufacturer": "FH",
+    "mpn": "RC-02K102JT",
+    "distributor": "lcsc",
+    "distributor_id": "C140196",
+    "id": "Dm3fOX-7wDzkeRBbVhpnnQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "SyVBhFOVjplkUNaCZVTUUQ",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 16000000000,
+    "y_pm": -17600000000,
+    "rotation_deg": 0,
+    "manufacturer": "FH",
+    "mpn": "RC-02K102JT",
+    "distributor": "lcsc",
+    "distributor_id": "C140196",
+    "id": "SyVBhFOVjplkUNaCZVTUUQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "qkDWK_T7KCsyJESW3G6w3g",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 16000000000,
+    "y_pm": -19400000000,
+    "rotation_deg": 0,
+    "manufacturer": "FH",
+    "mpn": "RC-02K102JT",
+    "distributor": "lcsc",
+    "distributor_id": "C140196",
+    "id": "qkDWK_T7KCsyJESW3G6w3g"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "9pSIsq7gjmZqmopFukJoTA",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 13900000000,
+    "y_pm": 8375000000,
+    "rotation_deg": 0,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "9pSIsq7gjmZqmopFukJoTA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "VQSvTM-v3L6odrN0LthRQg",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 16000000000,
+    "y_pm": -21200000000,
+    "rotation_deg": 0,
+    "manufacturer": "FH",
+    "mpn": "RC-02K102JT",
+    "distributor": "lcsc",
+    "distributor_id": "C140196",
+    "id": "VQSvTM-v3L6odrN0LthRQg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "IfaWJlq2ySdGGdL1_55QPg",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 16000000000,
+    "y_pm": -23000000000,
+    "rotation_deg": 0,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "IfaWJlq2ySdGGdL1_55QPg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "pS_xRlaDNfRNWZb8BYIaew",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 15700000000,
+    "y_pm": -3125000000,
+    "rotation_deg": 0,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "pS_xRlaDNfRNWZb8BYIaew"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "J0VNCH43eTQi7QurlmOM3Q",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 19850000000,
+    "y_pm": -8100000000,
+    "rotation_deg": 0,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "J0VNCH43eTQi7QurlmOM3Q"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "OhlUQ7HRgMaJ5W5gPwhpYQ",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 19950000000,
+    "y_pm": -20350000000,
+    "rotation_deg": 90,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "OhlUQ7HRgMaJ5W5gPwhpYQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "lF1TqaN0PZM5nBLlB5-Qhg",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 23330000000,
+    "y_pm": -7250000000,
+    "rotation_deg": 90,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "lF1TqaN0PZM5nBLlB5-Qhg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "5JTg2JUW5e4cDFjl9y2Gpg",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 22930000000,
+    "y_pm": -8850000000,
+    "rotation_deg": 0,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "5JTg2JUW5e4cDFjl9y2Gpg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "e6do2B7rFKlOJsHjz97oKw",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 22030000000,
+    "y_pm": -6250000000,
+    "rotation_deg": 90,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "e6do2B7rFKlOJsHjz97oKw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "ikXaf4W_kd4Y5CykJLjeqQ",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 21880000000,
+    "y_pm": -7850000000,
+    "rotation_deg": 0,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "ikXaf4W_kd4Y5CykJLjeqQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "kYRsLZsCiGxb9aEZuIiBUw",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 21020000000,
+    "y_pm": -6250000000,
+    "rotation_deg": 90,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "kYRsLZsCiGxb9aEZuIiBUw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "ilrE1OhJCXZ8rBN9Sosl6Q",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 15700000000,
+    "y_pm": -2125000000,
+    "rotation_deg": 0,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "ilrE1OhJCXZ8rBN9Sosl6Q"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "jqsGCsMGFFULJEqg-AxsQA",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 20120000000,
+    "y_pm": -4350000000,
+    "rotation_deg": 90,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "jqsGCsMGFFULJEqg-AxsQA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "7fRuH9N8VGBkQqTocI8TVw",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 19970000000,
+    "y_pm": -2500000000,
+    "rotation_deg": 90,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "7fRuH9N8VGBkQqTocI8TVw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "NoG60f-EoEAq9ght90lJHA",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 20070000000,
+    "y_pm": -6350000000,
+    "rotation_deg": 90,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "NoG60f-EoEAq9ght90lJHA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "71N_ukO2MokRTB9CIpEVmQ",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 27950000000,
+    "y_pm": -17750000000,
+    "rotation_deg": 90,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "71N_ukO2MokRTB9CIpEVmQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "Spj8JNjjy8oErJVVUZw0ww",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 30050000000,
+    "y_pm": -23750000000,
+    "rotation_deg": 90,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "Spj8JNjjy8oErJVVUZw0ww"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "9JF_luB-JBMvX0i7gF1_Pw",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 30780000000,
+    "y_pm": -5850000000,
+    "rotation_deg": 0,
+    "manufacturer": "YAGEO",
+    "mpn": "RC0402FR-071KL",
+    "distributor": "lcsc",
+    "distributor_id": "C106235",
+    "id": "9JF_luB-JBMvX0i7gF1_Pw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "51g-VK9lRUTKxo5J8cYgjQ",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 5500000000,
+    "y_pm": -31600000000,
+    "rotation_deg": 0,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "51g-VK9lRUTKxo5J8cYgjQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "T75GbvUzpFgbpQfLDqcdgg",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 11900000000,
+    "y_pm": -30930000000,
+    "rotation_deg": 0,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "T75GbvUzpFgbpQfLDqcdgg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "F92bYmoRPoVD-iS_uk-AhA",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 16320000000,
+    "y_pm": 22000000000,
+    "rotation_deg": 90,
+    "manufacturer": "LIZ Elec",
+    "mpn": "CR0402FF2400G",
+    "distributor": "lcsc",
+    "distributor_id": "C100326",
+    "id": "F92bYmoRPoVD-iS_uk-AhA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "0OHXLPlV3vkvcfqSifwTMg",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 20820000000,
+    "y_pm": 22000000000,
+    "rotation_deg": 90,
+    "manufacturer": "LIZ Elec",
+    "mpn": "CR0402FF5600G",
+    "distributor": "lcsc",
+    "distributor_id": "C100477",
+    "id": "0OHXLPlV3vkvcfqSifwTMg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "zhVaBESK3g3R7vtBajRIug",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 13900000000,
+    "y_pm": 375000000,
+    "rotation_deg": 0,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "zhVaBESK3g3R7vtBajRIug"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "U0MqRgZhBmNLLNUrfGLN3g",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 28500000000,
+    "y_pm": 25600000000,
+    "rotation_deg": 90,
+    "manufacturer": "UNI-ROYAL",
+    "mpn": "0402WGF5101TCE",
+    "distributor": "lcsc",
+    "distributor_id": "C25905",
+    "id": "U0MqRgZhBmNLLNUrfGLN3g"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "tEepTqoZSchDNN6rfLzEgg",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 27500000000,
+    "y_pm": 25600000000,
+    "rotation_deg": 90,
+    "manufacturer": "UNI-ROYAL",
+    "mpn": "0402WGF5101TCE",
+    "distributor": "lcsc",
+    "distributor_id": "C25905",
+    "id": "tEepTqoZSchDNN6rfLzEgg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "fqVCkF_Cdl7l2UP65yOzKg",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 23200000000,
+    "y_pm": 15150000000,
+    "rotation_deg": 0,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "fqVCkF_Cdl7l2UP65yOzKg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "PB2qwQ4QaehI5WbYnFIabw",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 25100000000,
+    "y_pm": 10950000000,
+    "rotation_deg": 0,
+    "manufacturer": "YAGEO",
+    "mpn": "AC0402FR-0712KL",
+    "distributor": "lcsc",
+    "distributor_id": "C144798",
+    "id": "PB2qwQ4QaehI5WbYnFIabw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "cZQeJZBjaxxWtPonJsJhCA",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 21700000000,
+    "y_pm": 15150000000,
+    "rotation_deg": 90,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "cZQeJZBjaxxWtPonJsJhCA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "l3513Ak9h9J2XAX_9DwpAA",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 15700000000,
+    "y_pm": -9125000000,
+    "rotation_deg": 0,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "l3513Ak9h9J2XAX_9DwpAA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "buXGZ9-fwCdmoaocysABmw",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 15700000000,
+    "y_pm": 1875000000,
+    "rotation_deg": 0,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "buXGZ9-fwCdmoaocysABmw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "15d41e6H1gCu6VbUPbA_Xg",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 15700000000,
+    "y_pm": -5125000000,
+    "rotation_deg": 0,
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402DRE0710KL",
+    "distributor": "lcsc",
+    "distributor_id": "C326912",
+    "id": "15d41e6H1gCu6VbUPbA_Xg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "Q4dPd-ZfBWMLIv4tPLdrIQ",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": -31300000000,
+    "y_pm": -19900000000,
+    "rotation_deg": 90,
+    "manufacturer": "C&K",
+    "mpn": "SDA01H0SBR",
+    "distributor": "lcsc",
+    "distributor_id": "C221943",
+    "id": "Q4dPd-ZfBWMLIv4tPLdrIQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "eK3HkxrMzl8PxMvzAY-7kA",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": -31300000000,
+    "y_pm": 6300000000,
+    "rotation_deg": 0,
+    "manufacturer": "Texas Instruments",
+    "mpn": "SN74LVC2G80DCTR",
+    "distributor": "lcsc",
+    "distributor_id": "C2677743",
+    "id": "eK3HkxrMzl8PxMvzAY-7kA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "0FnbvsX0oIZJ5i-vzUShGw",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 21100000000,
+    "y_pm": -14500000000,
+    "rotation_deg": 0,
+    "manufacturer": "Winbond Elec",
+    "mpn": "W25Q128JVSIQ",
+    "distributor": "lcsc",
+    "distributor_id": "C97521",
+    "id": "0FnbvsX0oIZJ5i-vzUShGw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "AZJPBotaeEBZ4B3Gcg3kJQ",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 24350000000,
+    "y_pm": -24600000000,
+    "rotation_deg": 90,
+    "manufacturer": "Analog Devices Inc./Maxim Integrated",
+    "mpn": "MAX3232CSE+T",
+    "distributor": "lcsc",
+    "distributor_id": "C7258",
+    "id": "AZJPBotaeEBZ4B3Gcg3kJQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "SmesptIwTPi5xK37nFSxIQ",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 31250000000,
+    "y_pm": -18800000000,
+    "rotation_deg": 0,
+    "manufacturer": "Microchip Tech",
+    "mpn": "23LC1024-I/SN",
+    "distributor": "lcsc",
+    "distributor_id": "C48388",
+    "id": "SmesptIwTPi5xK37nFSxIQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "4Jmr5FcDCN2c_buC62CqHA",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 29050000000,
+    "y_pm": -10950000000,
+    "rotation_deg": 0,
+    "manufacturer": "NXP Semicon",
+    "mpn": "SC16IS762IPW,128",
+    "distributor": "lcsc",
+    "distributor_id": "C729142",
+    "id": "4Jmr5FcDCN2c_buC62CqHA"
   }
 }{
   "__type__": "Type:ll.Op",
@@ -59508,7 +59100,7 @@
   "object": {
     "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
     "side": "top",
-    "x_pm": -13000000000,
+    "x_pm": -19800000000,
     "y_pm": 15650000000,
     "rotation_deg": 0,
     "manufacturer": "Nexperia",
@@ -59525,7 +59117,7 @@
   "object": {
     "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
     "side": "top",
-    "x_pm": -13000000000,
+    "x_pm": -19800000000,
     "y_pm": 4817000000,
     "rotation_deg": 0,
     "manufacturer": "Nexperia",
@@ -59542,7 +59134,7 @@
   "object": {
     "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
     "side": "top",
-    "x_pm": -13000000000,
+    "x_pm": -19800000000,
     "y_pm": -6017000000,
     "rotation_deg": 0,
     "manufacturer": "Nexperia",
@@ -59559,7 +59151,7 @@
   "object": {
     "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
     "side": "top",
-    "x_pm": -13000000000,
+    "x_pm": -19800000000,
     "y_pm": -16850000000,
     "rotation_deg": 0,
     "manufacturer": "Nexperia",
@@ -59567,5 +59159,413 @@
     "distributor": "lcsc",
     "distributor_id": "C5947",
     "id": "giHvc_dctphluMxQpBscow"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "2nwBP6LgdxemIw-KaMhDgQ",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 18570000000,
+    "y_pm": 22000000000,
+    "rotation_deg": 0,
+    "manufacturer": "Texas Instruments",
+    "mpn": "SN74LVC2G34DBVR",
+    "distributor": "lcsc",
+    "distributor_id": "C347589",
+    "id": "2nwBP6LgdxemIw-KaMhDgQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "Vv6L24VoIBYmtdN-KBoCTA",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 27250000000,
+    "y_pm": 1400000000,
+    "rotation_deg": 90,
+    "manufacturer": "FTDI",
+    "mpn": "FT2232HL-REEL",
+    "distributor": "lcsc",
+    "distributor_id": "C27882",
+    "id": "Vv6L24VoIBYmtdN-KBoCTA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "9BtBLYLdqye465rqrR4OJA",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": -31300000000,
+    "y_pm": 11780000000,
+    "rotation_deg": 0,
+    "manufacturer": "Nexperia",
+    "mpn": "74LVC1G157GV,125",
+    "distributor": "lcsc",
+    "distributor_id": "C503437",
+    "id": "9BtBLYLdqye465rqrR4OJA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "VWptu2iJwmY55rM0_VhntA",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 30000000000,
+    "y_pm": 15300000000,
+    "rotation_deg": 90,
+    "manufacturer": "Diodes Incorporated",
+    "mpn": "AP2112K-3.3TRG1",
+    "distributor": "lcsc",
+    "distributor_id": "C51118",
+    "id": "VWptu2iJwmY55rM0_VhntA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "xGcO29iBMHnVlYf0rMsdZg",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 1950000000,
+    "y_pm": -3875000000,
+    "rotation_deg": 270,
+    "manufacturer": "Microchip Tech",
+    "mpn": "SST39VF6401B-70-4I-EKE",
+    "distributor": "lcsc",
+    "distributor_id": "C36836",
+    "id": "xGcO29iBMHnVlYf0rMsdZg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "qxmffwiXH6UaEaod8i0cIg",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 1950000000,
+    "y_pm": 12125000000,
+    "rotation_deg": 270,
+    "manufacturer": "Microchip Tech",
+    "mpn": "SST39VF6401B-70-4I-EKE",
+    "distributor": "lcsc",
+    "distributor_id": "C36836",
+    "id": "qxmffwiXH6UaEaod8i0cIg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "hMHLEn9tH5xGY-JqgqqGow",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 5450000000,
+    "y_pm": -17750000000,
+    "rotation_deg": 180,
+    "manufacturer": "Texas Instruments",
+    "mpn": "SN74LVC16374ADGGR",
+    "distributor": "lcsc",
+    "distributor_id": "C7665",
+    "id": "hMHLEn9tH5xGY-JqgqqGow"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "5XJbikdndE0vEOFyYIW1Pw",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": -7260000000,
+    "y_pm": -17750000000,
+    "rotation_deg": 180,
+    "manufacturer": "Texas Instruments",
+    "mpn": "SN74LVC16374ADGGR",
+    "distributor": "lcsc",
+    "distributor_id": "C7665",
+    "id": "5XJbikdndE0vEOFyYIW1Pw"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "j5y7D0D1IOOijDB9NmfY0Q",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": -31300000000,
+    "y_pm": 870000000,
+    "rotation_deg": 0,
+    "manufacturer": "Texas Instruments",
+    "mpn": "SN74LVC1G00DBVR",
+    "distributor": "lcsc",
+    "distributor_id": "C7826",
+    "id": "j5y7D0D1IOOijDB9NmfY0Q"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "2k9nYmWqF7Z5zcx5GE0JYg",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": -31300000000,
+    "y_pm": -3390000000,
+    "rotation_deg": 0,
+    "manufacturer": "Texas Instruments",
+    "mpn": "SN74LVC1G240DBVR",
+    "distributor": "lcsc",
+    "distributor_id": "C7837",
+    "id": "2k9nYmWqF7Z5zcx5GE0JYg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "HV0zPI7ck8arb8hjAiYheA",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": -31300000000,
+    "y_pm": -9090000000,
+    "rotation_deg": 0,
+    "manufacturer": "Diodes Incorporated",
+    "mpn": "APX811-29UG-7",
+    "distributor": "lcsc",
+    "distributor_id": "C110471",
+    "id": "HV0zPI7ck8arb8hjAiYheA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "sfcROr67WU7IDxj8EzgDbA",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 28950000000,
+    "y_pm": 29820000000,
+    "rotation_deg": 180,
+    "manufacturer": "Korean Hroparts Elec",
+    "mpn": "TYPE-C-31-M-12",
+    "distributor": "lcsc",
+    "distributor_id": "C165948",
+    "id": "sfcROr67WU7IDxj8EzgDbA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "5gn7yux8xG5VNvR0xV6LxA",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PickAndPlaceOperation",
+    "side": "top",
+    "x_pm": 29700000000,
+    "y_pm": 10250000000,
+    "rotation_deg": 0,
+    "manufacturer": "YXC Crystal Oscillators",
+    "mpn": "X322512MSB4SI",
+    "distributor": "lcsc",
+    "distributor_id": "C9002",
+    "id": "5gn7yux8xG5VNvR0xV6LxA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "fplnv6EiPa1nQQ6SBKyfXQ",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.RoutingOperation",
+    "layer": "@manufacturing:heJ8bsjkyH25oSGtHASmdw",
+    "shape": "@shape:GEd4RPFZ2QOE447yS3GFUg",
+    "id": "fplnv6EiPa1nQQ6SBKyfXQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "KIGZRA_lVovUdeKUI1fu0A",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PatternOperation",
+    "layer": "@manufacturing:5p2BOy9a50EI0D-eaMGg2Q",
+    "shape": "@shape:syk2lFnApotxfN8ey1nJNg",
+    "id": "KIGZRA_lVovUdeKUI1fu0A"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "D55vqZ09e1keY066AWV3yA",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PatternOperation",
+    "layer": "@manufacturing:5p2BOy9a50EI0D-eaMGg2Q",
+    "shape": "@shape:KPJZPB_Ayb_OWHx9wAjiow",
+    "id": "D55vqZ09e1keY066AWV3yA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "L8aJlF3B4QrvnrVV0SJZBA",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PatternOperation",
+    "layer": "@manufacturing:5p2BOy9a50EI0D-eaMGg2Q",
+    "shape": "@shape:zIIoWE-HFhfJy70NKD5oEg",
+    "id": "L8aJlF3B4QrvnrVV0SJZBA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "_lV-UGRr_hCjKB1qWQPBZg",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PatternOperation",
+    "layer": "@manufacturing:5p2BOy9a50EI0D-eaMGg2Q",
+    "shape": "@shape:nY9or4Hz8kMIcCKtJM5pzA",
+    "id": "_lV-UGRr_hCjKB1qWQPBZg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "vPGKlVlsnQxJKgof2hxaLQ",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PatternOperation",
+    "layer": "@manufacturing:5p2BOy9a50EI0D-eaMGg2Q",
+    "shape": "@shape:zWCYf04Oa_c3dCUB0Q279A",
+    "id": "vPGKlVlsnQxJKgof2hxaLQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "vtBLpJt72GyLcqqNm0fhDA",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PatternOperation",
+    "layer": "@manufacturing:5p2BOy9a50EI0D-eaMGg2Q",
+    "shape": "@shape:z_vBN3Fktwm999SEShSi8Q",
+    "id": "vtBLpJt72GyLcqqNm0fhDA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "Yrkbssa-UVopKnm59F0t7g",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PatternOperation",
+    "layer": "@manufacturing:5p2BOy9a50EI0D-eaMGg2Q",
+    "shape": "@shape:ZlVPlxf6deaS6zRffyxPlw",
+    "id": "Yrkbssa-UVopKnm59F0t7g"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "FgcRTkhSlWycunKIt33cHg",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PatternOperation",
+    "layer": "@manufacturing:5p2BOy9a50EI0D-eaMGg2Q",
+    "shape": "@shape:t2CIFt1_AcS8NBzQfCxlOw",
+    "id": "FgcRTkhSlWycunKIt33cHg"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "FVqOoKD__tp6Oj-6dcG4MQ",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PatternOperation",
+    "layer": "@manufacturing:5p2BOy9a50EI0D-eaMGg2Q",
+    "shape": "@shape:ed93wS6Mbgh0zwWQUp6uLQ",
+    "id": "FVqOoKD__tp6Oj-6dcG4MQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "Ko_gsDjehdpDwwR_u5n10w",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PatternOperation",
+    "layer": "@manufacturing:5p2BOy9a50EI0D-eaMGg2Q",
+    "shape": "@shape:Mt3oGRvOokgkMIW24h01nA",
+    "id": "Ko_gsDjehdpDwwR_u5n10w"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "C8W4guWLmvhGUQJ2ewU3eA",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PatternOperation",
+    "layer": "@manufacturing:5p2BOy9a50EI0D-eaMGg2Q",
+    "shape": "@shape:dwLYcHTcuNEGagkebP-6dw",
+    "id": "C8W4guWLmvhGUQJ2ewU3eA"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "eEYomImHFp9CE9b5ET0BjQ",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PatternOperation",
+    "layer": "@manufacturing:5p2BOy9a50EI0D-eaMGg2Q",
+    "shape": "@shape:QbylOLNzBWMLGibxy2uqEg",
+    "id": "eEYomImHFp9CE9b5ET0BjQ"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "bj6L9z5UXMa96YkdJ5fyig",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PatternOperation",
+    "layer": "@manufacturing:5p2BOy9a50EI0D-eaMGg2Q",
+    "shape": "@shape:4y50B_MQXtqV28_AppqiNg",
+    "id": "bj6L9z5UXMa96YkdJ5fyig"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "Fr9NDswqq4iRoMEQ2DDm6A",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PatternOperation",
+    "layer": "@manufacturing:5p2BOy9a50EI0D-eaMGg2Q",
+    "shape": "@shape:ixh8FNobJ1slDPfttSBz7w",
+    "id": "Fr9NDswqq4iRoMEQ2DDm6A"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "wk5CExe466-cgmCuwXOm-w",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PatternOperation",
+    "layer": "@manufacturing:5p2BOy9a50EI0D-eaMGg2Q",
+    "shape": "@shape:f7aHAhQs6tIrGwF7GMQRvA",
+    "id": "wk5CExe466-cgmCuwXOm-w"
+  }
+}{
+  "__type__": "Type:ll.Op",
+  "op": "create",
+  "timestamp": "1970-01-01T00:00:00Z",
+  "id": "fQ1h0TAWE4ts4LnAcglMpw",
+  "object": {
+    "__type__": "Type:pcb.manufacturing.PatternOperation",
+    "layer": "@manufacturing:5p2BOy9a50EI0D-eaMGg2Q",
+    "shape": "@shape:CEmJlmKtSqv3toW5RGeycQ",
+    "id": "fQ1h0TAWE4ts4LnAcglMpw"
   }
 }
