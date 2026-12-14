@@ -35,6 +35,7 @@ module tb_vt;
     repeat (frames * 455 * 262) @(negedge dut.P2CLK);
     repeat (2 * 455 * 262) begin @(negedge dut.P2CLK); $fwrite(fd, "%b%b\n", dut.sync_buf, dut.luma_buf); end
     $fclose(fd);
+    $writememh("/tmp/sram.hex", dut.U12.mem);
     $display("DONE held=%0d rxmax=%0d rec=%h %h %h", held, rxmax, dut.U12.mem[512], dut.U12.mem[513], dut.U12.mem[514]);
     $finish;
   end
