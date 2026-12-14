@@ -111,7 +111,7 @@ module SC16IS762IPW_128 (
   endfunction
 
   task automatic wr(int ch, int a, logic [7:0] d);
-    if ($test$plusargs("UARTDBG")) $display("%t uart wr ch%0d a%0d %h", $realtime, ch, a, d);
+    if ($test$plusargs("UARTDBG")) $display("%t uart wr ch%0d a%0d %h lcr=%h efr=%h mcr=%h", $realtime, ch, a, d, lcr[ch], efr[ch], mcr[ch]);
     if (lcr[ch][7] && a == 0) dll[ch] = d;
     else if (lcr[ch][7] && a == 1) dlh[ch] = d;
     else if (lcr[ch] == 8'hBF && a == 2) begin efr[ch] = d; void'(flow(ch)); end
