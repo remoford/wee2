@@ -63,7 +63,7 @@ module SC16IS762IPW_128 (
     if (lcr[ch][7] && a == 0) return dll[ch];
     if (lcr[ch][7] && a == 1) return dlh[ch];
     case (a)
-      0: return rxf[ch].size() ? rxf[ch].pop_front() : 8'h00;
+      0: return rxf[ch].size() ? rxf[ch][0] : 8'h00;   // peek; popped once sent
       1: return ier[ch];
       2: return 8'hC1;                       // FIFOs on, no interrupt pending
       3: return lcr[ch];
@@ -117,6 +117,9 @@ module SC16IS762IPW_128 (
         cmd = sh;
         if (cmd[7]) begin dout = rd(cmd[2:1], cmd[6:3]); so_en = 1; end
       end else if (cmd[7]) begin
+        // a whole byte went out: consume it if it came from the RX FIFO
+        if (cmd[6:3] == 0 && !lcr[cmd[2:1]][7] && rxf[cmd[2:1]].size())
+          void'(rxf[cmd[2:1]].pop_front());
         dout = rd(cmd[2:1], cmd[6:3]);
       end else begin
         wr(cmd[2:1], cmd[6:3], sh);
