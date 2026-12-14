@@ -33,7 +33,10 @@ import parser
 
 TOP, BYTES, PITCH, FB = 22, 47, 64, 0x4000
 COLS, TROWS = 47, 30
-REC, SCRATCH, PR = 0x000200, 0x000300, 0x000608   # PR+1 doubles as the RHR read command (channel B)
+REC, SCRATCH, PR = 0x000200, 0x000300, 0x00020A
+# PR+1 doubles as the channel B RHR read command (its address bits 9..2 are
+# 0x82), so PR cannot be 64-aligned: the byte before it holds flash READ (03h)
+# and the parser lookup streams it too (prefixed lookup).
 DIVISOR = 93                       # 14.31818 MHz / 16 / 93 = 9622 baud
 CH = 1                             # channel B: MAX3232 -> DB9 (J1)
 UART_RXLVL, UART_RHR = 0xC8 | CH << 1, 0x80 | CH << 1  # R | A<<3 | CH<<1
@@ -140,18 +143,28 @@ def rx_to_record(s):
     return 41
 
 
-def lookup(s, x0, rec, cmds, half=None):
+def lookup(s, x0, rec, cmds, half=None, prefixed=False):
     """SRAM READ rec streams 3 record bytes into a flash READ address; the
-    flash entry's commands (byte offset, length) are relayed to the SRAM."""
-    s.send(x0, "cs_sram_n", RD << 24 | rec, 32)
-    assert rec & 0x3F == 0             # bits 26..31 are 0, as flash cmd 03h needs
-    s.select(x0 + 32, x0 + 56, "cs_sram_n")
-    f = x0 + 26
+    flash entry's commands (byte offset, length) are relayed to the SRAM.
+    Unprefixed, the read address's low 6 bits double as the top of flash
+    command 03h (rec must be 64-aligned). Prefixed, SRAM byte rec-1 holds 03h
+    and is relayed as the command (any rec, 8 cycles longer)."""
+    if prefixed:
+        s.send(x0, "cs_sram_n", RD << 24 | (rec - 1), 32)
+        s.select(x0 + 32, x0 + 64, "cs_sram_n")
+        f = x0 + 34
+    else:
+        s.send(x0, "cs_sram_n", RD << 24 | rec, 32)
+        assert rec & 0x3F == 0         # bits 26..31 are 0, as flash cmd 03h needs
+        s.select(x0 + 32, x0 + 56, "cs_sram_n")
+        f = x0 + 26
     used = max(o + n for o, n in cmds)
     s.select(f, f + 32 + 8 * used, "cs_flash_n")
     for i in range(8):
         x = f + i
-        if x >= x0 + 32:
+        if prefixed:
+            s.relay(x - 2, 1)
+        elif x >= x0 + 32:
             s.put(s.at(x), (RD >> (7 - i)) & 1, x)
     for i in range(24):
         a, x = 23 - i, f + 8 + i
@@ -182,7 +195,7 @@ def slot(c, k):
     start = len(c.ins)
     s = Sched()
     x = rx_to_record(s)
-    x = lookup(s, x, PR, PARSE)
+    x = lookup(s, x, PR, PARSE, prefixed=True)
     x = lookup(s, x + 1, REC, DRAW0, 0)
     x = lookup(s, x + 1, REC, DRAW1, 1)
     s.emit(c, f"slot{k}")
@@ -218,7 +231,7 @@ def build():
     c.spi_const("cs_sram_n", (WR << 24 | REC) << 24, 56)   # record = cell 0
     c.op({})
     g = parser.enc(parser.GROUND)
-    c.spi_const("cs_sram_n", (WR << 24 | PR) << 24 | g[0] << 16 | g[1], 56)
+    c.spi_const("cs_sram_n", (WR << 24 | (PR - 1)) << 32 | RD << 24 | g[0] << 16 | g[1], 64)
     c.op({}, jump="frame")
     c.label("frame")
     blank = TOP * wasm.LINE
