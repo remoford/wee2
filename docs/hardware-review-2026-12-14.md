@@ -17,6 +17,7 @@ Everything else checked out:
 - every passive's value;
 - the bus timing (but for the UART's tCSS);
 - the video levels;
+- power-up and reset (ngspice);
 - a simulation of the NOR programming path (section 5).
 
 ## Fixes for the next revision
@@ -284,6 +285,20 @@ once; U6 has no nearby decoupling.
   (SOT25) is **+63 to +72 °C** above ambient. That's fine on a bench, warm in
   a closed case. A keyboard adds up to about 100 mA on 5 V; the USB total
   stays under the 0.5 A polyfuse.
+- **Power-up** (ngspice, `sim/spice/startup.cir`: the agent's behavioural
+  models of the AP2112K and APX811, USB 5 V ramping over 1 ms):
+
+  | case | rail at the end | 98 % of 3.3 V | reset releases |
+  |---|---|---|---|
+  | 5.0 V, 150 mA | 3.300 V | 0.85 ms | 240.6 ms |
+  | 5.0 V, 220 mA | 3.300 V | 0.85 ms | 240.6 ms |
+  | 4.75 V through a 1 Ω polyfuse, 220 mA | 3.300 V | 0.87 ms | 240.7 ms |
+  | the design's limits | 3.2-3.4 V | ≤ 3 ms | 200-300 ms |
+
+  The rail is up within about 1 ms, and reset (the machine and the UART)
+  holds about 240 ms longer. These are models, not vendor models: the real
+  APX811's delay varies (its datasheet says "200ms" and "at least 240ms"),
+  and nothing on wee2 depends on its exact length.
 - **The design-rule "body overhangs"** are the four connectors, matched by
   position: AV1 10.8 mm, J1 7.6 mm, CN1 1.5 mm, USBC1 1.3 mm. Intended.
 
