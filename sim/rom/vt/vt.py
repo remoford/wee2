@@ -157,7 +157,7 @@ def build():
     uart_write(c, 1, DIVISOR >> 8)
     uart_write(c, 3, 0x03)                 # 8N1
     uart_write(c, 2, 0x07)                 # FIFOs on, reset
-    c.spi_const("cs_sram_n", (0x02 << 24) | CURSOR << 16, 48)   # cursor = 0,0
+    c.spi_const("cs_sram_n", ((0x02 << 24) | CURSOR) << 16, 48)   # cursor = 0,0
     c.op({}, jump="frame")
     c.label("frame")
     f0 = len(c.ins)
