@@ -27,7 +27,7 @@ module tb_smoke;
   n_23LC1024_I_SN sram(.nCS(scs),.SCK(sck),.SI_SIO0(ssi),.SO_SIO1(sso),
     .SIO2(1'b1),.HOLDh_SIO3(1'b1),.VCC(1'b1),.VSS(1'b0));
   task automatic sx(input [7:0] o, output [7:0] i);
-    for (int b = 7; b >= 0; b--) begin ssi = o[b]; #5 sck=1; i[b] = sso; #5 sck=0; end
+    for (int b = 7; b >= 0; b--) begin ssi = o[b]; #70 sck=1; i[b] = sso; #70 sck=0; end
   endtask
   initial begin
     de=0;
