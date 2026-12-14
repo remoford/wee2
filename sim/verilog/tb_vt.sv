@@ -10,7 +10,7 @@ module tb_vt;
   initial force dut.console_rx = rx;
   task automatic send(byte b);
     realtime bit_t = 1s / baud;
-    rx = 0; #(bit_t);
+    rx = 0; #(bit_t/2); $display("%t tx %h RXA=%b", $realtime, b, dut.U13.RXA); #(bit_t/2);
     for (int i = 0; i < 8; i++) begin rx = b[i]; #(bit_t); end
     rx = 1; #(bit_t);
   endtask
