@@ -178,6 +178,7 @@ module SC16IS762IPW_128 (
     logic [7:0] b;
     forever begin
       if (ch == 0) @(negedge RXA); else @(negedge RXB);
+      if ($test$plusargs("UARTDBG")) $display("%t uart start ch%0d bc=%0d", $realtime, ch, bit_clocks(ch));
       if (bit_clocks(ch) != 0) begin
         xtal(bit_clocks(ch) / 2);                       // middle of start bit
         b = 0;
