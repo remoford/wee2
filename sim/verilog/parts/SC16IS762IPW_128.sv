@@ -28,7 +28,19 @@ module SC16IS762IPW_128 (
   // ------------------------------------------------------------- registers
   logic [7:0] lcr[2], mcr[2], ier[2], spr[2], dll[2], dlh[2];
   logic [7:0] iodir, iostate_out, ioctl;
-  logic [7:0] rxf[2][$], txf[2][$];
+  // 64-byte FIFOs as ring buffers (Icarus has no arrays of queues).
+  logic [7:0] rxm[2][64], txm[2][64];
+  int rxh[2], rxn[2], txh[2], txn[2];
+  function automatic void push(bit tx, int ch, logic [7:0] d);
+    if (tx) begin if (txn[ch] < 64) begin txm[ch][(txh[ch] + txn[ch]) % 64] = d; txn[ch]++; end end
+    else    begin if (rxn[ch] < 64) begin rxm[ch][(rxh[ch] + rxn[ch]) % 64] = d; rxn[ch]++; end end
+  endfunction
+  function automatic logic [7:0] pop(bit tx, int ch);
+    logic [7:0] d;
+    if (tx) begin d = txm[ch][txh[ch]]; txh[ch] = (txh[ch] + 1) % 64; txn[ch]--; end
+    else    begin d = rxm[ch][rxh[ch]]; rxh[ch] = (rxh[ch] + 1) % 64; rxn[ch]--; end
+    return d;
+  endfunction
 
   wire [7:0] gpio_in = {nGPIO7_RIA, nGPIO6_CDA, nGPIO5_DTRA, nGPIO4_DSRA,
                         nGPIO3_RIB, nGPIO2_CDB, nGPIO1_DTRB, nGPIO0_DSRB};
@@ -45,14 +57,14 @@ module SC16IS762IPW_128 (
   logic [7:0] lsr0, lsr1;
 
   function automatic logic [7:0] lsr(int ch);
-    return {1'b0, (txf[ch].size() == 0 && !tx_busy[ch]), (txf[ch].size() == 0),
-            4'b0, (rxf[ch].size() != 0)};
+    return {1'b0, (txn[ch] == 0 && !tx_busy[ch]), (txn[ch] == 0),
+            4'b0, (rxn[ch] != 0)};
   endfunction
 
   task automatic do_reset();
     for (int c = 0; c < 2; c++) begin
       lcr[c] = 8'h1D; mcr[c] = 0; ier[c] = 0; spr[c] = 0; dll[c] = 0; dlh[c] = 0;
-      rxf[c].delete(); txf[c].delete();
+      rxh[c] = 0; rxn[c] = 0; txh[c] = 0; txn[c] = 0;
     end
     iodir = 0; iostate_out = 0; ioctl = 0;
   endtask
@@ -63,7 +75,7 @@ module SC16IS762IPW_128 (
     if (lcr[ch][7] && a == 0) return dll[ch];
     if (lcr[ch][7] && a == 1) return dlh[ch];
     case (a)
-      0: return rxf[ch].size() ? rxf[ch][0] : 8'h00;   // peek; popped once sent
+      0: return rxn[ch] ? rxm[ch][rxh[ch]] : 8'h00;   // peek; popped once sent
       1: return ier[ch];
       2: return 8'hC1;                       // FIFOs on, no interrupt pending
       3: return lcr[ch];
@@ -71,8 +83,8 @@ module SC16IS762IPW_128 (
       5: return lsr(ch);
       6: return 8'h00;
       7: return spr[ch];
-      8: return 8'(64 - txf[ch].size());
-      9: return 8'(rxf[ch].size());
+      8: return 8'(64 - txn[ch]);
+      9: return 8'(rxn[ch]);
       10: return iodir;
       11: return gpio_in;
       14: return ioctl;
@@ -84,9 +96,9 @@ module SC16IS762IPW_128 (
     if (lcr[ch][7] && a == 0) begin dll[ch] = d; return; end
     if (lcr[ch][7] && a == 1) begin dlh[ch] = d; return; end
     case (a)
-      0: if (txf[ch].size() < 64) txf[ch].push_back(d);
+      0: push(1, ch, d);
       1: ier[ch] = d;
-      2: begin if (d[1]) rxf[ch].delete(); if (d[2]) txf[ch].delete(); end
+      2: begin if (d[1]) rxn[ch] = 0; if (d[2]) txn[ch] = 0; end
       3: lcr[ch] = d;
       4: mcr[ch] = d;
       7: spr[ch] = d;
@@ -118,8 +130,8 @@ module SC16IS762IPW_128 (
         if (cmd[7]) begin dout = rd(cmd[2:1], cmd[6:3]); so_en = 1; end
       end else if (cmd[7]) begin
         // a whole byte went out: consume it if it came from the RX FIFO
-        if (cmd[6:3] == 0 && !lcr[cmd[2:1]][7] && rxf[cmd[2:1]].size())
-          void'(rxf[cmd[2:1]].pop_front());
+        if (cmd[6:3] == 0 && !lcr[cmd[2:1]][7] && rxn[cmd[2:1]] != 0)
+          void'(pop(0, cmd[2:1]));
         dout = rd(cmd[2:1], cmd[6:3]);
       end else begin
         wr(cmd[2:1], cmd[6:3], sh);
@@ -149,9 +161,9 @@ module SC16IS762IPW_128 (
   task automatic tx_loop(int ch);
     logic [7:0] b;
     forever begin
-      wait (txf[ch].size() != 0 && bit_clocks(ch) != 0);
+      wait (txn[ch] != 0 && bit_clocks(ch) != 0);
       tx_busy[ch] = 1;
-      b = txf[ch].pop_front();
+      b = pop(1, ch);
       for (int i = -1; i <= nbits(ch); i++) begin       // start, data, stop
         logic v = i < 0 ? 0 : (i == nbits(ch) ? 1 : b[i]);
         if (ch == 0) txa_q = v; else txb_q = v;
@@ -173,7 +185,7 @@ module SC16IS762IPW_128 (
           b[i] = ch == 0 ? RXA : RXB;
         end
         xtal(bit_clocks(ch));                           // stop bit
-        if (rxf[ch].size() < 64) rxf[ch].push_back(b);
+        push(0, ch, b);
       end
     end
   endtask
