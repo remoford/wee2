@@ -165,15 +165,16 @@ module SC16IS762IPW_128 (
     logic [7:0] b;
     forever begin
       if (ch == 0) @(negedge RXA); else @(negedge RXB);
-      if (bit_clocks(ch) == 0) continue;
-      xtal(bit_clocks(ch) / 2);                         // middle of start bit
-      b = 0;
-      for (int i = 0; i < nbits(ch); i++) begin
-        xtal(bit_clocks(ch));
-        b[i] = ch == 0 ? RXA : RXB;
+      if (bit_clocks(ch) != 0) begin
+        xtal(bit_clocks(ch) / 2);                       // middle of start bit
+        b = 0;
+        for (int i = 0; i < nbits(ch); i++) begin
+          xtal(bit_clocks(ch));
+          b[i] = ch == 0 ? RXA : RXB;
+        end
+        xtal(bit_clocks(ch));                           // stop bit
+        if (rxf[ch].size() < 64) rxf[ch].push_back(b);
       end
-      xtal(bit_clocks(ch));                             // stop bit
-      if (rxf[ch].size() < 64) rxf[ch].push_back(b);
     end
   endtask
 
