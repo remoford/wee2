@@ -67,4 +67,7 @@ module FT2232HL_REEL (
   inout wire nRESET,
   inout wire nSUSPEND
 );
+  // UART mode: ADBUS0 is TXD. Testbenches set txd_a hierarchically (idle 1).
+  logic txd_a = 1'b1;
+  assign ADBUS0 = txd_a;
 endmodule
