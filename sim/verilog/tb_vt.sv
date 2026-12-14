@@ -16,7 +16,7 @@ module tb_vt;
   endtask
   initial begin
     void'($value$plusargs("TEXT=%s", text));
-    foreach (text[i]) if (text[i] == "~") text[i] = 8'h0D; else if (text[i] == "^") text[i] = 8'h0A;
+    foreach (text[i]) if (text[i] == "~") text[i] = 8'h0D; else if (text[i] == "^") text[i] = 8'h0A; else if (text[i] == "`") text[i] = 8'h1B;
     void'($value$plusargs("BAUD=%d", baud));
     void'($value$plusargs("DUMP=%s", dump));
     void'($value$plusargs("FRAMES=%d", frames));
