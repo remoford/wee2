@@ -32,7 +32,7 @@ struct SerialRx {                 // our side receives
 
 class Wee2 {
 public:
-  static constexpr int LINE = 455, LINES = 262;
+  static constexpr int LINE = 455, LINES = 262;   // LINE: the default; `line` is measured
   static constexpr double MHZ = 7.15909;
 
   explicit Wee2(int argc = 0, char **argv = nullptr);
@@ -54,7 +54,10 @@ public:
   SerialTx usb_tx;   SerialRx usb_rx;
   void key(uint8_t scan_code);    // queue a PS/2 scan code
 
-  // Video: the last complete frame, LINES x LINE, 0 sync, 80 black, 255 lit.
+  // Video: the last complete frame, LINES x line, 0 sync, 80 black, 255 lit.
+  // line is the program's line length in clocks, measured from its sync
+  // (455 for NTSC's colour timing; the terminal uses 456).
+  int line = LINE;
   std::vector<uint8_t> frame = std::vector<uint8_t>(LINE * LINES, 0);
   long frames = 0, cycles = 0;
   FILE *dump = nullptr;           // optional: "sync luma" per clock
@@ -65,6 +68,8 @@ private:
   VerilatedContext *ctx;
   std::vector<uint8_t> cur = std::vector<uint8_t>(LINE * LINES, 0);
   long idx = -1, low = 0;         // position in the frame (-1: not locked); sync-low run
+  long last_fall = -1;            // the clock of the last falling sync edge
+  int prev_sync = 1;
   uint8_t seq = 0;
   std::deque<uint8_t> keys;       // to the keyboard model, one a clock
 };

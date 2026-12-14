@@ -99,15 +99,22 @@ void Wee2::clock() {
   // Video, sampled mid-cycle (after the falling edge), as tb_video does.
   int s = top->sync, l = top->luma;
   if (dump) fprintf(dump, "%d%d\n", s, l);
+  // The line length: the distance between falling sync edges (a line's
+  // hsync; the broad vsync pulses start a line too).
+  if (prev_sync && !s) {
+    long d = cycles - last_fall;
+    if (last_fall >= 0 && d >= 400 && d <= 520 && d != line && idx < 0) line = (int)d;
+    last_fall = cycles;
+  }
+  prev_sync = s;
   low = s ? 0 : low + 1;
-  if (low == LINE / 2 + 1 && (idx < 0 || idx >= LINE * 3)) {
+  if (low == line / 2 + 1 && (idx < 0 || idx >= (long)line * 3)) {
     // a broad (vertical) sync pulse: the frame began where this run did
-    if (idx >= 0) { /* the frame ends here even if short */ }
     idx = low - 1;
-    for (long k = 0; k < idx; k++) cur[k] = 0;
+    cur.assign((size_t)line * LINES, 0);
   }
   if (idx >= 0) {
     if (idx < (long)cur.size()) cur[idx] = s ? (l ? 255 : 80) : 0;
-    if (++idx == (long)cur.size()) { frame = cur; frames++; }
+    if (++idx == (long)cur.size()) { frame = cur; frames++; idx = -1; }
   }
 }

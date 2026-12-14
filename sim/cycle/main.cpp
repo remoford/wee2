@@ -73,7 +73,7 @@ int main(int argc, char **argv) {
          w.cycles, t, s, 100 * t / s, w.cycles / s / 1e6);
   if (!pgm.empty()) {
     FILE *f = fopen(pgm.c_str(), "wb");
-    fprintf(f, "P5 %d %d 255\n", Wee2::LINE, Wee2::LINES);
+    fprintf(f, "P5 %d %d 255\n", w.line, Wee2::LINES);
     fwrite(w.frame.data(), 1, w.frame.size(), f);
     fclose(f);
   }
