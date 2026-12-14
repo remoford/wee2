@@ -1,7 +1,7 @@
 """VT terminal: receive and draw through flash lookup tables.
 
 Frame = TOP blank lines (vertical blanking) + 240 scanout lines. In blanking
-the program runs K identical character slots. A slot polls UART channel A's
+the program runs K identical character slots. A slot polls UART channel B's
 RX level; with a byte waiting it
 
   1. reads RHR and streams it straight into SRAM byte REC+1 (the character
@@ -35,7 +35,8 @@ TOP, BYTES, PITCH, FB = 22, 47, 64, 0x4000
 COLS, TROWS = 47, 30
 REC, SCRATCH, PR = 0x000200, 0x000300, 0x000600
 DIVISOR = 93                       # 14.31818 MHz / 16 / 93 = 9622 baud
-UART_RXLVL, UART_RHR = 0xC8, 0x80  # R | A<<3 | CH<<1, channel A
+CH = 1                             # channel B: MAX3232 -> DB9 (J1)
+UART_RXLVL, UART_RHR = 0xC8 | CH << 1, 0x80 | CH << 1  # R | A<<3 | CH<<1
 WR, RD = 0x02, 0x03
 CMD_GAP = 6                        # bytes per SRAM write in an entry (5 + pad)
 
@@ -195,7 +196,7 @@ def slot(c, k):
 
 
 def uart_write(c, reg, val):
-    c.spi_const("cs_uart_n", (reg << 3) << 8 | val, 16)
+    c.spi_const("cs_uart_n", (reg << 3 | CH << 1) << 8 | val, 16)
     c.op({})
 
 
@@ -208,6 +209,12 @@ def build():
     uart_write(c, 1, DIVISOR >> 8)
     uart_write(c, 3, 0x03)             # 8N1
     uart_write(c, 2, 0x07)             # FIFOs on, reset
+    uart_write(c, 3, 0xBF)             # LCR=BF: EFR visible
+    uart_write(c, 2, 0xD0)             # EFR: auto-CTS, auto-RTS, enhanced
+    uart_write(c, 3, 0x03)             # back to 8N1
+    uart_write(c, 4, 0x04)             # MCR[2]: TCR/TLR visible
+    uart_write(c, 6, 0x4C)             # TCR: halt at 48, resume at 16
+    uart_write(c, 4, 0x00)
     c.spi_const("cs_sram_n", (WR << 24 | REC) << 24, 56)   # record = cell 0
     c.op({})
     g = parser.enc(parser.GROUND)
