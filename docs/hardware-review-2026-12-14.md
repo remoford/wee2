@@ -32,7 +32,8 @@ On this board:
 | 55 BCBUS4 | TXLED#, output | `mr_n` | pulses low when channel B transmits: resets the machine |
 | 54 BCBUS3 | RXLED#, output | `nor_ry_by_n` | harmless (NOR pin 15 is NC on the SST39VF6401B) |
 | 48 BCBUS0 | TXDEN, output, low | `nor_oe_n` | drives the run level; harmless |
-| 59 BCBUS7 | PWRSAV#, input | `n_59` (unconnected) | check: the datasheet doesn't mark this pin ** (pulled up); if it floats low the chip is held in suspend |
+| 59 BCBUS7 | PWRSAV#, input | unconnected | "PWRSAV# = 0: FT2232H forced into SUSPEND mode". The datasheet doesn't mark it ** (pulled up), so it floats: tie it high |
+| 53 BCBUS2 | ** input, ~75 kΩ pull-up (40-190 kΩ) | `a21_set`, through R1 (1 kΩ) to **`miso`** | against MISO's 47 kΩ pull-down (R29), an undriven MISO sits at about **1.26 V**: neither 0 nor 1 for the register (LVC: ≤ 0.8 V, ≥ 2.0 V), and a raised black level and sync tip in the video |
 
 Not confirmed: whether these outputs drive before USB configuration (FTDI's
 AN_184 on pin states could not be downloaded). The board's only power is a
@@ -50,6 +51,9 @@ FT2232HL_REEL.sv`) is a stub that drives nothing.
   pins, BCBUS5/6: inputs with pull-ups after reset), so a blank, idle or
   enumerated FT2232H leaves the machine running.
 - Decide PWRSAV# (BCBUS7): tie high, or to VBUS as the datasheet suggests.
+- Keep `a21_set` (BCBUS2, through R1) off MISO except in programming mode,
+  for example behind the same switch, so the FT2232H's pull-up can't hold
+  an undriven MISO between levels.
 - Alternatively, add a 93LC56 EEPROM. It doesn't change the RS232 outputs by
   itself, though, so the isolation is still needed.
 
@@ -106,15 +110,42 @@ At JLC, short parts are bought in Parts Manager → Order Parts (Global Sourcing
 or pre-order) and used once they arrive. JLC's terms on mixing pre-ordered and
 global-sourced parts in one order conflict; check before buying.
 
-## 4. Pinout audit so far
+## 4. Pinout and power audit
 
-| part | result |
-|---|---|
-| U3, U4 SST39VF6401B (TSOP-48) | all 48 pins match Microchip's Figure 1 |
-| U5, U6 SN74LVC16374A (TSSOP-48) | all 48 pins match TI's DGG pinout |
-| U19 FT2232HL (LQFP-64) | pin names and power match FT_000061: VREGIN 3.3 V, VREGOUT to VCORE ×3, VCCIO 3.3 V, TEST to GND, REF 12 kΩ. VPHY and VPLL go to their own nets (ferrites L1/L2, assumed), not checked: passives aren't in the netlist. The pin functions are the problem in section 1 |
-| U2 replacement, OSC1 replacement | checked (section 3) |
-| U13 SC16IS762, U11 MAX3232, U12 23LC1024, U10 W25Q128, U14-17 74HC595, U1, U7, U8, U18, U9, U20, D11, X1 | **not yet audited** |
+Every IC's pad-to-pin mapping (from the netlist generated from the routed
+layout) was compared with its maker's datasheet, and every net, passives
+included, was rebuilt from the layout's own net table
+(`layouts/default/default.pcb.hl/electrical.ato.json`). The simulation's
+netlist leaves out passives, D11 and the supply pins' effect, so this is
+the first check of those.
+
+| part | datasheet | result |
+|---|---|---|
+| U3, U4 SST39VF6401B (TSOP-48) | Microchip, Figure 1 | all 48 pins match; pin 15 is NC (the RY/BY# pull-up there is harmless: the programmer must time out writes) |
+| U5, U6 SN74LVC16374A (TSSOP-48) | TI, DGG pinout | all 48 match |
+| U19 FT2232HL (LQFP-64) | FTDI FT_000061 v2.6 | pin numbering matches; VREGIN 3.3 V, VREGOUT and VCORE ×3 together with their capacitors, VCCIO ×4 3.3 V, VPHY and VPLL through ferrites L1/L2 with capacitors, TEST to GND, REF 12 kΩ, RESET# pulled up. Pin functions: section 1 |
+| U13 SC16IS762 (TSSOP-28) | NXP, pin table | all 28 match; pin 9 low selects SPI ("SPI interface is selected if this pin is at logic LOW"); XTAL2 open, as required with an external clock |
+| U11 MAX3232 (SOIC-16) | standard pinout | matches; charge-pump capacitors C20-C23 in place (datasheet not downloaded) |
+| U12 23LC1024 (SOIC-8) | Microchip | matches; HOLD and SIO2 pulled up |
+| U10 W25Q128JV (SOIC-8 208 mil) | Winbond, Figure 1a | matches; /WP and /HOLD pulled up |
+| U14-U17 74HC595 (SO-16) | Nexperia | matches |
+| U1 SN74LVC2G80 (DCT) | TI | matches |
+| U7 SN74LVC1G00, U8 SN74LVC1G240 (DBV) | TI | match |
+| U18 SN74LVC2G34 (DBV) | TI | matches |
+| U9 APX811 (SOT143) | Diodes | matches (1 GND, 2 RESET, 3 MR, 4 VCC) |
+| U20 AP2112K-3.3 (SOT25) | Diodes | matches (1 VIN, 2 GND, 3 EN, 4 NC, 5 VOUT); VIN and EN on the 5 V rail |
+| D11 USBLC6-2SC6 (SOT-23-6) | ST | matches: D+ on I/O1 (1, 6), D- on I/O2 (3, 4), VBUS 5 on the 5 V rail, GND 2 |
+| X1 12 MHz crystal (3225) | YXC YSX321SL | matches: crystal #1-#3, GND #2/#4; ESR ≤ 80 Ω at 12 MHz |
+| U2, OSC1 replacements | (section 3) | match |
+
+Supplies: every IC's ground pins are on `gnd` and every 3.3 V supply pin on
+`vcc`. USB-C: D+ on A6/B6, D- on A7/B7, 5.1 kΩ on CC1 (A5) and CC2 (B5),
+VBUS through F1 to the 5 V rail, which feeds the LDO, D11 and the PS/2 jack
+(pin 4; pin 3 GND, 1 data, 5 clock).
+
+Not checked against drawings: the connectors' pad numbering (J1, CN1,
+USBC1, AV1) and the LEDs' polarity (the cathodes, pad 1, go to GND; check
+them in JLC's placement preview).
 
 ## 5. Other findings
 
