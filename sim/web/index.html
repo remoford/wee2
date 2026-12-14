@@ -75,7 +75,12 @@ let M, frameP, running = false, last = 0, carry = 0, done = 0, t0 = 0;
 async function fetchImage(name) {
   const r = await fetch(name + '.gz');
   if (!r.ok) throw new Error(name + ': ' + r.status);
-  const s = r.body.pipeThrough(new DecompressionStream('gzip'));
+  // Static hosts serve .gz as a plain file (GitHub Pages does); one that sets
+  // Content-Encoding: gzip has the browser unpack it already. Unpack only
+  // what still starts with gzip's magic bytes.
+  const b = new Uint8Array(await r.arrayBuffer());
+  if (b[0] !== 0x1f || b[1] !== 0x8b) return b;
+  const s = new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'));
   return new Uint8Array(await new Response(s).arrayBuffer());
 }
 async function boot() {
