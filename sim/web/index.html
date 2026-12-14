@@ -9,7 +9,6 @@
   body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, sans-serif; }
   main { max-width: 1180px; margin: 0 auto; padding: 20px; display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: start; }
   h1 { font-size: 18px; margin: 0 0 4px; font-weight: 600; }
-  .sub { color: var(--dim); margin: 0 0 14px; max-width: 70ch; }
   #screen { display: block; background: #000; border: 1px solid var(--edge); border-radius: 6px; outline: none; }
   #screen:focus { border-color: var(--accent); }
   .bar { display: flex; gap: 14px; align-items: center; margin-top: 8px; color: var(--dim); font-variant-numeric: tabular-nums; flex-wrap: wrap; }
@@ -32,9 +31,6 @@
 <main>
   <div>
     <h1>wee2</h1>
-    <p class="sub">A computer with no processor: two NOR flashes hold a 2M-state table, a register feeds it back, and everything else is SPI.
-      This is the board's own Verilog (the netlist generated from the routed layout, with its part models), compiled to WebAssembly
-      and clocked at 7.16 MHz. Click the screen to type on its PS/2 keyboard.</p>
     <canvas id="screen" tabindex="0" width="390" height="244"></canvas>
     <div class="bar">
       <span id="status">loading…</span>
@@ -44,6 +40,7 @@
         <option value="ps2">the PS/2 keyboard</option>
         <option value="0">the DE-9 line (as if typed on the host)</option>
         <option value="1">the USB console line</option></select></label>
+      <label><input type="checkbox" id="realtime" checked> real time</label>
       <label><input type="checkbox" id="sharp"> sharp pixels</label>
       <button id="reset">Power cycle</button>
     </div>
@@ -99,7 +96,6 @@ async function boot() {
   }
   textPort = manifest.port || 0;
   if (manifest.keys !== undefined) document.getElementById('keysto').value = String(manifest.keys);
-  if (manifest.note) document.querySelector('.sub').insertAdjacentHTML('beforeend', ' ' + manifest.note);
   M._w2_start(1000, manifest.baud || 9622);
   frameP = M._w2_frame();
   status(manifest.title || 'running');
@@ -110,14 +106,21 @@ function status(s) { document.getElementById('status').textContent = s; }
 
 function tick(now) {
   if (!running) return;
-  // Pace to real time: run the clocks that elapsed, at most 4 frames' worth.
-  let want = (now - last) / 1000 * CLOCK + carry;
-  last = now;
-  const cap = LINE * LINES * 4;
-  if (want > cap) want = cap;
-  const n = Math.floor(want); carry = want - n;
+  // Real time: run the clocks that elapsed, at most 4 frames' worth.
+  // Otherwise as fast as it goes: whole frames for ~14 ms of each display frame.
   const a = performance.now();
-  if (n > 0) M._w2_run(n);
+  let n = 0;
+  if (document.getElementById('realtime').checked) {
+    let want = (now - last) / 1000 * CLOCK + carry;
+    const cap = LINE * LINES * 4;
+    if (want > cap) want = cap;
+    n = Math.floor(want); carry = want - n;
+    if (n > 0) M._w2_run(n);
+  } else {
+    carry = 0;
+    do { M._w2_run(LINE * LINES); n += LINE * LINES; } while (performance.now() - a < 14);
+  }
+  last = now;
   done += n;
   draw(); pump();
   const spent = performance.now() - a;
