@@ -152,6 +152,7 @@ def vblank(c):
 def build():
     c = wasm.Code()
     c.op({}, note="reset")
+    c.idle(4)
     uart_write(c, 3, 0x80)                 # LCR: divisor latch
     uart_write(c, 0, DIVISOR & 0xFF)
     uart_write(c, 1, DIVISOR >> 8)
