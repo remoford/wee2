@@ -3,7 +3,6 @@
 // 9622), honouring RTS (pin 7) before each character, then after +FRAMES= frames one frame of video is dumped to +DUMP=
 // ("sync luma" per clock, for sim/rom/video_to_pgm.py). Verilator only.
 module tb_vt;
-  probe p();
   wee2_top dut();
   string text = "Hello, World!", dump = "video.txt";
   int baud = 9622, frames = 0, fd;
@@ -26,7 +25,7 @@ module tb_vt;
     void'($value$plusargs("FRAMES=%d", frames));
     if (frames == 0) frames = text.len() / 15 + 4;
     wait (dut.reset_n === 1'b1);
-    #(20ms);
+    wait (dut.U13.efr[1] != 0); #(1ms);   // program has configured the UART
     foreach (text[i]) send(text[i]);
   end
   initial begin
