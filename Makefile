@@ -9,6 +9,7 @@
 #                        line (for now), FRAMES frames; the last frame to build/vt.pgm
 #   make sim-echo        the serial echo test (sim/rom/test/echo.py) on wee2sim
 #   make test            the part tests, and wee2sim against the reference
+#   make review          pre-order checks of the board (tools/review): build/review/
 #   make ref-vt          the VT program on the reference model (--timing)
 #   make web             wee2sim in WebAssembly with a page, in build/web
 #                        (the VT program's images); make serve: on :8000
@@ -30,10 +31,10 @@ VFLAGS := --binary --timing -Wno-fatal -j 0 $(O3)
 TEXT   ?= Hello, World!
 FRAMES ?= 8
 
-.PHONY: help vt sim sim-vt sim-echo test test-parts test-cycle ref-vt web serve clean container container-run
+.PHONY: review help vt sim sim-vt sim-echo test test-parts test-cycle ref-vt web serve clean container container-run
 
 help:
-	@sed -n '2,21p' Makefile
+	@sed -n '2,22p' Makefile
 
 # --- ROM programs ---
 VT_OUT := sim/rom/vt/build
@@ -135,6 +136,10 @@ $(WEB)/roms.json: $(VT_OUT)/vt_lo.bin
 web: $(WEB)/wee2.js $(WEB)/index.html $(WEB)/roms.json
 serve: web
 	cd $(WEB) && $(PYTHON) -m http.server 8000
+
+# --- pre-order review of the board (layout, BOM, CPL, gerbers) ---
+review:
+	$(PYTHON) tools/review/review.py
 
 clean:
 	rm -rf $(B) $(VT_OUT) $(T_OUT) $(SC_OUT)
