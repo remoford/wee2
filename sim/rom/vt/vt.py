@@ -138,7 +138,8 @@ def draw_half(s, x0, half):
     assert REC & 0x3F == 0             # bits 26..31 are 0, as flash cmd 03h needs
     s.select(x0 + 32, x0 + 56, "cs_sram_n")   # drives R0 R1 R2
     f = x0 + 26
-    s.select(f, f + 32 + 8 * 32, "cs_flash_n")
+    used = CMD_GAP * 4 + (7 if half else 0)
+    s.select(f, f + 32 + 8 * used, "cs_flash_n")
     for i in range(8):                 # 03h, its first 6 bits overlap the SRAM cmd
         x = f + i
         if x >= x0 + 32:
@@ -159,7 +160,7 @@ def draw_half(s, x0, half):
         b0 = d0 + 8 * CMD_GAP * k
         s.relay(b0, 8 * nbytes)
         s.select(b0 + 2, b0 + 2 + 8 * nbytes, "cs_sram_n")
-    return d0 + 8 * (CMD_GAP * 4 + (7 if half else 0)) + 3
+    return d0 + 8 * used + 3
 
 
 def slot(c, k):
