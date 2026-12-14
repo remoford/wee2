@@ -16,10 +16,11 @@ module tb_vt;
   endtask
   initial begin
     void'($value$plusargs("TEXT=%s", text));
+    foreach (text[i]) if (text[i] == "~") text[i] = 8'h0D; else if (text[i] == "^") text[i] = 8'h0A;
     void'($value$plusargs("BAUD=%d", baud));
     void'($value$plusargs("DUMP=%s", dump));
     void'($value$plusargs("FRAMES=%d", frames));
-    if (frames == 0) frames = text.len() + 3;
+    if (frames == 0) frames = text.len() / 15 + 4;
     wait (dut.reset_n === 1'b1);
     #(20ms);
     foreach (text[i]) send(text[i]);
