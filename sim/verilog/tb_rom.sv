@@ -33,7 +33,8 @@ module tb_rom;
     @(posedge dut.P2CLK); #1;
     while (!(dut.led[0] === 1'b1 && dut.spare === 3'd0)) begin
       @(posedge dut.P2CLK); #1;
-      if (++n > 20) begin $display("FAIL: never reached c0"); $finish; end
+      n++;
+      if (n > 20) begin $display("FAIL: never reached c0"); $finish; end
     end
     expect_sp = 0; expect_led = 1;
     for (int i = 0; i < 40; i++) begin
