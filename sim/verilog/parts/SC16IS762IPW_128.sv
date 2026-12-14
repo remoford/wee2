@@ -64,6 +64,7 @@ module SC16IS762IPW_128 (
   assign nRTSB = rts_q[1];
   function automatic bit tcr_on(int ch); return efr[ch][4] && mcr[ch][2]; endfunction
   function automatic void flow(int ch);
+    if ($test$plusargs("UARTDBG")) $display("%t flow ch%0d efr=%h tcr=%h rxn=%0d", $realtime, ch, efr[ch], tcr[ch], rxn[ch]);
     if (!efr[ch][6]) rts_q[ch] = 0;
     else if (rxn[ch] >= 4 * tcr[ch][3:0]) rts_q[ch] = 1;
     else if (rxn[ch] <= 4 * tcr[ch][7:4]) rts_q[ch] = 0;
