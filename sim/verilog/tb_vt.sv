@@ -31,7 +31,7 @@ module tb_vt;
     repeat (frames * 455 * 262) @(negedge dut.P2CLK);
     repeat (2 * 455 * 262) begin @(negedge dut.P2CLK); $fwrite(fd, "%b%b\n", dut.sync_buf, dut.luma_buf); end
     $fclose(fd);
-    $display("DONE");
+    $display("DONE rxn=%0d scratch=%h cur=%h %h fb=%h %h lcr=%h dll=%h", dut.U13.rxn[0], dut.U12.mem[768], dut.U12.mem[784], dut.U12.mem[785], dut.U12.mem[16384], dut.U12.mem[16384+64], dut.U13.lcr[0], dut.U13.dll[0]);
     $finish;
   end
 endmodule
