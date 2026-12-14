@@ -51,6 +51,7 @@ Netlist conventions:
 | U1 | LVC2G80 | Dual D flip-flop, inverted outputs. |
 | U2 | LVC1G157 | 2:1 mux, `Y = S ? I1 : I0`. |
 | U12 | 23LC1024 128 KB SPI SRAM | SPI mode 0/3: READ/WRITE/RDMR/WRMR; byte, page and sequential modes (sequential default, wraps at 128 KB). Streams one bit per SCK while CS# stays low, which is the composite video path. `bits_out` counts bits served since CS# fell. Dual/quad I/O and HOLD# not modelled. `INIT_FILE` loads a byte image. |
+| U13 | SC16IS762 dual UART | SPI register access (R/nW, A[3:0], CH[1:0]; FIFO bursts), DLL/DLH baud from XTAL1 (14.318 MHz), 5–8N1, 64-byte FIFOs, LSR/TXLVL/RXLVL, GPIO IODir/IOState (PS/2 clock on GPIO0, data on GPIO1; output drives, input is high-Z). Channel A = console, B = RS-232. No interrupts, RTS/CTS or parity. Verilator only: Icarus 12 compiles it but crashes at run time (internal assertion) when the UART task loops run; `tb_rom` still passes in Icarus. Test: `tb_uart.sv`. |
 | U9 | APX811-29 | Reset held low `T_RESET_NS` (default 240 ms) after start and after MR# release. |
 | OSC1 | 14.31818 MHz oscillator | Free-running clock; Hi-Z when its enable pin is low. |
 
