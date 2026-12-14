@@ -23,6 +23,9 @@ bool Wee2::image_file(const std::string &key, const std::string &path) {
   image(key, std::move(b));
   return true;
 }
+void Wee2::free_images() {
+  for (auto &v : g_img) std::vector<uint8_t>().swap(v);
+}
 extern "C" int wee2_image_open(const char *key) {
   auto it = g_key.find(key);
   return it == g_key.end() ? -1 : it->second;
@@ -77,7 +80,7 @@ void Wee2::set_baud(int host, int console) {
   host_tx.bit = host_rx.bit = MHZ * 1e6 / host;
   usb_tx.bit = usb_rx.bit = MHZ * 1e6 / console;
 }
-void Wee2::key(uint8_t code) { top->kbd_byte = code; top->kbd_seq = ++seq; }
+void Wee2::key(uint8_t code) { keys.push_back(code); }
 bool Wee2::in_reset() const { return !top->reset_n; }
 
 void Wee2::clock() {
@@ -86,6 +89,7 @@ void Wee2::clock() {
   usb_tx.clock(true);
   top->host_rxd = !host_tx.out;   // line logic: TTL 1 (mark) is line 0
   top->usb_txd = usb_tx.out;
+  if (!keys.empty()) { top->kbd_byte = keys.front(); top->kbd_seq = ++seq; keys.pop_front(); }
   top->mclk = 1; top->eval();
   top->mclk = 0; top->eval();
   cycles++;

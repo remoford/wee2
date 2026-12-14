@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>wee2</title>
+<style>
+  :root { --bg: #16181c; --panel: #1f2228; --text: #d6d9de; --dim: #8a9099; --edge: #343841; --accent: #7fc8a9; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: 20px; display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: start; }
+  h1 { font-size: 18px; margin: 0 0 4px; font-weight: 600; }
+  .sub { color: var(--dim); margin: 0 0 14px; max-width: 70ch; }
+  #screen { display: block; background: #000; border: 1px solid var(--edge); border-radius: 6px; outline: none; }
+  #screen:focus { border-color: var(--accent); }
+  .bar { display: flex; gap: 14px; align-items: center; margin-top: 8px; color: var(--dim); font-variant-numeric: tabular-nums; flex-wrap: wrap; }
+  .bar b { color: var(--text); font-weight: 500; }
+  section { background: var(--panel); border: 1px solid var(--edge); border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; }
+  section h2 { font-size: 13px; margin: 0 0 8px; font-weight: 600; letter-spacing: .02em; }
+  section p { margin: 0 0 8px; color: var(--dim); font-size: 13px; }
+  pre { margin: 0; background: #111316; border: 1px solid var(--edge); border-radius: 4px; padding: 6px 8px; height: 110px; overflow: auto; font: 12px/1.35 ui-monospace, monospace; white-space: pre-wrap; word-break: break-all; }
+  .row { display: flex; gap: 6px; margin-top: 8px; }
+  input[type=text] { flex: 1; background: #111316; color: var(--text); border: 1px solid var(--edge); border-radius: 4px; padding: 5px 8px; font: 13px ui-monospace, monospace; }
+  button { background: #2a2e36; color: var(--text); border: 1px solid var(--edge); border-radius: 4px; padding: 5px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  label { color: var(--dim); font-size: 13px; display: inline-flex; gap: 5px; align-items: center; }
+  #status { color: var(--accent); }
+  @media (max-width: 1100px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <div>
+    <h1>wee2</h1>
+    <p class="sub">A computer with no processor: two NOR flashes hold a 2M-state table, a register feeds it back, and everything else is SPI.
+      This is the board's own Verilog (the netlist generated from the routed layout, with its part models), compiled to WebAssembly
+      and clocked at 7.16 MHz. Click the screen to type on its PS/2 keyboard.</p>
+    <canvas id="screen" tabindex="0" width="390" height="244"></canvas>
+    <div class="bar">
+      <span id="status">loading…</span>
+      <span>speed <b id="speed">–</b></span>
+      <span>machine time <b id="mtime">–</b></span>
+      <label><input type="checkbox" id="sharp"> sharp pixels</label>
+      <button id="reset">Power cycle</button>
+    </div>
+  </div>
+  <div>
+    <section>
+      <h2>Host on the DE-9 (RS-232, 9622 baud, RTS/CTS)</h2>
+      <p>What a computer at the other end of the serial cable would send. The board's RTS paces it.</p>
+      <pre id="hostlog"></pre>
+      <div class="row"><input type="text" id="hostin" placeholder="text to send (Enter sends CR LF)"><button id="hostsend">Send</button></div>
+      <div class="row"><button id="demo">Send a demo text</button>
+        <label><input type="checkbox" id="echo"> echo back what the board sends</label></div>
+    </section>
+    <section>
+      <h2>USB console (FT2232H channel A)</h2>
+      <pre id="conlog"></pre>
+      <div class="row"><input type="text" id="conin" placeholder="text to send"><button id="consend">Send</button></div>
+    </section>
+  </div>
+</main>
+<script src="wee2.js"></script>
+<script>
+const CLOCK = 7159090, LINE = 455, LINES = 262;
+const X0 = 60, Y0 = 18, W = 390, H = 244;       // the visible part of a frame
+const ASPECT = 0.851;                           // NTSC pixel at 7.16 MHz: width / height
+const canvas = document.getElementById('screen'), g = canvas.getContext('2d');
+const img = g.createImageData(W, H);
+canvas.style.width = (W * 2) + 'px';
+canvas.style.height = Math.round(H * 2 / ASPECT) + 'px';
+document.getElementById('sharp').onchange = e => canvas.style.imageRendering = e.target.checked ? 'pixelated' : 'auto';
+
+let M, frameP, running = false, last = 0, carry = 0, done = 0, t0 = 0;
+
+async function fetchImage(name) {
+  const r = await fetch(name + '.gz');
+  if (!r.ok) throw new Error(name + ': ' + r.status);
+  const s = r.body.pipeThrough(new DecompressionStream('gzip'));
+  return new Uint8Array(await new Response(s).arrayBuffer());
+}
+async function boot() {
+  status('loading the ROM images…');
+  const manifest = await (await fetch('roms.json')).json();
+  M = await Wee2Module();
+  for (const [key, file] of Object.entries(manifest.images)) {
+    const b = await fetchImage(file);
+    const p = M._malloc(b.length); M.HEAPU8.set(b, p);
+    const k = M.stringToNewUTF8(key); M._w2_image(k, p, b.length); M._free(k);
+  }
+  M._w2_start(1000, manifest.baud || 9622);
+  frameP = M._w2_frame();
+  status(manifest.title || 'running');
+  running = true; last = performance.now(); t0 = last; done = 0;
+  requestAnimationFrame(tick);
+}
+function status(s) { document.getElementById('status').textContent = s; }
+
+function tick(now) {
+  if (!running) return;
+  // Pace to real time: run the clocks that elapsed, at most 4 frames' worth.
+  let want = (now - last) / 1000 * CLOCK + carry;
+  last = now;
+  const cap = LINE * LINES * 4;
+  if (want > cap) want = cap;
+  const n = Math.floor(want); carry = want - n;
+  const a = performance.now();
+  if (n > 0) M._w2_run(n);
+  done += n;
+  draw(); pump();
+  const spent = performance.now() - a;
+  if (spent > 0 && n > 0) {
+    const ratio = n / CLOCK / (spent / 1000);
+    document.getElementById('speed').textContent = (ratio >= 1 ? 'real time' : Math.round(ratio * 100) + '%') +
+      ' (could run ' + Math.round(ratio * 100) + '%)';
+  }
+  document.getElementById('mtime').textContent = (M._w2_cycles() / CLOCK).toFixed(1) + ' s';
+  requestAnimationFrame(tick);
+}
+function draw() {
+  const f = M.HEAPU8, d = img.data;
+  for (let y = 0; y < H; y++) {
+    let s = frameP + (Y0 + y) * LINE + X0, o = y * W * 4;
+    for (let x = 0; x < W; x++, o += 4) {
+      const v = f[s + x];
+      const lit = v === 255;
+      d[o] = lit ? 235 : 6; d[o + 1] = lit ? 240 : 8; d[o + 2] = lit ? 228 : 10; d[o + 3] = 255;
+    }
+  }
+  g.putImageData(img, 0, 0);
+}
+
+// --- the serial lines ---
+const hostlog = document.getElementById('hostlog'), conlog = document.getElementById('conlog');
+function show(el, text) {
+  el.textContent += text;
+  if (el.textContent.length > 20000) el.textContent = el.textContent.slice(-15000);
+  el.scrollTop = el.scrollHeight;
+}
+function printable(b) { return b === 13 ? '' : b === 10 ? '\n' : b < 32 || b > 126 ? '·' : String.fromCharCode(b); }
+function pump() {
+  let b;
+  while ((b = M._w2_recv(0)) >= 0) {
+    show(hostlog, printable(b));
+    if (document.getElementById('echo').checked) M._w2_send(0, b);
+  }
+  while ((b = M._w2_recv(1)) >= 0) show(conlog, printable(b));
+}
+function send(port, s) { for (const c of new TextEncoder().encode(s)) M._w2_send(port, c); }
+document.getElementById('hostsend').onclick = () => { const i = document.getElementById('hostin'); send(0, i.value + '\r\n'); i.value = ''; };
+document.getElementById('hostin').onkeydown = e => { if (e.key === 'Enter') document.getElementById('hostsend').click(); };
+document.getElementById('consend').onclick = () => { const i = document.getElementById('conin'); send(1, i.value + '\r\n'); i.value = ''; };
+document.getElementById('conin').onkeydown = e => { if (e.key === 'Enter') document.getElementById('consend').click(); };
+document.getElementById('demo').onclick = () => send(0,
+  'wee2: a computer with no processor.\r\n' +
+  'Its CPU is a lookup table in two NOR flashes,\r\nand this terminal is the table\'s program.\r\n\r\n' +
+  'The quick brown fox jumps over the lazy dog.\r\n0123456789 !"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~\r\n');
+document.getElementById('reset').onclick = () => location.reload();
+
+// --- the PS/2 keyboard: browser key codes to scan code set 2 ---
+const SC = {
+  KeyA:0x1C,KeyB:0x32,KeyC:0x21,KeyD:0x23,KeyE:0x24,KeyF:0x2B,KeyG:0x34,KeyH:0x33,KeyI:0x43,KeyJ:0x3B,KeyK:0x42,KeyL:0x4B,KeyM:0x3A,
+  KeyN:0x31,KeyO:0x44,KeyP:0x4D,KeyQ:0x15,KeyR:0x2D,KeyS:0x1B,KeyT:0x2C,KeyU:0x3C,KeyV:0x2A,KeyW:0x1D,KeyX:0x22,KeyY:0x35,KeyZ:0x1A,
+  Digit1:0x16,Digit2:0x1E,Digit3:0x26,Digit4:0x25,Digit5:0x2E,Digit6:0x36,Digit7:0x3D,Digit8:0x3E,Digit9:0x46,Digit0:0x45,
+  Backquote:0x0E,Minus:0x4E,Equal:0x55,BracketLeft:0x54,BracketRight:0x5B,Backslash:0x5D,Semicolon:0x4C,Quote:0x52,
+  Comma:0x41,Period:0x49,Slash:0x4A,Space:0x29,Enter:0x5A,Backspace:0x66,Tab:0x0D,Escape:0x76,
+  ShiftLeft:0x12,ShiftRight:0x59,ControlLeft:0x14,AltLeft:0x11,CapsLock:0x58,
+  F1:0x05,F2:0x06,F3:0x04,F4:0x0C,F5:0x03,F6:0x0B,F7:0x83,F8:0x0A,F9:0x01,F10:0x09,F11:0x78,F12:0x07,
+};
+const SC_E0 = { ArrowUp:0x75,ArrowDown:0x72,ArrowLeft:0x6B,ArrowRight:0x74,Home:0x6C,End:0x69,PageUp:0x7D,PageDown:0x7A,
+  Insert:0x70,Delete:0x71,ControlRight:0x14,AltRight:0x11 };
+function key(e, up) {
+  if (!running) return;
+  const c = SC[e.code], x = SC_E0[e.code];
+  if (c === undefined && x === undefined) return;
+  e.preventDefault();
+  if (e.repeat && up) return;
+  if (x !== undefined) M._w2_key(0xE0);
+  if (up) M._w2_key(0xF0);
+  M._w2_key(c !== undefined ? c : x);
+}
+canvas.addEventListener('keydown', e => key(e, false));
+canvas.addEventListener('keyup', e => key(e, true));
+
+boot().catch(e => { status('failed: ' + e.message); console.error(e); });
+</script>
+</body>
+</html>

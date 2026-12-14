@@ -15,7 +15,7 @@ ARG DEBIAN_FRONTEND=noninteractive
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
         verilator iverilog ngspice make g++ \
-        python3 python3-pil \
+        python3 python3-pil emscripten \
  && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /work

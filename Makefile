@@ -10,6 +10,8 @@
 #   make sim-echo        the serial echo test (sim/rom/test/echo.py) on wee2sim
 #   make test            the part tests, and wee2sim against the reference
 #   make ref-vt          the VT program on the reference model (--timing)
+#   make web             wee2sim in WebAssembly with a page, in build/web
+#                        (the VT program's images); make serve: on :8000
 #   make container-vt    any target, inside the container
 #   make container-run CMD="..."   any command inside the container
 #
@@ -28,10 +30,10 @@ VFLAGS := --binary --timing -Wno-fatal -j 0 $(O3)
 TEXT   ?= Hello, World!
 FRAMES ?= 8
 
-.PHONY: help vt sim sim-vt sim-echo test test-parts test-cycle ref-vt clean container container-run
+.PHONY: help vt sim sim-vt sim-echo test test-parts test-cycle ref-vt web serve clean container container-run
 
 help:
-	@sed -n '2,19p' Makefile
+	@sed -n '2,21p' Makefile
 
 # --- ROM programs ---
 VT_OUT := sim/rom/vt/build
@@ -103,6 +105,27 @@ ref-vt: $(B)/ref/tb_vt/Vtb_vt $(VT_OUT)/vt_lo.bin
 	$< +U3=$(VT_OUT)/vt_lo.hex +U4=$(VT_OUT)/vt_hi.hex +U10=$(VT_OUT)/flash.hex \
 	   +T_RESET_NS=1000 '+TEXT=$(TEXT)' +FRAMES=$(FRAMES) +DUMP=$(B)/ref_vt.txt
 	$(PYTHON) sim/rom/video_to_pgm.py $(B)/ref_vt.txt $(B)/ref_vt.pgm
+
+# --- the browser build: wee2sim in WebAssembly (emscripten) ---
+WEB   := $(B)/web
+VLINC := $(shell verilator --getenv VERILATOR_ROOT 2>/dev/null)/include
+$(WEB)/wee2.js: $(CYCLE_SV) sim/cycle/wee2.cpp sim/cycle/wee2.h sim/cycle/web.cpp
+	mkdir -p $(B)/wasm/gen $(WEB)
+	verilator --cc --no-timing -DWEE2_CYCLE -O3 -Wno-fatal --top-module wee2_sim -Mdir $(B)/wasm/gen $(CYCLE_SV) >/dev/null
+	em++ -O3 -std=c++20 -I$(B)/wasm/gen -I$(VLINC) -I$(VLINC)/vltstd -Isim/cycle -DVL_IGNORE_UNKNOWN_ARCH -include cstdint \
+	  $(B)/wasm/gen/Vwee2_sim*.cpp $(VLINC)/verilated.cpp $(VLINC)/verilated_dpi.cpp $(VLINC)/verilated_threads.cpp \
+	  sim/cycle/wee2.cpp sim/cycle/web.cpp \
+	  -sMODULARIZE -sEXPORT_NAME=Wee2Module -sALLOW_MEMORY_GROWTH=1 -sINITIAL_MEMORY=134217728 \
+	  -sEXPORTED_FUNCTIONS=_malloc,_free -sEXPORTED_RUNTIME_METHODS=HEAPU8,stringToNewUTF8 -o $@
+$(WEB)/index.html: sim/web/index.html
+	mkdir -p $(WEB) && cp $< $@
+$(WEB)/roms.json: $(VT_OUT)/vt_lo.bin
+	mkdir -p $(WEB)
+	for f in vt_lo vt_hi flash; do gzip -9 -c $(VT_OUT)/$$f.bin > $(WEB)/$$f.bin.gz; done
+	printf '{"title": "the VT program", "baud": 9622,\n "images": {"U3": "vt_lo.bin", "U4": "vt_hi.bin", "U10": "flash.bin"}}\n' > $@
+web: $(WEB)/wee2.js $(WEB)/index.html $(WEB)/roms.json
+serve: web
+	cd $(WEB) && $(PYTHON) -m http.server 8000
 
 clean:
 	rm -rf $(B) $(VT_OUT) $(T_OUT) $(SC_OUT)

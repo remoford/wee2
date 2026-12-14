@@ -41,6 +41,7 @@ public:
   // U10 the SPI flash; U12 the SPI SRAM). Before the first clock.
   static void image(const std::string &key, std::vector<uint8_t> bytes);
   static bool image_file(const std::string &key, const std::string &path);
+  static void free_images();      // after the first clock: the models have copied them
 
   void clock();                   // one machine clock
   void run(long n) { while (n-- > 0) clock(); }
@@ -65,4 +66,5 @@ private:
   std::vector<uint8_t> cur = std::vector<uint8_t>(LINE * LINES, 0);
   long idx = -1, low = 0;         // position in the frame (-1: not locked); sync-low run
   uint8_t seq = 0;
+  std::deque<uint8_t> keys;       // to the keyboard model, one a clock
 };
