@@ -572,3 +572,20 @@ Without these, the same is possible slowly through the machine: the PC sends
 pixels down the USB console, and the ROM copies them from the UART to the
 SRAM in the vertical blanking, about 10 KB/s (a second a screen).
 
+
+### A serial video card over the DE-9 (software only)
+
+No hardware change: the ROM relays UART bytes straight into the SRAM
+framebuffer. In the blanking window it checks RXLVL, sends an SRAM WRITE for
+the address the stream is at, burst-reads RHR and relays each byte (MISO →
+machine → MOSI) into the SRAM, about 8 clocks a byte. Any machine with a
+serial port (a PC, atto, wee8, wee32) can then draw on wee2's screen, with
+an address-plus-data protocol.
+
+The limit is the UART's 64-byte FIFO emptied once a frame: 64 × 60 = 3,840
+B/s, exactly 38,400 baud. A full 9 KB screen takes about 2.4 s; sending only
+changes feels live. A second read window in overscan-hidden bottom lines
+would double it. Line limits: DE-9 at 38,400 to a PC, about 112 kbaud
+between two wee2s (same crystal; MAX3232E allows about 224 kbaud); the USB
+console reaches about 895 kbaud but hits the same FIFO. Headless (no video),
+the machine absorbs about 900 KB/s, so the line is always the limit.
