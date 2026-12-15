@@ -130,7 +130,42 @@ insurance.
 `make review` now compares the CPL with the layout and says which corner pin
 1 should be at.
 
-## 10. The review is reusable
+## 11. The errors were in the ordinary parts
+
+wee2 is unusual almost everywhere:
+
+- a lookup table for a CPU;
+- one SPI bit a clock, the SPI clock being the inverted system clock;
+- MISO as a table address bit;
+- reset by pull-downs on the address bus;
+- luma taken straight from MISO;
+- addresses for programming loaded through the machine's own state register;
+- two NORs programmed in parallel through differently permuted buses;
+- a PS/2 keyboard polled through a UART's GPIO pins.
+
+Every one of those held up under review: timing with 63 ns to spare,
+programs running on a model generated from the copper, the programming
+path simulated.
+
+The errors were in the conventional parts:
+
+- an off-the-shelf USB chip's default pin states;
+- a library footprint mixing two revisions of the part;
+- the placement file's rotations;
+- out-of-stock parts;
+- decoupling.
+
+The unusual parts got careful thought because they were unusual. The
+familiar ones were assumed to just work.
+
+Give the "boring" chips at a board's edges (USB bridges, regulators,
+connectors, level shifters) the same scrutiny as the clever core: their
+datasheets' power-up states, their footprints' revisions, their
+availability. A standard part used in a non-standard way is where the
+assumptions hide. Here, a USB serial chip's pins were wired as a programmer
+directly onto the machine's buses.
+
+## 12. The review is reusable
 
 The checks written for this review became `tools/review`, a `make review`
 target that writes its reports to `build/review/`:
