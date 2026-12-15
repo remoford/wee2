@@ -29,7 +29,10 @@ Must:
    bus switch or tri-state buffer enabled only in programming mode; PROG and
    MR on channel B pins with no serial-mode function (BCBUS5/6); PWRSAV#
    (BCBUS7) tied high. Keep the `a21_set` path itself: the NORs' unlock
-   cycles need it (section 5).
+   cycles need it (section 5). With item 8's decoder (no enable: its three
+   chip-select outputs always drive) that is 7 lines: two 4-bit switches,
+   made 2:1 multiplexers (SN74CB3Q3257) so they also carry the buddy
+   header (item 16, section 9).
 2. **Regenerate the placement file (CPL)** with U3, U4, U11, U19 and U20 at
    the layout's rotation (section 2).
 3. **Put the checked replacement parts in the design** (section 3), or source
@@ -107,10 +110,12 @@ Decided (remo, 2026-12-15; details in section 9):
     a **buddy header** (2×12, crossover): UART with RTS/CTS, buddy present,
     and **SRAM taking**: a board halts its buddy at an interruptible moment
     and reads or writes the buddy's SRAM over SPI. Two boards pair on it;
-    pairs chain over their DE-9s. About one chip more (a bus switch,
-    perhaps shared with item 1's; the halt gate shares a dual AND with item
-    8's clock gating; U7 becomes a 3-input NAND). Item 5's switch and item
-    14 go.
+    pairs chain over their DE-9s. No switch of its own: item 1's two
+    switches, made 2:1 (FT2232H or buddy), carry its SCK, MOSI, MISO and
+    SRAM CS. The halt gate shares a dual AND with item 8's clock gating; U7
+    becomes a 3-input NAND; the switches' enable and select may need one
+    more small gate (to settle in the source and simulation). Item 5's
+    switch and item 14 go.
 17. **The spare bits, the LEDs and H1** (section 9). The five LEDs (D1, D3,
     D5, D7, D9), their resistors (R36-R40) and the 1×4 header H1 go. The
     three spare register bits become **interruptible** (item 9's "bus free"
@@ -126,7 +131,9 @@ Decided (remo, 2026-12-15; details in section 9):
     holds 0.5 A). It switches the whole board: the LDO, the CH9350L and the
     keyboard's 5 V, and the FT2232H, so the PC sees the board unplugged
     while it is off. It is also how a hung board is restarted without a
-    PC (there is no buddy reset).
+    PC (there is no buddy reset). A **power LED** on the 3.3 V rail (LED
+    and resistor) shows the switch's state; the status LED on GPIO6 is the
+    software's.
 
 ## 1. Blocking: the FT2232H's channel B pins are outputs by default
 
@@ -822,10 +829,25 @@ header): a ring or a small grid. No hardware beyond the cable.
 
 ### Cost
 
-The MAX14830 in place of the SC16IS762 (about $11 more); a bus switch
-(perhaps item 1's switch, made two-way: FT2232H or buddy); a 2-input AND
-(with item 8's clock gating, one dual AND); U7 a 3-input NAND in place of
-the 2-input: **about +1 chip**. A 2×12 buddy header and a 2×6 GPIO header; about 20 series
+The MAX14830 in place of the SC16IS762 (about $11 more); no bus switch of
+its own: item 1 needs two 4-bit switches anyway (SCK, MOSI, MISO,
+`a21_set` and the decoder's three chip selects), and as 2:1 multiplexers
+(SN74CB3Q3257) they connect the machine's bus to the FT2232H or to the buddy:
+
+| channel | FT2232H side | buddy side |
+|---|---|---|
+| SCK | MPSSE SCK | buddy SCK |
+| MOSI | MPSSE MOSI | buddy MOSI |
+| MISO | MPSSE data in | buddy MISO |
+| SRAM CS | decoder | buddy CS |
+| flash CS, UART CS, `a21_set` | decoder, R1 | open (the bus's pull-ups hold the chip selects high) |
+| eighth | spare | spare |
+
+Enabled while the machine is halted for an outside master (from item 8's
+clock-gate flip-flop, its inverted output); selecting the buddy while the
+buddy's HALT is in. A 2-input AND (with item 8's clock gating, one dual
+AND); U7 a 3-input NAND in place of the 2-input: **0 chips, or one small
+gate** if the enable and select don't fit the gates already counted. A 2×12 buddy header and a 2×6 GPIO header; about 20 series
 resistors. Gone: item
 5's DPDT switch, five LEDs, five resistors and H1.
 
