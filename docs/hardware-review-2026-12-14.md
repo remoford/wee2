@@ -51,11 +51,8 @@ Decided (remo, 2026-12-14; details in section 8):
 5. ~~One host link, chosen by a slide switch.~~ Superseded by item 16
    (2026-12-15): with four UART channels, USB and the DE-9 each have their
    own, both live at once; no switch.
-6. **Remove the fast-clock switch:** SW1 and R24. Feed the divider's
-   output straight to the register clock. **U2 stays** (changed
-   2026-12-15, item 19): rewired to feed only SCK (through U8), choosing
-   1× or 2× (14.318 MHz) for the cycle stealer's pixels; the stealer
-   drives its select. A '157 in stock replaces the original.
+6. **Remove the fast-clock switch:** SW1, U2 (the '157 mux) and R24. Feed
+   the divider's output straight to the register clock.
 7. ~~Read the NORs back with 74HC299s.~~ Dropped (remo, 2026-12-15): the
    readback chain finds hardware faults at bring-up and little else (wee2sim
    is cycle-exact, so ROM bugs show in simulation; programming waits the
@@ -83,8 +80,6 @@ Decided (remo, 2026-12-14; details in section 8):
    while the machine keeps clocking and the picture keeps its sync; that
    LED goes dark meanwhile. No chip. `romc.py` reads the bit assignment from
    the netlist, so the ROM tables follow; regenerate `docs/bit_map.md`.
-   With item 19, sync comes from the stealer's counters instead, and the
-   swap is moot.
 
 Should:
 
@@ -128,7 +123,7 @@ Decided (remo, 2026-12-15; details in section 9):
     `led[0..1]` stay unconnected register bits. The MAX14830's 16 GPIOs:
     a **mode switch** (2-position DIP), **USB host present** (the
     FT2232H's PWREN#), **buddy present**, HALTED, a **bell** (a piezo on a
-    timer output), one **status LED**, **VBLANK** (item 19), and **8 on a GPIO
+    timer output), one **status LED**, one spare, and **8 on a GPIO
     header** (2×6: 8 GPIOs, 3.3 V, 3 GND), each header pin through about
     100 Ω.
 18. **A power switch** (remo, 2026-12-15): a slide switch between F1 (the
@@ -140,33 +135,11 @@ Decided (remo, 2026-12-15; details in section 9):
     and resistor) shows the switch's state; the status LED on GPIO6 is the
     software's.
 
-Decided in principle (remo, 2026-12-15; details in section 10; to model in
-the source and simulate before the board):
-
-19. **A cycle stealer: 80×24 video in hardware.** Counters make the video
-    timing and sync; each visible line the stealer halts the machine at an
-    interruptible moment (item 8's clock gate), reads that line's entry from
-    a **line table** in main memory and relays it, as a whole READ command,
-    into a **second 23LC1024 that holds the framebuffer**, then clocks 640
-    pixels out at 14.318 MHz (U2, item 6) onto luma, and lets the machine
-    go. A ROM ignores video: it writes the framebuffer and the line table,
-    keeps each SPI transfer short, and may wait for VBLANK (GPIO7) for
-    tear-free changes. The table gives smooth scrolling, split screens,
-    page flipping and the VT100's double-height and double-width lines.
-    About +10 to +12 chips.
-
-Proposed (remo, 2026-12-15; section 11; to design and model):
-
-20. **A parallel SRAM: wee2 as a small 8-bit CPU.** A 64K×8 async SRAM read
-    and written in one step. The table's 21 state bits become a 4-bit
-    opcode, an 8-bit accumulator, an 8-bit operand (where a read lands on
-    the next clock) and a phase bit: one lookup sees all three, so ALU
-    operations take one step, and fetch, read, execute and write-back about
-    one step each. A PC counter, a data pointer, buffers and a decoder:
-    about +8 to +12 chips, wee2 near atto's size. Option: a **byte
-    engine** (SEND, RECEIVE: a 74HC299 shifting one SPI byte while the
-    clock gate holds the machine), about +2 to +3 more, which frees the
-    MOSI bit and turns the MISO address bit into a carry flag.
+Moved to wee4 (remo, 2026-12-15): a cycle stealer for hardware video, a
+parallel SRAM making the machine an 8-bit CPU, a byte-wide SPI engine and
+VGA were proposed here as items 19 and 20, and together they are wee4's
+design, not wee2's: see ~/repos/wee4, `docs/design.md`. wee2 keeps items
+1-18.
 
 ## 1. Blocking: the FT2232H's channel B pins are outputs by default
 
@@ -826,7 +799,7 @@ four to each UART, the group a GPIO data register reads or writes at once:
 | UART1's (GPIO4-7) | 4 | HALTED, from the buddy header |
 | | 5 | **bell**: a piezo on UART1's timer output (the keyboard channel's 115,200-baud clock / 1024 / N: 900 Hz at N = 2, 600 Hz at N = 3); the ROM only turns it on and off |
 | | 6 | **status LED** (with its resistor) |
-| | 7 | **VBLANK** from the cycle stealer (item 19): a ROM that wants tear-free changes waits for it |
+| | 7 | spare |
 | UART2's and UART3's (GPIO8-15) | 8-15 | **GPIO header** (2×6: 8 GPIOs, 3.3 V, 3 GND), each pin through about 100 Ω; GPIO9 and GPIO13 can carry timer clocks |
 
 The four status inputs share one group: one SPI read gets them all. The
@@ -900,236 +873,3 @@ their extra chips a board:
 Chosen instead: one port, the lender halts (above), at about two chips.
 The others stay candidates for a later revision, or for wee4, whose core
 differs.
-
-## 10. The cycle stealer: 80×24 video in hardware (decided in principle 2026-12-15)
-
-Today every wee2 ROM is a raster program: it counts every clock of every
-line, makes sync, streams the pixels, and fits its real work into the 19
-lines of vertical blanking. That is most of what makes the terminal hard to
-write. A **cycle stealer** makes the picture in hardware, borrowing the bus
-for a burst each line; the ROM only writes the framebuffer.
-
-### Per visible line
-
-1. **Request early.** About K clocks before the line's table read, the
-   stealer asks for the bus.
-2. **Halt at an interruptible moment.** Item 8's clock-gate flip-flop stops
-   the machine at its next **interruptible** step (item 17's bit: no SPI
-   transfer open), which also releases its SPI drivers (U7, a 3-input
-   NAND). The stealer then waits, idle, for the exact start of the line's
-   sequence, so the picture never jitters.
-3. **Read the line table.** The stealer selects main memory (U12) and sends
-   a READ whose command is wired on the board (a "mask ROM": the 0x03 and
-   the table's base address tied high and low) and whose line-number bits
-   come from the line counter, through one 74HC165.
-4. **Relay the entry into the framebuffer SRAM.** It selects both SRAMs:
-   main memory's MISO goes into the framebuffer SRAM's SI (through a
-   74LVC1G157 on that SI, or a spare channel of item 1's bus switches), 32
-   bits at 1× SCK (25 ns out, 10 ns setup, in 70 ns). The entry **is** a
-   READ command for the framebuffer: 0x03 and the line's address.
-5. **Paint.** Main memory deselected, U2 switches SCK to 14.318 MHz and the
-   framebuffer SRAM streams 640 pixels (80 bytes) onto MISO, which is luma,
-   in 44.7 µs of the line's 52.6 µs active time.
-6. **Release.** The framebuffer SRAM deselected, SCK back to 1×, the clock
-   gate lets the machine go on its next clock.
-
-### What the board gets
-
-- **80 × 24** text in an 8-pixel font (one byte per character per
-  scanline): 640 × 240, NTSC's visible height. Framebuffer 80 bytes a line,
-  19.2 KB a frame, in its own 128 KB SRAM: room for many pages.
-- **A line table**, one 4-byte entry per displayed scanline (a complete
-  READ command), in main memory:
-  - **smooth scrolling:** a one-scanline scroll rewrites the table (240
-    entries), not the framebuffer;
-  - **hard scrolling and page flipping:** entries pointing at another
-    region;
-  - **split screens**, a fixed status line;
-  - **double-height lines** (the VT100's DECDHL): two entries, one line;
-  - **double-width lines** (DECDWL), as an option: the 23LC1024 ignores
-    address bits A23-A17, so an entry can carry flags there; the stealer
-    latches one as it relays (a flip-flop) and paints that line at 1× SCK,
-    every pixel twice as wide.
-- **128 KB more memory**: main memory keeps the ROM's data, text and table.
-- **More machine time than today:** the pixels take 320 of 456 clocks a
-  visible line, the table read, relay and margins about 60 more; the rest
-  of each line and all of the vertical blanking (the stealer takes nothing
-  there) are the machine's: about a quarter of all clocks, against about 7 %
-  for today's raster ROMs.
-
-### What a ROM must do
-
-- **Reach an interruptible point at least every K clocks** (K about 64: a
-  few bytes): long transfers are split. The stealer asks K clocks ahead.
-- **Keep the line table and the framebuffer** where the board expects them
-  (the table's base is wired into the stealer's command).
-- **Optionally wait for VBLANK** (GPIO7, read over SPI from the MAX14830)
-  before changing the table or animating, to avoid tearing; a terminal
-  rarely needs to.
-
-### Hardware
-
-| part | chips | role |
-|---|---|---|
-| line and frame counters (0-455, 0-261) | 4-5 | the timing |
-| decoding | 2-3 | sync, request, table read, relay, pixels, VBLANK |
-| 74HC165 | 1 | the table read's address: the line counter's bits |
-| 74LVC1G157 on the framebuffer's SI | 0-1 | MOSI, or main memory's MISO during the relay (or a spare switch channel) |
-| sequencing flip-flops | 1 | request, halted, phase; sharing item 8's clock gate where it can |
-| 23LC1024 | 1 | the framebuffer |
-| U2 | (kept, item 6) | SCK at 1× or 2× |
-
-About **+10 to +12 chips**: rev B about 39-41 in all. The stealer is a
-third master on the SPI bus (with the FT2232H and the buddy): it drives SCK
-(through U2), MOSI (the '165), main memory's and the framebuffer's chip
-selects; how it shares item 1's switches, or has buffers of its own, is to
-settle in the model. Sync comes from the counters (U18's sync input); item
-9's swap is moot. Luma is still MISO: other reads show only outside the
-pixels, and U18 as a 2G08 (luma AND pixels) blanks them if wanted.
-
-### Caveats
-
-- **Composite bandwidth:** 14.318 MHz pixels carry detail to 7.16 MHz; a
-  TV's composite input passes about 4.2 MHz, so 80 columns are soft on a
-  TV and sharp on a monochrome composite monitor. The video output network
-  is to be checked at that rate.
-- **U2's select** must change while both clocks are in the same state, or
-  SCK gets a runt: to prove with the timing model.
-- **Software:** the terminal is rewritten for 80 × 24 (no raster code;
-  atto's Unscii-8 font fits); the VT program and the tests change with it.
-- **Not one SRAM:** a single SRAM would need the stealer to compose each
-  line's command (a 74HC299 and a MOSI mux): about the same chips, more
-  logic, and no extra memory. A frame-long READ paused by HOLD would lock
-  the ROM out of its own memory for the visible frame.
-
-### Next
-
-Model the stealer in `wee2_top.sv` with real 74-series parts, a test ROM
-that only writes the framebuffer, and wee2sim; the chip count and the
-timing come out of that before the board.
-
-## 11. Proposal: a parallel SRAM, and wee2 as an 8-bit CPU (to design)
-
-wee2 is bit-serial: every SPI bit is a table step, so a memory read is about
-40 steps and the state has to count them, which is why a table CPU needs
-many control phases (atto spends its 8-bit control code on them). With a
-**parallel SRAM**, a read or write is one step, and a CPU needs only a few
-phases: wee2's 64 Mbit table is then enough for one.
-
-### The core
-
-| field | state bits | holds |
-|---|---|---|
-| opcode | 4 | 16 instructions |
-| accumulator | 8 | the working byte |
-| operand | 8 | where a parallel read lands |
-| phase | 1 | fetch / execute (more steps by looping) |
-
-21 bits, plus MISO: the table's 22-bit address. A read strobe puts the
-SRAM's byte on the operand field's register inputs (the NOR's outputs for
-those bits switched off by a tri-state buffer), and the register loads it on
-the next clock; the next lookup sees opcode, accumulator and operand at
-once, so add, logic, compare and shift take one step. atto does the same
-with its A and D, in a table 8 times larger (25 address bits) that also
-keeps 256 control phases for its bit-serial SPI.
-
-### Addressing
-
-- **PC:** a 16-bit counter (2-4 chips); a fetch reads at PC and increments
-  it, one step.
-- **Data pointer**, two ways to weigh:
-  - (a) a second 16-bit counter or latch, loaded a byte at a time from the
-    accumulator: more chips, the accumulator stays free;
-  - (b) the accumulator and operand together as the address (atto's A:D),
-    muxed onto the SRAM's address bus against the PC (4 × '157): fewer
-    chips, but the write data then needs a source of its own.
-- **Memory operations,** encoded: with item 19 sync comes from the stealer,
-  so `sync`, `led[0]` and `led[1]` are three free register bits; through a
-  '138, eight operations: none, fetch (read at PC, increment), read at the
-  pointer, write at the pointer, load PC high, load PC low, load pointer
-  high, load pointer low.
-- **Buffers:** the NOR to the operand's register inputs (off during a
-  read), the register's outputs to the SRAM's data pins (for writes).
-
-### Cost
-
-| part | chips |
-|---|---|
-| 64K×8 async SRAM | 1 |
-| PC counter | 2-4 |
-| data pointer (a) or address mux (b) | 2-4 |
-| buffers | 2 |
-| operation decoder ('138) | 1 |
-| write-pulse gating | 0-1 |
-
-About **+8 to +12**: with items 1-19, wee2 near 50 chips, atto's size, and a
-different machine: a minimal 8-bit CPU on a 64 Mbit table, with hardware
-video and the peripherals, where today it is a state machine with
-peripherals.
-
-### To settle
-
-- Pointer (a) or (b).
-- **U12 stays** as video-side memory: the stealer's line table relays from
-  it into the framebuffer SRAM (item 19); the parallel SRAM is the CPU's.
-- **The instruction set** (16 opcodes): load, store, add, subtract, and,
-  or, xor, shift, jump, jump if zero, call and return through the pointer,
-  SPI in and out (the UART, flash and keyboard stay bit-serial: short
-  software loops of shift steps).
-- **Speed** against atto (about 44K Forth instructions a second): from a
-  test program on the model.
-- **Software:** an assembler and the terminal, weeforth and the tests for
-  the new instruction set; the raster state tables go (with item 19 they
-  would anyway).
-
-### Option: a byte engine (SEND and RECEIVE)
-
-Without it, the SPI devices (UART, flash, U12, keyboard) are reached by
-software shift loops, a table step or more a bit. SPI moves bytes, so two
-engine operations cover it, the chip selects staying the ROM's register
-bits as now:
-
-- **SEND:** the accumulator is loaded into a shift register, which clocks
-  its 8 bits out on MOSI.
-- **RECEIVE:** 8 bits are clocked in from MISO, and the byte lands in the
-  operand field on the next clock, as a parallel SRAM read does.
-
-**Hardware, about +2 to +3 chips:**
-
-| part | chips | role |
-|---|---|---|
-| 74HC299 | 1 | the shift register; its three-state parallel I/O on the internal data bus with the SRAM: loaded from the accumulator (SEND), driving the operand's register inputs (RECEIVE); its serial output is MOSI |
-| 3-bit counter | 1 | the 8 clocks |
-| gating | 0-1 | item 8's clock gate holds the machine for the 8 clocks (4 at U2's 2× clock), as the stealer does |
-
-No transfer counter, device latch or pointer involvement: a bulk transfer is
-a short loop (receive, store at the pointer, repeat), about 12 clocks a
-byte.
-
-**Two state bits come free:**
-
-1. **MOSI** always comes from the '299, so its register bit is free: a
-   fourth operation-select bit, 16 memory and engine operations through two
-   decoders (SEND and RECEIVE beside the eight of item 20).
-2. **The MISO address bit becomes the carry.** Register bit 21 latches MISO
-   and feeds it back as the table's 22nd address bit, so every step today
-   branches on the last SPI bit. With every read through the engine, that
-   bit can latch a NOR output instead: a 22nd state bit, the **carry**,
-   which item 20's split (4 + 8 + 8 + 1, no room) lacks. The core becomes a
-   4-bit opcode, carry, an 8-bit accumulator, an 8-bit operand and a phase
-   bit: 22 bits, the whole 64 Mbit table.
-
-Lost: branching on single MISO bits mid-byte; a byte-wide CPU doesn't need
-it.
-
-**Against atto's design A:** design A's engine does counted transfers
-between devices and a small register-file RAM, with a 10-bit transfer
-counter, a 3-bit device latch and decoder, a pointer, muxes into A and D and
-decoded block lengths (about 15-18 chips; about even with what it
-replaces). This one moves one byte per operation and leaves the rest to the
-CPU, which can afford it because its memory is a one-step parallel SRAM:
-2-3 chips. The same idea may suit wee4.
-
-With item 20 and the byte engine, wee2 is about 52-53 chips: a byte-wide
-CPU with one-step memory, byte-wide SPI and a carry flag, on a 64 Mbit
-table.
