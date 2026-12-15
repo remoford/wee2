@@ -155,6 +155,16 @@ the source and simulate before the board):
     page flipping and the VT100's double-height and double-width lines.
     About +10 to +12 chips.
 
+Proposed (remo, 2026-12-15; section 11; to design and model):
+
+20. **A parallel SRAM: wee2 as a small 8-bit CPU.** A 64K×8 async SRAM read
+    and written in one step. The table's 21 state bits become a 4-bit
+    opcode, an 8-bit accumulator, an 8-bit operand (where a read lands on
+    the next clock) and a phase bit: one lookup sees all three, so ALU
+    operations take one step, and fetch, read, execute and write-back about
+    one step each. A PC counter, a data pointer, buffers and a decoder:
+    about +8 to +12 chips, wee2 near atto's size.
+
 ## 1. Blocking: the FT2232H's channel B pins are outputs by default
 
 The design assumes that the FT2232H's channel B pins stay high-impedance until
@@ -994,3 +1004,77 @@ pixels, and U18 as a 2G08 (luma AND pixels) blanks them if wanted.
 Model the stealer in `wee2_top.sv` with real 74-series parts, a test ROM
 that only writes the framebuffer, and wee2sim; the chip count and the
 timing come out of that before the board.
+
+## 11. Proposal: a parallel SRAM, and wee2 as an 8-bit CPU (to design)
+
+wee2 is bit-serial: every SPI bit is a table step, so a memory read is about
+40 steps and the state has to count them, which is why a table CPU needs
+many control phases (atto spends its 8-bit control code on them). With a
+**parallel SRAM**, a read or write is one step, and a CPU needs only a few
+phases: wee2's 64 Mbit table is then enough for one.
+
+### The core
+
+| field | state bits | holds |
+|---|---|---|
+| opcode | 4 | 16 instructions |
+| accumulator | 8 | the working byte |
+| operand | 8 | where a parallel read lands |
+| phase | 1 | fetch / execute (more steps by looping) |
+
+21 bits, plus MISO: the table's 22-bit address. A read strobe puts the
+SRAM's byte on the operand field's register inputs (the NOR's outputs for
+those bits switched off by a tri-state buffer), and the register loads it on
+the next clock; the next lookup sees opcode, accumulator and operand at
+once, so add, logic, compare and shift take one step. atto does the same
+with its A and D, in a table 8 times larger (25 address bits) that also
+keeps 256 control phases for its bit-serial SPI.
+
+### Addressing
+
+- **PC:** a 16-bit counter (2-4 chips); a fetch reads at PC and increments
+  it, one step.
+- **Data pointer**, two ways to weigh:
+  - (a) a second 16-bit counter or latch, loaded a byte at a time from the
+    accumulator: more chips, the accumulator stays free;
+  - (b) the accumulator and operand together as the address (atto's A:D),
+    muxed onto the SRAM's address bus against the PC (4 × '157): fewer
+    chips, but the write data then needs a source of its own.
+- **Memory operations,** encoded: with item 19 sync comes from the stealer,
+  so `sync`, `led[0]` and `led[1]` are three free register bits; through a
+  '138, eight operations: none, fetch (read at PC, increment), read at the
+  pointer, write at the pointer, load PC high, load PC low, load pointer
+  high, load pointer low.
+- **Buffers:** the NOR to the operand's register inputs (off during a
+  read), the register's outputs to the SRAM's data pins (for writes).
+
+### Cost
+
+| part | chips |
+|---|---|
+| 64K×8 async SRAM | 1 |
+| PC counter | 2-4 |
+| data pointer (a) or address mux (b) | 2-4 |
+| buffers | 2 |
+| operation decoder ('138) | 1 |
+| write-pulse gating | 0-1 |
+
+About **+8 to +12**: with items 1-19, wee2 near 50 chips, atto's size, and a
+different machine: a minimal 8-bit CPU on a 64 Mbit table, with hardware
+video and the peripherals, where today it is a state machine with
+peripherals.
+
+### To settle
+
+- Pointer (a) or (b).
+- **U12 stays** as video-side memory: the stealer's line table relays from
+  it into the framebuffer SRAM (item 19); the parallel SRAM is the CPU's.
+- **The instruction set** (16 opcodes): load, store, add, subtract, and,
+  or, xor, shift, jump, jump if zero, call and return through the pointer,
+  SPI in and out (the UART, flash and keyboard stay bit-serial: short
+  software loops of shift steps).
+- **Speed** against atto (about 44K Forth instructions a second): from a
+  test program on the model.
+- **Software:** an assembler and the terminal, weeforth and the tests for
+  the new instruction set; the raster state tables go (with item 19 they
+  would anyway).
