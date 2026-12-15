@@ -47,23 +47,32 @@ Decided (remo, 2026-12-14; details in section 8):
    (freed from PS/2), so software can tell which link is selected.
 6. **Remove the fast-clock switch:** SW1, U2 (the '157 mux) and R24. Feed
    the divider's output straight to the register clock.
+7. **Read the NORs back:** replace the four 74HC595s with four 74HC299
+   universal shift registers (TI CD74HC299M96, LCSC C2649412, 90 in stock;
+   Nexperia's 74HC299D shows 0). One chain then writes the data bus and
+   captures it, shifted out to the FT2232H's MPSSE data-in through the
+   channel-B switch (item 1), which chooses between the chain and the SPI
+   flash's output. This allows verifying the programming, reading the NORs'
+   IDs (00BFh, 236Dh) at bring-up, and single-step tracing (after each clock
+   step the data bus holds the next state). Fallback if the '299 goes out of
+   stock: add four 74HC165s beside the '595s.
 
 Should:
 
-7. **Decoupling:** two 100 nF capacitors beside U6, one at U5 pin 18 (section 4).
-8. **Keep 555H and 2AAH common to both NORs** in any change to the address
+8. **Decoupling:** two 100 nF capacitors beside U6, one at U5 pin 18 (section 4).
+9. **Keep 555H and 2AAH common to both NORs** in any change to the address
    bus's permutation; `sim/prog/gen_prog_test.py` checks it (section 5).
-9. **USB D+/D-:** confirm the routing of both USB pairs (the FT2232H's and
+10. **USB D+/D-:** confirm the routing of both USB pairs (the FT2232H's and
    the CH9350L's) for about 90 Ω differential.
-10. **Signal integrity** (section 4): when re-routing, keep inner 1 a solid
+11. **Signal integrity** (section 4): when re-routing, keep inner 1 a solid
     ground plane under the top layer's clocks and buses; keep `reset_n` away
     from `clk_2x`. (`clk_fast_sel`, the weakest node, goes with item 6.)
 
 Could:
 
-11. **UART tCSS** (70 against 100 ns): for example, delay the UART's chip
+12. **UART tCSS** (70 against 100 ns): for example, delay the UART's chip
     select by half a clock with a flip-flop (section 6).
-12. **The AP2112K's heat** (+63 to +72 °C; the CH9350L and a keyboard add
+13. **The AP2112K's heat** (+63 to +72 °C; the CH9350L and a keyboard add
     some): if the board will be closed in a case, a SOT-89 or SOT-223
     regulator, or copper under it.
 
