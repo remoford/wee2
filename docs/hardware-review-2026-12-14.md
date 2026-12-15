@@ -68,7 +68,8 @@ Decided (remo, 2026-12-14; details in section 8):
    flash and UART. No data-in mux (item 7 dropped). No debug header: the
    FT2232H is the logic analyser.
 9. **The FT2232H as a video card's host, and live SRAM access** (section
-   8): a "bus free" output from the ROM (a spare bit) to an FT2232H input,
+   8): a "bus free" output from the ROM (the **interruptible** bit, item
+   17) to an FT2232H input,
    and **sync swapped with `led[1]`** (U6.P2Q5 to U6.P1Q8). U6's second
    half (MOSI, the chip selects, sync) is disabled by `ctl_oe_n` in reset
    or programming; its first half (address bits, the LEDs) by `addr_oe_n`
@@ -102,11 +103,21 @@ Decided (remo, 2026-12-15; details in section 9):
 16. **A quad UART and a buddy header.** A MAX14830 (atto's UART; LCSC
     C2653202, 1,554 in stock, about $13) replaces the SC16IS762 on the same
     chip select, clocked from the 14.318 MHz oscillator: channel 0 the DE-9,
-    1 the keyboard and mouse (item 4), 2 the USB console (the FT2232H's
-    channel A), 3 a **buddy header** (2×5, crossover: UART with RTS/CTS,
-    clock, reset). Two boards pair on the buddy header; pairs chain over
-    their DE-9s. About one chip more (a reset buffer, perhaps a clock-source
-    mux). Item 5's switch and item 14 go.
+    1 the keyboard (item 4), 2 the USB console (the FT2232H's channel A), 3
+    a **buddy header** (2×12, crossover): UART with RTS/CTS, clock
+    (lockstep), reset, and **SRAM taking**: a board halts its buddy at an
+    interruptible moment and reads or writes the buddy's SRAM over SPI.
+    Two boards pair on it; pairs chain over their DE-9s. About two chips
+    more (a bus switch, a gate into item 8's clock gate; U7 becomes a
+    3-input NAND). Item 5's switch and item 14 go.
+17. **The spare bits, the LEDs and H1** (section 9). The five LEDs (D1, D3,
+    D5, D7, D9), their resistors (R36-R40) and the 1×4 header H1 go. The
+    three spare register bits become **interruptible** (item 9's "bus free"
+    too), **take** (halt my buddy) and **peer CS** (my buddy's SRAM).
+    `led[0..1]` stay unconnected register bits. The MAX14830's 16 GPIOs go
+    to a **2×10 GPIO header** (16 GPIOs, 3.3 V, GND) as general I/O; LEDs,
+    a bell or buttons hang off it if wanted. One GPIO also reads HALTED
+    from the buddy header.
 
 ## 1. Blocking: the FT2232H's channel B pins are outputs by default
 
@@ -628,7 +639,7 @@ the machine absorbs about 900 KB/s, so the line is always the limit.
 ## 9. A quad UART and a buddy header (decided 2026-12-15)
 
 wee2s should be able to talk to each other: pass messages, run on one
-clock, restart each other. The simple way: every link gets a UART channel of
+clock, restart each other, and reach into each other's SRAM. The simple way: every link gets a UART channel of
 its own, and two boards pair on a small **buddy header**.
 
 ### Four channels, one chip
@@ -664,7 +675,7 @@ datasheet (micro-inputs/parts/ics/max14830.pdf):
   section 4's timing table.
 - **FIFOs** of 128 words (the SC16IS762's are 64): the serial video card's
   limit (section 8) doubles to 7,680 B/s.
-- **16 GPIOs** (20 mA), most of them spare.
+- **16 GPIOs** (20 mA): the GPIO header (item 17), one reading HALTED.
 - **Package:** TQFN-48 (7 mm, exposed pad): assembly at JLC; hard to rework
   by hand. Stock: the reel part MAX14830ETM+T (C2653202) 1,554, $13.19
   each ($10.63 at 100); the tube part (C1519122) none.
@@ -673,7 +684,7 @@ datasheet (micro-inputs/parts/ics/max14830.pdf):
   the terminal). atto's model (`rtl/spi_uart_max14830.sv`) is a start for
   wee2sim's.
 
-### The buddy header: 2×5, outputs on odd pins
+### The buddy header: 2×12, outputs on odd pins
 
 | pins | odd (out) | even (in) |
 |---|---|---|
@@ -682,8 +693,15 @@ datasheet (micro-inputs/parts/ics/max14830.pdf):
 | 5, 6 | RTS | CTS |
 | 7, 8 | CLK | CLK |
 | 9, 10 | RST | RST |
+| 11, 12 | HALT (my take bit) | HALT (halts me) |
+| 13, 14 | HALTED (I am halted) | HALTED (to a MAX14830 GPIO) |
+| 15, 16 | SCK (mine) | SCK (into my switch) |
+| 17, 18 | MOSI (mine) | MOSI (into my switch) |
+| 19, 20 | CS (my peer CS bit) | CS (into my switch, to my SRAM) |
+| 21, 22 | MISO (my SRAM, through my switch) | MISO (onto my MISO) |
+| 23, 24 | GND | GND |
 
-The cable swaps the rows (pin 2k-1 to pin 2k): a 10-way ribbon with one IDC
+The cable swaps the rows (pin 2k-1 to pin 2k): a 24-way ribbon with one IDC
 connector crimped on the other face, so each output meets its partner's
 input, as in a null modem cable. A straight cable would join outputs to
 outputs: every output gets a series resistor (about 100 Ω, also for the
@@ -701,20 +719,69 @@ ribbon's edges). Label the crossover cables.
 - **Power** isn't carried: each board keeps its own USB supply (sharing 5 V
   would need a diode or jumper against two supplies feeding each other).
 
+### Taking the buddy's SRAM
+
+A board (A) reads and writes its buddy's (B's) SRAM directly, at SPI speed
+(about 900 KB/s against the UART's 90), by halting B for the transfer:
+
+1. A sets its **take** bit: HALT on the header.
+2. B halts when HALT is in **and** its own **interruptible** bit is set: a
+   2-input AND into item 8's clock-gate flip-flop, which stops B between
+   clocks and holds it stopped until HALT drops (the interruptible bit sits
+   on U6's second half and goes undriven once B's drivers let go, so the
+   flip-flop, not the bit, holds the halt). The halt also releases B's SPI
+   drivers (U7 becomes a 3-input NAND: `prog_n`, `reset_n`, not halted)
+   and closes B's **bus switch** (SN74CB3Q3257, C397142, 1,253 in stock,
+   about $1): the header's SCK, MOSI, CS and MISO onto B's SRAM.
+3. B's HALTED goes out on the header to a GPIO of A's MAX14830; A polls it
+   over SPI.
+4. A transfers with its own SCK and MOSI and its **peer CS** bit; its own
+   SRAM, on `cs_sram_n`, stays deselected, so only B's SRAM answers on
+   MISO. A clears take; B resumes on the next clock.
+
+A drives the header's SCK and MOSI all the time; they end at B's open
+switch, so A needs no buffer. B's ROM sets interruptible only where a pause
+costs nothing it can't stand: no SPI transaction open; for the terminal,
+the blanking interval (B's sync stops while it is halted, so its picture
+glitches for each transfer). A board that is taking keeps its own
+interruptible clear, so two boards asking each other at once both wait;
+the ROMs back off and retry. The same interruptible bit is item 9's "bus
+free" for the FT2232H.
+
+### The spare bits, the LEDs and a GPIO header (item 17)
+
+The three spare register bits (U6's second half, on `ctl_oe_n` like the chip
+selects) were LEDs and a 1×4 header; no ROM used them. Now:
+
+| bit | use |
+|---|---|
+| `spare[0]` | **interruptible**: my bus may be taken now (buddy, FT2232H) |
+| `spare[1]` | **take**: HALT to my buddy |
+| `spare[2]` | **peer CS**: my buddy's SRAM |
+
+Only interruptible must be a register bit: as a UART GPIO, clearing it would
+need the bus, and a buddy could halt the board during that very write.
+
+The five LEDs and H1 go. The MAX14830's 16 GPIOs (on VEXT, here 3.3 V;
+push-pull or open drain, 20 mA; not 5 V tolerant) go to a **2×10 GPIO
+header**: 16 GPIOs, 3.3 V, GND, as general I/O. Status LEDs, a bell (a
+piezo on one of the MAX14830's timer outputs), buttons or bit-banged I²C
+hang off it when wanted. One GPIO reads HALTED from the buddy header.
+
 ### Cost
 
-The MAX14830 replaces the SC16IS762 (about $11 more); add a 2×5 shrouded
-header, an open-drain buffer for reset, perhaps the clock-source mux, and
-five resistors: about one chip more. Item 5's DPDT switch goes. The three
-spare register bits stay free (item 9 takes one).
+The MAX14830 in place of the SC16IS762 (about $11 more); a bus switch; a
+2-input AND; an open-drain buffer for reset; perhaps the clock-source mux;
+U7 a 3-input NAND in place of the 2-input: **about +2 to +3 chips**. A 2×12
+buddy header and a 2×10 GPIO header; about 12 series resistors. Gone: item
+5's DPDT switch, five LEDs, five resistors and H1.
 
-### For later: lending the SRAM over a peer port
+### Weighed and not chosen: lending without halting
 
-A faster link would let a board read and write its neighbour's SRAM directly
-(SPI at about 900 KB/s against the UART's 90). wee2's machine reads only
-MISO, so who owns the bus must be decided by gates, not software, and each
-board must never drive the other's wires unless granted. Three designs were
-weighed (2026-12-15), with their extra chips a board:
+Lending the SRAM while the lender keeps running (its video undisturbed)
+needs more: the lender's SRAM switched between its own bus and the port, and
+arbitration if two ports ask. Three designs were weighed (2026-12-15), with
+their extra chips a board:
 
 | version | extra ICs | note |
 |---|---|---|
@@ -722,5 +789,6 @@ weighed (2026-12-15), with their extra chips a board:
 | two ports, the lender pauses | 4-5 | plus arbitration between two neighbours |
 | two ports, the lender keeps running | about 9 | two bus switches (SN74CB3Q3257, C397142) lend only the SRAM; the three spare bits encoded as port, request and select |
 
-Not for this revision; a candidate for a later one, or for wee4, whose core
+Chosen instead: one port, the lender halts (above), at about two chips.
+The others stay candidates for a later revision, or for wee4, whose core
 differs.
