@@ -130,7 +130,7 @@ insurance.
 `make review` now compares the CPL with the layout and says which corner pin
 1 should be at.
 
-## 11. The errors were in the ordinary parts
+## 10. The errors were in the ordinary parts
 
 wee2 is unusual almost everywhere:
 
@@ -165,7 +165,7 @@ availability. A standard part used in a non-standard way is where the
 assumptions hide. Here, a USB serial chip's pins were wired as a programmer
 directly onto the machine's buses.
 
-## 12. The review is reusable
+## 11. The review is reusable
 
 The checks written for this review became `tools/review`, a `make review`
 target that writes its reports to `build/review/`:
