@@ -163,7 +163,10 @@ Proposed (remo, 2026-12-15; section 11; to design and model):
     the next clock) and a phase bit: one lookup sees all three, so ALU
     operations take one step, and fetch, read, execute and write-back about
     one step each. A PC counter, a data pointer, buffers and a decoder:
-    about +8 to +12 chips, wee2 near atto's size.
+    about +8 to +12 chips, wee2 near atto's size. Option: a **byte
+    engine** (SEND, RECEIVE: a 74HC299 shifting one SPI byte while the
+    clock gate holds the machine), about +2 to +3 more, which frees the
+    MOSI bit and turns the MISO address bit into a carry flag.
 
 ## 1. Blocking: the FT2232H's channel B pins are outputs by default
 
@@ -1078,3 +1081,55 @@ peripherals.
 - **Software:** an assembler and the terminal, weeforth and the tests for
   the new instruction set; the raster state tables go (with item 19 they
   would anyway).
+
+### Option: a byte engine (SEND and RECEIVE)
+
+Without it, the SPI devices (UART, flash, U12, keyboard) are reached by
+software shift loops, a table step or more a bit. SPI moves bytes, so two
+engine operations cover it, the chip selects staying the ROM's register
+bits as now:
+
+- **SEND:** the accumulator is loaded into a shift register, which clocks
+  its 8 bits out on MOSI.
+- **RECEIVE:** 8 bits are clocked in from MISO, and the byte lands in the
+  operand field on the next clock, as a parallel SRAM read does.
+
+**Hardware, about +2 to +3 chips:**
+
+| part | chips | role |
+|---|---|---|
+| 74HC299 | 1 | the shift register; its three-state parallel I/O on the internal data bus with the SRAM: loaded from the accumulator (SEND), driving the operand's register inputs (RECEIVE); its serial output is MOSI |
+| 3-bit counter | 1 | the 8 clocks |
+| gating | 0-1 | item 8's clock gate holds the machine for the 8 clocks (4 at U2's 2× clock), as the stealer does |
+
+No transfer counter, device latch or pointer involvement: a bulk transfer is
+a short loop (receive, store at the pointer, repeat), about 12 clocks a
+byte.
+
+**Two state bits come free:**
+
+1. **MOSI** always comes from the '299, so its register bit is free: a
+   fourth operation-select bit, 16 memory and engine operations through two
+   decoders (SEND and RECEIVE beside the eight of item 20).
+2. **The MISO address bit becomes the carry.** Register bit 21 latches MISO
+   and feeds it back as the table's 22nd address bit, so every step today
+   branches on the last SPI bit. With every read through the engine, that
+   bit can latch a NOR output instead: a 22nd state bit, the **carry**,
+   which item 20's split (4 + 8 + 8 + 1, no room) lacks. The core becomes a
+   4-bit opcode, carry, an 8-bit accumulator, an 8-bit operand and a phase
+   bit: 22 bits, the whole 64 Mbit table.
+
+Lost: branching on single MISO bits mid-byte; a byte-wide CPU doesn't need
+it.
+
+**Against atto's design A:** design A's engine does counted transfers
+between devices and a small register-file RAM, with a 10-bit transfer
+counter, a 3-bit device latch and decoder, a pointer, muxes into A and D and
+decoded block lengths (about 15-18 chips; about even with what it
+replaces). This one moves one byte per operation and leaves the rest to the
+CPU, which can afford it because its memory is a one-step parallel SRAM:
+2-3 chips. The same idea may suit wee4.
+
+With item 20 and the byte engine, wee2 is about 52-53 chips: a byte-wide
+CPU with one-step memory, byte-wide SPI and a carry flag, on a 64 Mbit
+table.
