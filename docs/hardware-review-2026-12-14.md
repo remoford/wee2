@@ -32,28 +32,40 @@ Must:
    cycles need it (section 5).
 2. **Regenerate the placement file (CPL)** with U3, U4, U11, U19 and U20 at
    the layout's rotation (section 2).
-3. **Fix CN1's footprint** to the current MD-60SM layout: outer signal pins
-   6.8 mm apart, not 6.50 (section 4).
-4. **Put the checked replacement parts in the design** (section 3), or source
+3. **Put the checked replacement parts in the design** (section 3), or source
    the originals.
+
+Decided (remo, 2026-12-14; details in section 8):
+
+4. **A USB keyboard instead of PS/2.** Add a CH9350L (USB keyboard to
+   serial, lower-machine mode, state 2, 38400 baud, RXD grounded) with a
+   USB-A socket, its TXD into UART channel B. Remove the PS/2 jack (CN1,
+   whose footprint was also wrong) and its pull-ups. This needs item 5.
+5. **One host link, chosen by a slide switch.** A DPDT switch picks USB (the
+   FT2232H's channel A) or the DE-9 (the MAX3232) for UART channel A's RX
+   and CTS. TX drives both. The switch's position goes to a UART GPIO pin
+   (freed from PS/2), so software can tell which link is selected.
+6. **Remove the fast-clock switch:** SW1, U2 (the '157 mux) and R24. Feed
+   the divider's output straight to the register clock.
 
 Should:
 
-5. **Decoupling:** two 100 nF capacitors beside U6, one at U5 pin 18 (section 4).
-6. **Keep 555H and 2AAH common to both NORs** in any change to the address
+7. **Decoupling:** two 100 nF capacitors beside U6, one at U5 pin 18 (section 4).
+8. **Keep 555H and 2AAH common to both NORs** in any change to the address
    bus's permutation; `sim/prog/gen_prog_test.py` checks it (section 5).
-7. **USB D+/D-:** confirm the pair's routing for about 90 Ω differential.
-8. **Signal integrity** (section 4): when re-routing for item 1, keep inner 1
-   a solid ground plane under the top layer's clocks and buses; route
-   `clk_fast_sel` and `reset_n` away from `clk_2x`.
+9. **USB D+/D-:** confirm the routing of both USB pairs (the FT2232H's and
+   the CH9350L's) for about 90 Ω differential.
+10. **Signal integrity** (section 4): when re-routing, keep inner 1 a solid
+    ground plane under the top layer's clocks and buses; keep `reset_n` away
+    from `clk_2x`. (`clk_fast_sel`, the weakest node, goes with item 6.)
 
 Could:
 
-9. **UART tCSS** (70 against 100 ns): for example, delay the UART's chip
-   select by half a clock with a flip-flop (section 6).
-10. **The AP2112K's heat** (+63 to +72 °C): if the board will be closed in a
-   case, a SOT-89 or SOT-223 regulator, or copper under it.
-11. **SW1 do-not-place** (the out-of-spec fast clock): saves $11.88.
+11. **UART tCSS** (70 against 100 ns): for example, delay the UART's chip
+    select by half a clock with a flip-flop (section 6).
+12. **The AP2112K's heat** (+63 to +72 °C; the CH9350L and a keyboard add
+    some): if the board will be closed in a case, a SOT-89 or SOT-223
+    regulator, or copper under it.
 
 ## 1. Blocking: the FT2232H's channel B pins are outputs by default
 
@@ -149,7 +161,12 @@ Rejected: **TAITIEN XXHCCLNANF-14.31818MHZ** (C5382668), offered as a
 20pF"), not an oscillator, so it would give no clock. Also rejected:
 TP74LVC1G157S6 (listed as an analog switch; datasheet unreadable).
 
-Optional: **SW1 do-not-place** (saves $11.88). It only selects the out-of-spec
+Superseded by the decisions in section 8: U2 and SW1 go (the fast-clock
+switch is removed), and CN1 goes (USB keyboard instead of PS/2). The CN1 and
+U2 lines above then don't matter. The CH9350L is a new part to check first:
+LCSC shows 102 (C109472).
+
+Optional for this revision as it stands: **SW1 do-not-place** (saves $11.88). It only selects the out-of-spec
 14.318 MHz mode, and its pull-down (R24) keeps the machine at 7.16 MHz with it
 absent.
 
@@ -375,3 +392,83 @@ Found on the way:
 - Solder paste: high temperature (SAC305); no baking, cleaning, coating, special stencil, flying probe, nitrogen or function test; depanel and remove rails
 - Assembly remark: connectors overhang the edge on purpose; check pin 1 of U3/U4, U5/U6, U11, U19 and U20
 - BOM: the replacements in section 3; CN1 global-sourced (no hand soldering); SW1 do-not-place if wanted
+
+## 8. Proposals for the revision: keyboard, host link, clock
+
+### A USB keyboard through a CH9350L
+
+PS/2 on the UART's GPIO pins left the keyboard's bit timing to wee2's
+software, and its jack (CN1) was both out of stock and on a wrong footprint.
+WCH's **CH9350L** (LCSC C109472, LQFP-48) is a USB keyboard and mouse host
+that sends what it receives over a serial line.
+
+From its manual (Chinese, V2.3):
+
+- **Standalone use is documented:** "used alone, to turn USB keyboards,
+  mice, scanners into serial data… no need to handle the USB protocol;
+  mostly lower-machine mode, state 0 or state 2".
+- **Use state 2** (lower-machine mode is the default; S0, pin 4, low; S1,
+  pin 5, high). It sends a frame on each change and needs no replies; state
+  0 sends a status request every second that expects an answer.
+- **One-way:** "lower machine in state 2/3/4, RXD pin grounded".
+- **Keyboard frame**, 11 bytes: `57 AB 01` then the standard 8-byte USB boot
+  report (modifiers, reserved, six key codes). The manual's example:
+  `57 AB 01 00 00 2C 00 00 00 00 00` is the space bar pressed; all zeros is
+  "released". A mouse on its second port sends `57 AB 02` and 4 bytes.
+- **Supply and clock:** 3.3 V (VDD33 tied to VIN5), "built-in crystal
+  oscillator and power-on reset". USB full and low speed; wireless receivers
+  and keyboards with a built-in hub are supported.
+- **Baud**, strapped by BAUD1/BAUD0: 115200 (default), 57600, 38400 or
+  300000. From wee2's 14.318 MHz the UART makes 115200 and 57600 only 2.9 %
+  slow, so use **38400** (BAUD1 high, BAUD0 low): divisor 23, 38,909 baud,
+  +1.3 %. A frame is about 3 ms.
+
+Software then does:
+
+- find frames by their 57 AB header;
+- translate key code plus modifiers to characters with a flash lookup;
+- spot the newly pressed key (the boot report lists held keys, new ones
+  appended);
+- make auto-repeat itself (USB keyboards don't repeat; hosts do).
+
+All of that is bytes from a FIFO, read in the vertical blanking. There's
+no bit timing.
+
+Stock is thin (LCSC 102; JLC lists the part): secure it first.
+
+### One host link, chosen by a switch
+
+UART channel B becomes the keyboard's, so channel A serves the host: the PC
+over USB (the FT2232H's channel A) or a machine on the DE-9. Only one is
+used at a time.
+
+A **DPDT slide switch** selects channel A's **RX** (the FT2232H's TXD, or the
+MAX3232's R1OUT) and **CTS** (the DE-9's CTS, or tied asserted). TX drives
+both outputs. CTS must switch with RX: from the DE-9 permanently, an
+unplugged cable reads "not clear to send" and the UART's automatic flow
+control would silence the USB console.
+
+The switch's position goes to one of the UART GPIO pins freed from PS/2, so
+software knows the link. It can pick the mode from it, for example DE-9 for
+mode 1 (terminal) and USB for mode 3 (headless).
+
+Rejected: merging the two RX lines with an AND gate. CTS would still need a
+choice, and two talking hosts would garble each other.
+
+### Remove the fast-clock switch
+
+At 14.318 MHz (69.8 ns a clock):
+
+- the NOR path needs about 76 ns worst case;
+- the UART's tCSS (100 ns) gets about 35 ns.
+
+The ROM can't read the switch, so the other position runs every line timing
+wrong, and fast mode would need its own ROM image. Moving the switch while
+running can give a runt clock. Its net, `clk_fast_sel`, is the board's
+weakest for crosstalk. U2 was out of stock, and SW1 is the costliest small
+part.
+
+The speed it would buy is bounded by the read windows in the vertical
+blanking anyway; real speed comes from the architecture (wee4).
+
+Remove SW1, U2 and R24, and drive the register clock from the divider.
