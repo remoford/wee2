@@ -118,7 +118,8 @@ Decided (remo, 2026-12-15; details in section 9):
     a **mode switch** (2-position DIP), **USB host present** (the
     FT2232H's PWREN#), **buddy present**, HALTED, a **bell** (a piezo on a
     timer output), one **status LED**, one spare, and **8 on a GPIO
-    header** (2×6: 8 GPIOs, 3.3 V, 3 GND).
+    header** (2×6: 8 GPIOs, 3.3 V, 3 GND), each header pin through about
+    100 Ω.
 
 ## 1. Blocking: the FT2232H's channel B pins are outputs by default
 
@@ -776,12 +777,39 @@ four to each UART, the group a GPIO data register reads or writes at once:
 | | 5 | **bell**: a piezo on UART1's timer output (the keyboard channel's 115,200-baud clock / 1024 / N: 900 Hz at N = 2, 600 Hz at N = 3); the ROM only turns it on and off |
 | | 6 | **status LED** (with its resistor) |
 | | 7 | spare |
-| UART2's and UART3's (GPIO8-15) | 8-15 | **GPIO header** (2×6: 8 GPIOs, 3.3 V, 3 GND); GPIO9 and GPIO13 can carry timer clocks |
+| UART2's and UART3's (GPIO8-15) | 8-15 | **GPIO header** (2×6: 8 GPIOs, 3.3 V, 3 GND), each pin through about 100 Ω; GPIO9 and GPIO13 can carry timer clocks |
 
 The four status inputs share one group: one SPI read gets them all. The
 inputs need no resistors (the internal pull-downs; the DIP switch closes to
 3.3 V). Buddy present takes one pin pair of the buddy header, PRESENT out
 (3.3 V through about 10 kΩ) and in, in place of a ground pair.
+
+The header's pins go straight to the MAX14830, so each gets a series
+resistor (about 100 Ω, 8 resistors or two 4-resistor arrays): it limits the
+current when a wrong cable joins two outputs, or when one board is powered
+and the other isn't, and damps a ribbon's edges.
+
+### A third neighbour over the GPIO header (software only)
+
+Two boards' GPIO headers, joined by a crossover cable, carry a slow message
+link, so a board can have three neighbours (buddy header, DE-9, GPIO
+header): a ring or a small grid. No hardware beyond the cable.
+
+- **Pins:** UART2's group, GPIO8-11, as outputs (3 data bits and a strobe);
+  UART3's group, GPIO12-15, as inputs (the neighbour's 3 data bits and its
+  strobe, which is the acknowledge). The cable joins each board's 8-11 to
+  the other's 12-15.
+- **Protocol:** two-phase. Write 3 bits and flip the strobe (one SPI write
+  of UART2's GPIO data register); read UART3's group until the neighbour's
+  strobe matches (one or two reads); about 3 µs a transaction. Roughly
+  100-150 kbit/s raw, 10-20 KB/s once the ROM's own work is counted: about a
+  DE-9 hop's rate, below the buddy UART's 90 KB/s.
+- **Not carried:** SRAM taking (it needs the buddy header's SPI and halt
+  path), a lockstep clock (the timer pins give divided UART clocks, not the
+  oscillator), a hardware reset (a GPIO input can't pull MR; a board can
+  only ask its neighbour to restart itself).
+- **A convention, not hardware:** the pin pairing and handshake live in the
+  ROMs, so they are written down once (here) for every board to speak.
 
 ### Cost
 
