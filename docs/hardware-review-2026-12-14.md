@@ -88,10 +88,21 @@ Should:
 Could:
 
 14. **UART tCSS** (70 against 100 ns): for example, delay the UART's chip
-    select by half a clock with a flip-flop (section 6).
+    select by half a clock with a flip-flop (section 6). Gone if item 16
+    replaces the SC16IS762 (the MAX14830's tCSS is 0 ns).
 15. **The AP2112K's heat** (+63 to +72 °C; the CH9350L and a keyboard add
     some): if the board will be closed in a case, a SOT-89 or SOT-223
     regulator, or copper under it.
+
+To decide:
+
+16. **Peer ports: wee2s wired to each other** (section 9). Two identical
+    2×12 headers, "left" and "right", so boards chain or ring by ribbon
+    cable: each can borrow a neighbour's SRAM (the neighbour keeps running),
+    talk to it over a UART of its own, and share its clock (lockstep) and
+    reset. Needs a quad UART, a MAX14830 (LCSC C2653202, 1,554 in stock,
+    about $13), in place of the SC16IS762: host, keyboard, left, right. Uses
+    all three spare register bits.
 
 ## 1. Blocking: the FT2232H's channel B pins are outputs by default
 
@@ -589,3 +600,157 @@ would double it. Line limits: DE-9 at 38,400 to a PC, about 112 kbaud
 between two wee2s (same crystal; MAX3232E allows about 224 kbaud); the USB
 console reaches about 895 kbaud but hits the same FIFO. Headless (no video),
 the machine absorbs about 900 KB/s, so the line is always the limit.
+
+## 9. Proposal: peer ports (to decide)
+
+Two wee2s side by side should be able to talk: share memory, pass messages,
+run on one clock. Each board gets two identical **peer ports**, "left" and
+"right" (2×12 shrouded headers), so boards chain or close into a ring with
+ribbon cables. A board can reach only its two neighbours; a message for a
+board further along goes through the mailboxes between (store and forward,
+in software), as in a transputer array.
+
+### What a port carries
+
+| link | purpose |
+|---|---|
+| SRAM lending (REQ, CS, SCK, MOSI, MISO, GRANT) | A reads and writes B's SRAM while B runs |
+| UART (TX, RX, RTS, CTS) | messages and doorbells, at up to 895 kbaud |
+| clock (CLK) | one oscillator for a whole chain: lockstep |
+| reset (RST) | start or restart the neighbour |
+
+Every link has its own wire in each direction, so no two outputs ever share
+a wire and the only switching is on the receiving side.
+
+### Pinout: outputs on odd pins, their inputs beside them
+
+| pins | odd (out) | even (in) |
+|---|---|---|
+| 1, 2 | GND | GND |
+| 3, 4 | REQ | REQ |
+| 5, 6 | CS (the neighbour's SRAM select) | CS |
+| 7, 8 | SCK | SCK |
+| 9, 10 | MOSI | MOSI |
+| 11, 12 | MISO (my SRAM's data, while lent) | MISO |
+| 13, 14 | GRANT (I am lending to you) | GRANT |
+| 15, 16 | TX | RX |
+| 17, 18 | RTS | CTS |
+| 19, 20 | CLK | CLK |
+| 21, 22 | RST | RST |
+| 23, 24 | GND | GND |
+
+The cable swaps the rows (pin 2k-1 to pin 2k): a 24-way ribbon with one IDC
+connector crimped on the other face. Each output then meets its partner's
+input, as in a null modem cable. A straight cable would join outputs to
+outputs. The outputs that matter (SCK, MOSI, CS) are three-stated unless
+the board is requesting through that port (one 74LVC125 a port), and all
+outputs get series resistors (about 100 Ω, also for the ribbon's edges).
+Label the crossover cables.
+
+### SRAM lending
+
+**The three spare register bits** (`spare[0..2]`, reg[1] P2Q6-Q8, on the
+control byte's output enable like the chip selects) become P, REQ and CS:
+
+| P | REQ | CS | meaning |
+|---|---|---|---|
+| 0 | 0 | x | idle, my SRAM busy |
+| 1 | 0 | x | idle, **my SRAM is free**: a neighbour may borrow it (item 9's "bus free") |
+| 0 | 1 | CS | requesting the left neighbour; CS is its SRAM select |
+| 1 | 1 | CS | requesting the right neighbour |
+
+A board uses one port at a time (it has one SPI bus), so three bits cover
+both ports and the "SRAM free" signal.
+
+**Only the SRAM is lent.** Two SN74CB3Q3257 bus switches (4-bit 2:1, LCSC
+C397142, 1,253 in stock, about $1) connect the SRAM's CS, SCK, SI and SO to
+the board's own bus, the left port or the right port. The lender keeps its
+flash and UART and keeps running: its sync and video timing go on.
+
+**Grant:** lend to a side when that side's REQ is in, my SRAM is free and I
+am not requesting myself (so two boards asking each other at once both
+wait, and back off by a rule such as "left yields"). If both sides ask,
+left first. The grant latches until that side's REQ drops, so the lender
+can't take the SRAM back in the middle of a transfer. GRANT goes out on the
+port (to the requester's UART GPIO, so it sees the grant by reading a
+GPIO) and to the lender's own GPIO (so its ROM checks before using its
+SRAM again). About four small logic chips (single and dual gates, a dual
+flip-flop): to design and simulate.
+
+**Rate:** the terminal's ROM streams the picture from the SRAM for the whole
+visible frame, so a board running video lends in its blanking: about 60
+windows a second, each a burst. A headless board can lend almost always.
+
+**Timing:** A's SCK reaches B's SRAM through a buffer, the ribbon and the
+switch, and B's data comes back the same way: a few ns of buffer and switch
+and 1-2 ns of cable each way, inside the 23LC1024's 110 ns margin (section
+4's timing table). To check against the cable length once it's chosen.
+
+### A quad UART: the MAX14830
+
+| channel | link |
+|---|---|
+| 0 | host: USB or DE-9, by the slide switch (item 5) |
+| 1 | keyboard (CH9350L, item 4) |
+| 2 | left port |
+| 3 | right port |
+
+The MAX14830 (atto's UART) replaces the SC16IS762 (U13) on the same chip
+select. From its datasheet (micro-inputs/parts/ics/max14830.pdf):
+
+- **Clock:** XIN takes an external clock of 0.5 to 35 MHz, so wee2's
+  14.318 MHz oscillator drives it; no second crystal. Rates: 38,400 baud at
+  -0.04 %, 115,200 to 460,800 at +0.23 %, at most 894,886 baud (16×
+  sampling; 4× mode to 3.58 Mbaud).
+- **SPI:** mode 0, as the SC16IS762. tDO 20 ns, tCSS 0 ns (item 14 goes),
+  tCSH 30 ns, SCLK to 26 MHz: within what wee2 gives today.
+- **FIFOs** of 128 words (the SC16IS762's are 64): the serial video card's
+  limit (section 8) doubles to 7,680 B/s.
+- **16 GPIOs** (20 mA): the host-link switch's position, both GRANT inputs,
+  the board's own lend status, and spares.
+- **Package:** TQFN-48 (7 mm, exposed pad): assembly at JLC; hard to rework
+  by hand. Stock: the reel part MAX14830ETM+T (C2653202) 1,554, $13.19
+  each ($10.63 at 100); the tube part (C1519122) none.
+- **Software:** a different command byte ([W/R][U1 U0][A4..A0]) and register
+  map, so the UART parts of the ROMs change (the VT program, the echo test,
+  the terminal). atto's model (`rtl/spi_uart_max14830.sv`) is a start for
+  wee2sim's.
+
+### Clock and reset
+
+- **CLK out** is the board's oscillator, buffered. **CLK in** is a third
+  input to the clock-source choice (item 8's optional mux: oscillator,
+  FT2232H TCK, peer), by jumper. The MAX14830 stays on the board's own
+  oscillator, so baud rates don't depend on the chain. Each hop adds a few
+  ns of skew: harmless for SRAM lending (the requester's SCK clocks the
+  lent SRAM directly) and for lockstep at 7.16 MHz over many boards.
+- **RST out** is the board's `reset_n`; **RST in** pulls the APX811's MR
+  through an open-drain buffer, so one board can restart its neighbour (to
+  load it, or after a fault). A board starts a whole chain.
+
+### Cost
+
+Per board: the MAX14830 in place of the SC16IS762 (about $11 more), two
+SN74CB3Q3257, two 74LVC125, about four small logic chips, two 2×12 shrouded
+headers, about 22 resistors, a clock jumper. About fifteen parts more on a
+68 × 67 mm board atopile's router already couldn't finish: the board may
+grow (JLC's price is the same up to 100 × 100 mm).
+
+### Not carried
+
+- **Programming the neighbour's NORs:** that needs about 15 control lines
+  (the FT2232H's channel B), and the machine has no bits to spare. The PC
+  programs each board over USB; RST lets a neighbour restart one after.
+- **Power:** each board keeps its own USB supply. Sharing 5 V would need a
+  diode or jumper against two supplies feeding each other.
+- **Face-to-face stacking:** a pair could stack, but the edge connectors
+  (DE-9, RCA, USB-C) stand about 13 mm tall, and a chain can't stack face to
+  face anyway. Ribbons suit a line or a ring.
+
+### Before deciding
+
+- Simulate two boards in wee2sim, wired port to port (two instances, the
+  grant logic as Verilog), with a mailbox exchange running.
+- Check the MAX14830 at JLC's assembly (an extended part, available).
+- Check the ribbon's length against the SRAM timing, and the clock skew
+  over the longest chain wanted.
