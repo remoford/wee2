@@ -104,8 +104,8 @@ Decided (remo, 2026-12-15; details in section 9):
     C2653202, 1,554 in stock, about $13) replaces the SC16IS762 on the same
     chip select, clocked from the 14.318 MHz oscillator: channel 0 the DE-9,
     1 the keyboard (item 4), 2 the USB console (the FT2232H's channel A), 3
-    a **buddy header** (2×12, crossover): UART with RTS/CTS, clock
-    (lockstep), reset, and **SRAM taking**: a board halts its buddy at an
+    a **buddy header** (2×12, crossover): UART with RTS/CTS, reset, buddy
+    present, and **SRAM taking**: a board halts its buddy at an
     interruptible moment and reads or writes the buddy's SRAM over SPI.
     Two boards pair on it; pairs chain over their DE-9s. About two chips
     more (a bus switch, a gate into item 8's clock gate; U7 becomes a
@@ -640,8 +640,8 @@ the machine absorbs about 900 KB/s, so the line is always the limit.
 
 ## 9. A quad UART and a buddy header (decided 2026-12-15)
 
-wee2s should be able to talk to each other: pass messages, run on one
-clock, restart each other, and reach into each other's SRAM. The simple way: every link gets a UART channel of
+wee2s should be able to talk to each other: pass messages, restart each
+other, and reach into each other's SRAM. The simple way: every link gets a UART channel of
 its own, and two boards pair on a small **buddy header**.
 
 ### Four channels, one chip
@@ -693,7 +693,7 @@ datasheet (micro-inputs/parts/ics/max14830.pdf):
 | 1, 2 | PRESENT (3.3 V, ~10 kΩ) | PRESENT (to GPIO3) |
 | 3, 4 | TX | RX |
 | 5, 6 | RTS | CTS |
-| 7, 8 | CLK | CLK |
+| 7, 8 | GND | GND |
 | 9, 10 | RST | RST |
 | 11, 12 | HALT (my take bit) | HALT (halts me) |
 | 13, 14 | HALTED (I am halted) | HALTED (to a MAX14830 GPIO) |
@@ -710,11 +710,10 @@ outputs: every output gets a series resistor (about 100 Ω, also for the
 ribbon's edges). Label the crossover cables.
 
 - **UART** (channel 3), with RTS/CTS flow control, at up to 895 kbaud.
-- **CLK out** is the board's oscillator, buffered. **CLK in** is one more
-  input to the clock-source choice (item 8's optional mux: oscillator,
-  FT2232H TCK, buddy), by jumper: two boards on one oscillator run in
-  lockstep, cycle for cycle. The MAX14830 stays on the board's own
-  oscillator, so baud rates don't depend on it.
+- **No shared clock** (dropped 2026-12-15): running a pair in lockstep from
+  one oscillator would take a clock-source mux and a clock-out buffer (two
+  chips) for a curiosity; SRAM taking and the UART don't need it. Pins 7
+  and 8 are a second ground pair instead.
 - **RST out** is the board's `reset_n`; **RST in** pulls the APX811's MR
   through an open-drain buffer, so a board can restart its buddy (after a
   fault, or to start both together).
@@ -805,8 +804,7 @@ header): a ring or a small grid. No hardware beyond the cable.
   100-150 kbit/s raw, 10-20 KB/s once the ROM's own work is counted: about a
   DE-9 hop's rate, below the buddy UART's 90 KB/s.
 - **Not carried:** SRAM taking (it needs the buddy header's SPI and halt
-  path), a lockstep clock (the timer pins give divided UART clocks, not the
-  oscillator), a hardware reset (a GPIO input can't pull MR; a board can
+  path), a hardware reset (a GPIO input can't pull MR; a board can
   only ask its neighbour to restart itself).
 - **A convention, not hardware:** the pin pairing and handshake live in the
   ROMs, so they are written down once (here) for every board to speak.
@@ -814,9 +812,10 @@ header): a ring or a small grid. No hardware beyond the cable.
 ### Cost
 
 The MAX14830 in place of the SC16IS762 (about $11 more); a bus switch; a
-2-input AND; an open-drain buffer for reset; perhaps the clock-source mux;
-U7 a 3-input NAND in place of the 2-input: **about +2 to +3 chips**. A 2×12
-buddy header and a 2×10 GPIO header; about 12 series resistors. Gone: item
+2-input AND (with item 8's clock gating, one dual AND); an open-drain
+buffer for reset; U7 a 3-input NAND in place of the 2-input: **about +2
+chips**. A 2×12 buddy header and a 2×6 GPIO header; about 20 series
+resistors. Gone: item
 5's DPDT switch, five LEDs, five resistors and H1.
 
 ### Weighed and not chosen: lending without halting
