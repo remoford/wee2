@@ -114,10 +114,10 @@ Decided (remo, 2026-12-15; details in section 9):
     D5, D7, D9), their resistors (R36-R40) and the 1×4 header H1 go. The
     three spare register bits become **interruptible** (item 9's "bus free"
     too), **take** (halt my buddy) and **peer CS** (my buddy's SRAM).
-    `led[0..1]` stay unconnected register bits. The MAX14830's 16 GPIOs go
-    to a **2×10 GPIO header** (16 GPIOs, 3.3 V, GND) as general I/O; LEDs,
-    a bell or buttons hang off it if wanted. One GPIO also reads HALTED
-    from the buddy header.
+    `led[0..1]` stay unconnected register bits. Of the MAX14830's 16 GPIOs,
+    one reads HALTED from the buddy header and the other 15 go to a **2×10
+    GPIO header** (15 GPIOs, 3.3 V, 4 GND) as general I/O; LEDs, a bell or
+    buttons hang off it if wanted.
 
 ## 1. Blocking: the FT2232H's channel B pins are outputs by default
 
@@ -675,7 +675,7 @@ datasheet (micro-inputs/parts/ics/max14830.pdf):
   section 4's timing table.
 - **FIFOs** of 128 words (the SC16IS762's are 64): the serial video card's
   limit (section 8) doubles to 7,680 B/s.
-- **16 GPIOs** (20 mA): the GPIO header (item 17), one reading HALTED.
+- **16 GPIOs** (20 mA): one reads HALTED, 15 go to the GPIO header (item 17).
 - **Package:** TQFN-48 (7 mm, exposed pad): assembly at JLC; hard to rework
   by hand. Stock: the reel part MAX14830ETM+T (C2653202) 1,554, $13.19
   each ($10.63 at 100); the tube part (C1519122) none.
@@ -762,11 +762,12 @@ selects) were LEDs and a 1×4 header; no ROM used them. Now:
 Only interruptible must be a register bit: as a UART GPIO, clearing it would
 need the bus, and a buddy could halt the board during that very write.
 
-The five LEDs and H1 go. The MAX14830's 16 GPIOs (on VEXT, here 3.3 V;
-push-pull or open drain, 20 mA; not 5 V tolerant) go to a **2×10 GPIO
-header**: 16 GPIOs, 3.3 V, GND, as general I/O. Status LEDs, a bell (a
-piezo on one of the MAX14830's timer outputs), buttons or bit-banged I²C
-hang off it when wanted. One GPIO reads HALTED from the buddy header.
+The five LEDs and H1 go. The MAX14830 has 16 GPIOs (on VEXT, here 3.3 V;
+push-pull or open drain, 20 mA; not 5 V tolerant). One reads HALTED from the
+buddy header; the other 15 go to a **2×10 GPIO header**: 15 GPIOs, 3.3 V
+and 4 GND, as general I/O. Status LEDs, a bell (a piezo on one of the
+MAX14830's timer outputs), buttons or bit-banged I²C hang off it when
+wanted.
 
 ### Cost
 
