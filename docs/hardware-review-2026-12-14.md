@@ -39,8 +39,10 @@ Decided (remo, 2026-12-14; details in section 8):
 
 4. **A USB keyboard and mouse instead of PS/2.** Add a CH9350L (USB
    keyboard and mouse to serial, lower-machine mode, state 2, 38400 baud,
-   RXD grounded) with two USB-A sockets, one on each of its USB ports
-   (keyboard, mouse; or one combo receiver), its TXD into a UART channel of
+   RXD grounded) with a USB-A socket for the keyboard (a wireless
+   keyboard-and-mouse receiver also works there). The second port's socket
+   and ESD chip are laid out but not placed (DNP), for a wired mouse later:
+   the CH9350L takes no external hub. Its TXD into a UART channel of
    its own (item 16: the MAX14830's channel 1). Remove the PS/2 jack (CN1,
    whose footprint was also wrong) and its pull-ups.
 5. ~~One host link, chosen by a slide switch.~~ Superseded by item 16
@@ -462,9 +464,13 @@ From its manual (Chinese, V2.3):
   slow, so use **38400** (BAUD1 high, BAUD0 low): divisor 23, 38,909 baud,
   +1.3 %. A frame is about 3 ms.
 
-**A mouse (decided 2026-12-15):** a second USB-A socket on the CH9350L's
-other port, its pair routed like the first (item 12), its 5 V protected like
-the first. Mouse frames are `57 AB 02` and 4 bytes (buttons, X, Y, wheel),
+**A mouse (2026-12-15): laid out, not placed.** The keyboard is what wee2
+needs. A second USB-A socket on the CH9350L's other port, its pair routed
+like the first (item 12) and its 5 V protected like the first, is on the
+board as DNP. A wired mouse needs it: the manual (V2.3) supports a hub only
+inside a single keyboard or mouse, not an external hub with both behind it.
+A wireless keyboard-and-mouse receiver is one device and works on the
+keyboard's socket. Mouse frames are `57 AB 02` and 4 bytes (buttons, X, Y, wheel),
 many more of them than a keyboard's. With item 16's MAX14830, whose
 fractional divider makes 115,200 baud at +0.23 % from 14.318 MHz, the
 CH9350L can keep its default 115,200 (BAUD1, BAUD0 open): a frame in about
