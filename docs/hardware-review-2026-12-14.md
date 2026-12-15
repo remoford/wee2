@@ -56,23 +56,40 @@ Decided (remo, 2026-12-14; details in section 8):
    IDs (00BFh, 236Dh) at bring-up, and single-step tracing (after each clock
    step the data bus holds the next state). Fallback if the '299 goes out of
    stock: add four 74HC165s beside the '595s.
+8. **A debugger through the FT2232H** (section 8): a CLK_EXT line into a
+   glitch-free clock gate (a flip-flop on the oscillator's falling edge
+   gating the machine's clock: stop between clocks, resume on one), the
+   oscillator kept free-running for the UART's XTAL1; the '299 chain on the
+   FT2232H's side of the channel-B switch; a 2:1 mux on MPSSE data-in (MISO
+   or the chain); the three SPI chip selects from two FT2232H pins through
+   a 2-to-4 decoder (74LVC1G139). This gives a clean pause and resume,
+   lockstep stepping with full readback, bus takeover at safe points (all
+   chip selects high) with access to the SRAM, flash and UART, and save and
+   restore of the machine's 32-bit state (so even the NORs can be patched
+   and the machine resumed). No debug header: the FT2232H is the logic
+   analyser.
+9. **The FT2232H as a video card's host** (section 8): a "bus free" output
+   from the ROM (a spare bit) to an FT2232H input, and the SPI drivers
+   (SCK, MOSI, chip selects) on an output enable separate from sync's, so
+   the FT2232H can write the framebuffer while the machine keeps clocking
+   and the picture keeps its sync.
 
 Should:
 
-8. **Decoupling:** two 100 nF capacitors beside U6, one at U5 pin 18 (section 4).
-9. **Keep 555H and 2AAH common to both NORs** in any change to the address
+10. **Decoupling:** two 100 nF capacitors beside U6, one at U5 pin 18 (section 4).
+11. **Keep 555H and 2AAH common to both NORs** in any change to the address
    bus's permutation; `sim/prog/gen_prog_test.py` checks it (section 5).
-10. **USB D+/D-:** confirm the routing of both USB pairs (the FT2232H's and
+12. **USB D+/D-:** confirm the routing of both USB pairs (the FT2232H's and
    the CH9350L's) for about 90 Ω differential.
-11. **Signal integrity** (section 4): when re-routing, keep inner 1 a solid
+13. **Signal integrity** (section 4): when re-routing, keep inner 1 a solid
     ground plane under the top layer's clocks and buses; keep `reset_n` away
     from `clk_2x`. (`clk_fast_sel`, the weakest node, goes with item 6.)
 
 Could:
 
-12. **UART tCSS** (70 against 100 ns): for example, delay the UART's chip
+14. **UART tCSS** (70 against 100 ns): for example, delay the UART's chip
     select by half a clock with a flip-flop (section 6).
-13. **The AP2112K's heat** (+63 to +72 °C; the CH9350L and a keyboard add
+15. **The AP2112K's heat** (+63 to +72 °C; the CH9350L and a keyboard add
     some): if the board will be closed in a case, a SOT-89 or SOT-223
     regulator, or copper under it.
 
@@ -481,3 +498,77 @@ The speed it would buy is bounded by the read windows in the vertical
 blanking anyway; real speed comes from the architecture (wee4).
 
 Remove SW1, U2 and R24, and drive the register clock from the divider.
+
+### A debugger through the FT2232H
+
+The FT2232H already steps the clock for programming. Made into a debugger
+it replaces a logic analyser (remo has none, so there is no debug header).
+
+- **Pause and resume, cleanly.** Today PROG stops the clock by tri-stating
+  the oscillator, which can leave a runt pulse. Instead, CLK_EXT drives a
+  flip-flop clocked on the oscillator's falling edge, which gates the
+  machine's clock, as atto does. The machine stops between clocks and
+  resumes on one. Only the machine's clock is gated; the UART's XTAL1 stays
+  on the free-running oscillator, so serial timing holds and incoming bytes
+  (host, keyboard) wait in the FIFOs.
+- **Lockstep with readback.** Step, capture the data bus (the NORs' output:
+  the next state and every output bit, including MOSI and the chip selects)
+  into the '299s, shift it out. Read MISO each step through the data-in mux.
+  SCK is the step itself. Rough rates (MPSSE batches; to be measured): full
+  readback about 50-300 k steps/s, a video frame in 0.5-2 s; MISO only about
+  0.5-1 M steps/s. Replayed against wee2sim (the same ROM, cycle-exact), the
+  first cycle where board and simulation differ points at the fault.
+- **Bus takeover at safe points.** Step until all three chip selects are
+  high, then take the bus (PROG): read or write the SRAM (framebuffer,
+  records), the SPI flash, the UART's status registers (reading RHR would
+  pop the FIFO); hand the bus back and resume. A transaction open at the
+  pause (the picture's READ) would be lost, so the ROM should offer an
+  idle moment each frame.
+- **Save and restore the state.** Read the 32-bit state, program the NORs
+  (which loads addresses through the state register), then put the state
+  back: the '299s drive it on the bus, bit 21 through `a21_set`, and one
+  clock step latches it. The machine resumes with its new table: atto's
+  "live microcode update".
+- **Optional:** feed the step input from MPSSE's TCK (a 2:1 mux) to clock
+  the machine continuously at 60 MHz divided by an even number (7.5, 6,
+  5 MHz...) from the FT2232H.
+
+Channel B's pins (16; BCBUS7 is PWRSAV#, tied high):
+
+| function | pins |
+|---|---|
+| SCK, MOSI, data in (MPSSE) | 3 |
+| device select, 2 bits into a 74LVC1G139 (none, flash, SRAM, UART) | 2 |
+| PROG, CLK_EXT, clock step, MR, `a21_set` | 5 |
+| NOR WE#, NOR OE# | 2 |
+| '299 S0, S1, OE | 3 |
+| total | 15 of 15 |
+
+The "bus free" input of the next section needs one more: derive the '299's
+OE from its mode pins (or from PROG), freeing one.
+
+### The FT2232H as a video card's host
+
+With bus takeover, wee2 can show what a PC draws. The machine runs a ROM
+that only scans out the framebuffer; in the non-picture time (about 102
+lines, roughly 6.5 ms a frame) it stays off the bus and raises a "bus free"
+output; the FT2232H writes the framebuffer over SPI meanwhile, the PC having
+laid out each line (57-byte lines, blanking as zeros, the wrap marker).
+
+At about 1.8 MB/s while the bus is free, that is about 12 KB a frame, more
+than the 9 KB framebuffer: full-screen updates at 60 frames a second, as an
+estimate.
+
+Two hardware needs:
+
+- **A "bus free" signal:** a spare output bit of the ROM to an FT2232H input,
+  so neither side pauses or guesses.
+- **Sync must survive the takeover:** today sync shares the control byte's
+  output enable with the chip selects and MOSI, so handing over the bus would
+  stop the sync pulses. Move sync to a register half that stays enabled, or
+  give SCK, MOSI and the chip selects their own tri-state buffer.
+
+Without these, the same is possible slowly through the machine: the PC sends
+pixels down the USB console, and the ROM copies them from the UART to the
+SRAM in the vertical blanking, about 10 KB/s (a second a screen).
+
