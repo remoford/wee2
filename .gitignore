@@ -14,4 +14,5 @@ build/
 kicad/~*.lck
 kicad/*.kicad_prl
 kicad/*-backups/
+kicad/_autosave-*
 __pycache__/
