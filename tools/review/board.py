@@ -32,6 +32,11 @@ class Board:
         self.proj, self.man = _load("project.ato.json"), _load("manufacturing.ato.json")
         self.shp, self.el = _load("shape.ato.json"), _load("electrical.ato.json")
         self.footprints = {o["designator"]: o for o in self.proj.values() if o.get("designator")}
+        by_id = {o.get("id"): d for d, o in self.footprints.items()}
+        self.address = {}  # designator -> the part's address in the .ato (core.nor[0])
+        for o in _load("atopile_decorators.ato.json").values():
+            if "atopile_address" in o and _ref(o.get("target", ":")) in by_id:
+                self.address[by_id[_ref(o["target"])]] = o["atopile_address"]
         self.op_pad = {}
         for des, fp in self.footprints.items():
             for p in fp.get("pads", []):

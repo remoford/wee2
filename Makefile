@@ -9,11 +9,17 @@
 #                        line (for now), FRAMES frames; the last frame to build/vt.pgm
 #   make sim-echo        the serial echo test (sim/rom/test/echo.py) on wee2sim
 #   make test            the part tests, and wee2sim against the reference
-#   make review          pre-order checks of the board (tools/review): build/review/
+#   make board           check the board's source, sim/verilog/wee2_top.sv
+#                        (scripts/svboard.py): nets, pads, pull resistors
+#   make review          pre-order checks of the board (tools/review): build/review/,
+#                        including that atopile's layout matches wee2_top.sv
 #   make ref-vt          the VT program on the reference model (--timing)
 #   make web             wee2sim in WebAssembly with a page, in build/web
 #                        (the VT program's images); make serve: on :8000
 #   make container-vt    any target, inside the container
+#   make kicad           KiCad's PCB editor on your screen (the wee2-kicad
+#                        container: make kicad-image once); make kicad-run
+#                        CMD="..." runs a command beside it (its API socket)
 #   make container-run CMD="..."   any command inside the container
 #
 # The reference model is the same Verilog with --timing: event-driven, the
@@ -31,10 +37,10 @@ VFLAGS := --binary --timing -Wno-fatal -j 0 $(O3)
 TEXT   ?= Hello, World!
 FRAMES ?= 8
 
-.PHONY: review help vt sim sim-vt sim-echo test test-parts test-cycle ref-vt web serve clean container container-run
+.PHONY: review board kicad kicad-image kicad-run help vt sim sim-vt sim-echo test test-parts test-cycle ref-vt web serve clean container container-run
 
 help:
-	@sed -n '2,22p' Makefile
+	@sed -n '2,27p' Makefile
 
 # --- ROM programs ---
 VT_OUT := sim/rom/vt/build
@@ -137,6 +143,10 @@ web: $(WEB)/wee2.js $(WEB)/index.html $(WEB)/roms.json
 serve: web
 	cd $(WEB) && $(PYTHON) -m http.server 8000
 
+# --- the board: sim/verilog/wee2_top.sv is its source, edited by hand ---
+board:
+	$(PYTHON) scripts/svboard.py
+
 # --- pre-order review of the board (layout, BOM, CPL, gerbers) ---
 review:
 	$(PYTHON) tools/review/review.py
@@ -155,3 +165,26 @@ container-run:
 	$(RUN) $(CMD)
 container-%:
 	$(RUN) make $* 'TEXT=$(TEXT)' FRAMES=$(FRAMES)
+
+# --- KiCad (Containerfile.kicad): the GUI on the host's display, scripts beside it ---
+KIMAGE ?= wee2-kicad
+KIHOME := build/kicad/home
+KIGUI  := --userns=keep-id -e DISPLAY=$(DISPLAY) -e XAUTHORITY=/tmp/.xauth -e GDK_BACKEND=x11 \
+          -e NO_AT_BRIDGE=1 -e LIBGL_ALWAYS_SOFTWARE=1 -e HOME=/work/$(KIHOME) \
+          -v $(XAUTHORITY):/tmp/.xauth:ro -v /tmp/.X11-unix:/tmp/.X11-unix:ro
+# Software OpenGL: Debian 13's Mesa doesn't know newer Intel GPUs, and GL
+# through the GPU hangs there.
+
+kicad-image:
+	$(PODMAN) build -t $(KIMAGE) -f Containerfile.kicad .
+$(KIHOME)/.config/kicad/9.0/kicad_common.json:
+	mkdir -p $(dir $@)
+	$(PODMAN) run --rm $(KIMAGE) cat /usr/share/kicad/template/fp-lib-table > $(dir $@)fp-lib-table
+	printf '(sym_lib_table\n  (version 7)\n)\n' > $(dir $@)sym-lib-table
+	printf '{"api": {"enable_server": true, "interpreter_path": "/opt/py/bin/python3"},\n "system": {"first_run_shown": true}}\n' > $@
+kicad: $(KIHOME)/.config/kicad/9.0/kicad_common.json
+	-$(PODMAN) rm -f wee2-kicad-gui >/dev/null 2>&1
+	rm -f kicad/~*.lck   # left by a KiCad that was stopped, not closed
+	$(PODMAN) run -d --name wee2-kicad-gui $(KIGUI) -v "$(CURDIR)":/work:Z -w /work $(KIMAGE) pcbnew $(BOARD)
+kicad-run:
+	$(PODMAN) exec wee2-kicad-gui $(CMD)

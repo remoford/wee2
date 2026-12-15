@@ -1,0 +1,29 @@
+# KiCad 9 for wee2's board, the GUI included: the PCB editor opens on the
+# host's display (X11, or XWayland under Wayland), and scripts in the same
+# container drive it through KiCad's IPC API (kicad-python). Also kicad-cli
+# (DRC, gerbers, ODB++) and easyeda2kicad (footprints by LCSC number).
+#
+#   make kicad-image                build this (wee2-kicad)
+#   make kicad                      the PCB editor on your screen
+#   make kicad-run CMD="..."        a command beside it (the API's socket shared)
+#   claude mcp add kicad -- podman exec -i wee2-kicad-gui python3 /work/tools/kicad_mcp.py
+#                                   Claude Code drives the editor (tools/kicad_mcp.py)
+FROM docker.io/library/debian:trixie
+
+ARG DEBIAN_FRONTEND=noninteractive
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
+        kicad kicad-footprints \
+        libgl1-mesa-dri libglx-mesa0 mesa-utils fonts-dejavu-core \
+        python3 python3-venv python3-pip make ca-certificates \
+ && rm -rf /var/lib/apt/lists/*
+
+# kicad-python: the IPC API's own bindings (0.9.3 was tested with KiCad 9.0.2);
+# easyeda2kicad: LCSC footprints; fastmcp: tools/kicad_mcp.py, our MCP server.
+# (mcp-kicad 0.1.1 was tried: written against another kicad-python, it fails.)
+RUN python3 -m venv /opt/py \
+ && /opt/py/bin/pip install --no-cache-dir kicad-python==0.9.3 easyeda2kicad fastmcp
+ENV PATH=/opt/py/bin:$PATH
+
+WORKDIR /work
+CMD ["kicad-cli", "version"]

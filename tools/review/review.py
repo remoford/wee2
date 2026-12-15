@@ -4,9 +4,9 @@ What these can't do (read datasheets, check stock) is listed at the end.
 
     python3 tools/review/review.py
 """
-import collections, math, pathlib, re, sys
+import collections, math, pathlib, re, subprocess, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from board import Board, ref_key, pad_key, report, FAB
+from board import Board, ref_key, pad_key, report, FAB, ROOT
 import config
 import gerber
 
@@ -115,9 +115,18 @@ def coupling(b):
     report("coupling.txt", lines)
 
 
+def netlist(b):
+    # this layout against the board's source, sim/verilog/wee2_top.sv
+    r = subprocess.run([sys.executable, str(ROOT / "scripts/gen_verilog.py"), "--check"],
+                       capture_output=True, text=True)
+    if r.returncode:
+        flag("netlist", (r.stdout + r.stderr).strip().splitlines()[0] +
+             " (the layout is not of the board in the source)")
+
+
 def main():
     b = Board()
-    for check in (nets, passives, rotations, decoupling, drives, coupling):
+    for check in (nets, passives, rotations, decoupling, drives, coupling, netlist):
         check(b)
     lines = flags + ["", "Not checked by this script (do these by hand):",
                      "- each IC's pinout against its maker's datasheet (pins.txt has the pads and nets)",

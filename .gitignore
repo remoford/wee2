@@ -9,3 +9,9 @@ build/
 .DS_Store
 .vscode/
 .idea/
+
+# KiCad: the open board's lock, per-user view state; Python caches
+kicad/~*.lck
+kicad/*.kicad_prl
+kicad/*-backups/
+__pycache__/
