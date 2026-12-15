@@ -104,12 +104,13 @@ Decided (remo, 2026-12-15; details in section 9):
     C2653202, 1,554 in stock, about $13) replaces the SC16IS762 on the same
     chip select, clocked from the 14.318 MHz oscillator: channel 0 the DE-9,
     1 the keyboard (item 4), 2 the USB console (the FT2232H's channel A), 3
-    a **buddy header** (2×12, crossover): UART with RTS/CTS, reset, buddy
-    present, and **SRAM taking**: a board halts its buddy at an
-    interruptible moment and reads or writes the buddy's SRAM over SPI.
-    Two boards pair on it; pairs chain over their DE-9s. About two chips
-    more (a bus switch, a gate into item 8's clock gate; U7 becomes a
-    3-input NAND). Item 5's switch and item 14 go.
+    a **buddy header** (2×12, crossover): UART with RTS/CTS, buddy present,
+    and **SRAM taking**: a board halts its buddy at an interruptible moment
+    and reads or writes the buddy's SRAM over SPI. Two boards pair on it;
+    pairs chain over their DE-9s. About one chip more (a bus switch,
+    perhaps shared with item 1's; the halt gate shares a dual AND with item
+    8's clock gating; U7 becomes a 3-input NAND). Item 5's switch and item
+    14 go.
 17. **The spare bits, the LEDs and H1** (section 9). The five LEDs (D1, D3,
     D5, D7, D9), their resistors (R36-R40) and the 1×4 header H1 go. The
     three spare register bits become **interruptible** (item 9's "bus free"
@@ -120,6 +121,12 @@ Decided (remo, 2026-12-15; details in section 9):
     timer output), one **status LED**, one spare, and **8 on a GPIO
     header** (2×6: 8 GPIOs, 3.3 V, 3 GND), each header pin through about
     100 Ω.
+18. **A power switch** (remo, 2026-12-15): a slide switch between F1 (the
+    USB polyfuse) and the 5 V rail, rated 1 A or more at 6 V or more (F1
+    holds 0.5 A). It switches the whole board: the LDO, the CH9350L and the
+    keyboard's 5 V, and the FT2232H, so the PC sees the board unplugged
+    while it is off. It is also how a hung board is restarted without a
+    PC (there is no buddy reset).
 
 ## 1. Blocking: the FT2232H's channel B pins are outputs by default
 
@@ -640,8 +647,8 @@ the machine absorbs about 900 KB/s, so the line is always the limit.
 
 ## 9. A quad UART and a buddy header (decided 2026-12-15)
 
-wee2s should be able to talk to each other: pass messages, restart each
-other, and reach into each other's SRAM. The simple way: every link gets a UART channel of
+wee2s should be able to talk to each other: pass messages and reach into
+each other's SRAM. The simple way: every link gets a UART channel of
 its own, and two boards pair on a small **buddy header**.
 
 ### Four channels, one chip
@@ -694,7 +701,7 @@ datasheet (micro-inputs/parts/ics/max14830.pdf):
 | 3, 4 | TX | RX |
 | 5, 6 | RTS | CTS |
 | 7, 8 | GND | GND |
-| 9, 10 | RST | RST |
+| 9, 10 | GND | GND |
 | 11, 12 | HALT (my take bit) | HALT (halts me) |
 | 13, 14 | HALTED (I am halted) | HALTED (to a MAX14830 GPIO) |
 | 15, 16 | SCK (mine) | SCK (into my switch) |
@@ -714,9 +721,13 @@ ribbon's edges). Label the crossover cables.
   one oscillator would take a clock-source mux and a clock-out buffer (two
   chips) for a curiosity; SRAM taking and the UART don't need it. Pins 7
   and 8 are a second ground pair instead.
-- **RST out** is the board's `reset_n`; **RST in** pulls the APX811's MR
-  through an open-drain buffer, so a board can restart its buddy (after a
-  fault, or to start both together).
+- **No buddy reset** (dropped 2026-12-15). Wiring each board's `reset_n` to
+  the other's MR would loop through the crossover: at power-up each holds
+  the other in reset, and neither starts. A reset driven by a spare GPIO
+  (open drain, released whenever its own board resets) would avoid that at
+  no chip, but it only helps a pair running without a PC, and a hung board
+  can be restarted over USB or by its power switch (item 18). Pins 9 and 10
+  are a third ground pair.
 - **Power** isn't carried: each board keeps its own USB supply (sharing 5 V
   would need a diode or jumper against two supplies feeding each other).
 
@@ -811,10 +822,10 @@ header): a ring or a small grid. No hardware beyond the cable.
 
 ### Cost
 
-The MAX14830 in place of the SC16IS762 (about $11 more); a bus switch; a
-2-input AND (with item 8's clock gating, one dual AND); an open-drain
-buffer for reset; U7 a 3-input NAND in place of the 2-input: **about +2
-chips**. A 2×12 buddy header and a 2×6 GPIO header; about 20 series
+The MAX14830 in place of the SC16IS762 (about $11 more); a bus switch
+(perhaps item 1's switch, made two-way: FT2232H or buddy); a 2-input AND
+(with item 8's clock gating, one dual AND); U7 a 3-input NAND in place of
+the 2-input: **about +1 chip**. A 2×12 buddy header and a 2×6 GPIO header; about 20 series
 resistors. Gone: item
 5's DPDT switch, five LEDs, five resistors and H1.
 
