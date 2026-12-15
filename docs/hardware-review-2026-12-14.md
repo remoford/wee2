@@ -114,10 +114,11 @@ Decided (remo, 2026-12-15; details in section 9):
     D5, D7, D9), their resistors (R36-R40) and the 1×4 header H1 go. The
     three spare register bits become **interruptible** (item 9's "bus free"
     too), **take** (halt my buddy) and **peer CS** (my buddy's SRAM).
-    `led[0..1]` stay unconnected register bits. Of the MAX14830's 16 GPIOs,
-    one reads HALTED from the buddy header and the other 15 go to a **2×10
-    GPIO header** (15 GPIOs, 3.3 V, 4 GND) as general I/O; LEDs, a bell or
-    buttons hang off it if wanted.
+    `led[0..1]` stay unconnected register bits. The MAX14830's 16 GPIOs:
+    a **mode switch** (2-position DIP), **USB host present** (the
+    FT2232H's PWREN#), **buddy present**, HALTED, a **bell** (a piezo on a
+    timer output), one **status LED**, one spare, and **8 on a GPIO
+    header** (2×6: 8 GPIOs, 3.3 V, 3 GND).
 
 ## 1. Blocking: the FT2232H's channel B pins are outputs by default
 
@@ -688,7 +689,7 @@ datasheet (micro-inputs/parts/ics/max14830.pdf):
 
 | pins | odd (out) | even (in) |
 |---|---|---|
-| 1, 2 | GND | GND |
+| 1, 2 | PRESENT (3.3 V, ~10 kΩ) | PRESENT (to GPIO3) |
 | 3, 4 | TX | RX |
 | 5, 6 | RTS | CTS |
 | 7, 8 | CLK | CLK |
@@ -763,11 +764,24 @@ Only interruptible must be a register bit: as a UART GPIO, clearing it would
 need the bus, and a buddy could halt the board during that very write.
 
 The five LEDs and H1 go. The MAX14830 has 16 GPIOs (on VEXT, here 3.3 V;
-push-pull or open drain, 20 mA; not 5 V tolerant). One reads HALTED from the
-buddy header; the other 15 go to a **2×10 GPIO header**: 15 GPIOs, 3.3 V
-and 4 GND, as general I/O. Status LEDs, a bell (a piezo on one of the
-MAX14830's timer outputs), buttons or bit-banged I²C hang off it when
-wanted.
+push-pull or open drain, 20 mA; not 5 V tolerant; a weak pull-down each),
+four to each UART, the group a GPIO data register reads or writes at once:
+
+| group | GPIO | use |
+|---|---|---|
+| UART0's (GPIO0-3) | 0, 1 | **mode switch**: a 2-position DIP switch to 3.3 V, read at boot (terminal, standalone Forth, headless, spare) |
+| | 2 | **USB host present**: the FT2232H's PWREN#, low once a PC has configured it |
+| | 3 | **buddy present**: the buddy's 3.3 V through a resistor, over the header; 1 only with a powered buddy plugged in |
+| UART1's (GPIO4-7) | 4 | HALTED, from the buddy header |
+| | 5 | **bell**: a piezo on UART1's timer output (the keyboard channel's 115,200-baud clock / 1024 / N: 900 Hz at N = 2, 600 Hz at N = 3); the ROM only turns it on and off |
+| | 6 | **status LED** (with its resistor) |
+| | 7 | spare |
+| UART2's and UART3's (GPIO8-15) | 8-15 | **GPIO header** (2×6: 8 GPIOs, 3.3 V, 3 GND); GPIO9 and GPIO13 can carry timer clocks |
+
+The four status inputs share one group: one SPI read gets them all. The
+inputs need no resistors (the internal pull-downs; the DIP switch closes to
+3.3 V). Buddy present takes one pin pair of the buddy header, PRESENT out
+(3.3 V through about 10 kΩ) and in, in place of a ground pair.
 
 ### Cost
 
